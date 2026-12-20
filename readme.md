@@ -9,7 +9,7 @@ The app is a text-based RAG pipeline that runs entirely on a local machine.
 - **Embeddings:** the `BAAI/bge-small-en-v1.5` model, loaded through `sentence-transformers`, converts text into normalized 384-dimensional vectors.
 - **Retrieval:** cosine similarity selects the K=5 nearest chunks for each query.
 - **Generation:** the matched chunks, along with the query, are passed to the LLM as context to produce a natural language response.
-- **LLM:** the open-source `granite4.2:8b` model, run locally through Ollama.
+- **LLM:** the open-source `granite4.2:3b` model, run locally through Ollama.
 
 ## Future Improvements
 
