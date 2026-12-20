@@ -2,7 +2,6 @@ from playsound3 import playsound
 from sentence_transformers import SentenceTransformer
 import numpy as np
 from mlx_lm import load, stream_generate
-import os
 import logging
 
 from chunker import Chunker
@@ -23,8 +22,8 @@ class RagCall:
         )
         self.model, self.tokenizer = load(LLM_MODEL)
 
-    def run(self, query: str):
-        rag_results = self._rag_results(query)
+    def run(self, query: str, k=K):
+        rag_results = self._rag_results(query, k=k)
 
         llm_prepared_query = str({
             "Context": SYSTEM_PROMPT,
@@ -35,11 +34,11 @@ class RagCall:
         print()
         for chunk in self._call_model(llm_prepared_query):
             print(chunk.text, end='', flush=True)
-        print()
-        
+        print("\n")
+
         playsound("ding.mp3")
 
-    def _rag_results(self, query):
+    def _rag_results(self, query, k=K):
         query_embedding = self.sentence_model.encode(
             query, normalize_embeddings=True
         )
@@ -47,7 +46,7 @@ class RagCall:
         scores = self.embeddings @ query_embedding
 
         results = [(scores[index], self.chunks[index])
-                   for index in np.argsort(-scores)[:K]]
+                   for index in np.argsort(-scores)[:k]]
         str_results = "\n".join([str(result) for result in results])
         return str_results
 
