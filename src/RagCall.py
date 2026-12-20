@@ -14,7 +14,7 @@ logging.getLogger("huggingface_hub").setLevel(
 
 class RagCall:
     def __init__(self, corpus_path: str = "corpus/corpus_beyond_july_2024.txt"):
-        self.sentence_model = SentenceTransformer(SENTENCE_TRANSFORMER_MODEL)
+        self.load_sentence_model()
         self.chunks = Chunker.chunk(corpus_path)
         self.embeddings = self.sentence_model.encode(
             self.chunks, batch_size=32,
@@ -22,7 +22,30 @@ class RagCall:
         )
         self.model, self.tokenizer = load(LLM_MODEL)
 
-    def run(self, query: str, k=K):
+    def load_sentence_model(self):
+        try:
+            self.sentence_model = SentenceTransformer(
+                "models/sentence_transformer")
+        except Exception:
+            SentenceTransformer(SENTENCE_TRANSFORMER_MODEL).save(
+                "models/sentence_transformer")
+            self.sentence_model = SentenceTransformer(
+                "models/sentence_transformer")
+
+    def loop(self):
+        while True:
+            query = input("\nWhat would you like to know? X to Quit\n")
+            match query.lower().strip():
+                case "x":
+                    break
+                case "":
+                    continue
+                case _:
+                    pass
+
+            self._run(query)
+
+    def _run(self, query: str, k=K):
         rag_results = self._rag_results(query, k=k)
 
         llm_prepared_query = str({
@@ -37,6 +60,7 @@ class RagCall:
         print("\n")
 
         playsound("ding.mp3")
+
 
     def _rag_results(self, query, k=K):
         query_embedding = self.sentence_model.encode(

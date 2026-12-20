@@ -18,3 +18,4 @@ The app is a text-based RAG pipeline that runs entirely on a local machine.
 - Updating the document corpus at run time
 - Multi-threaded Wikipedia requests for multiple sources
 - Convert to MLX ( Comparison found ~50% increase in tok/s on identical models )
+- Add History
