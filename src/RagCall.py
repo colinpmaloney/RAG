@@ -21,6 +21,9 @@ class RagCall:
             normalize_embeddings=True
         )
         self.model, self.tokenizer = load(LLM_MODEL)
+        self.messages = [
+            {'role': 'system', 'content': SYSTEM_PROMPT}
+        ]
 
     def load_sentence_model(self):
         try:
@@ -49,18 +52,11 @@ class RagCall:
         rag_results = self._rag_results(query, k=k)
 
         llm_prepared_query = str({
-            "Context": SYSTEM_PROMPT,
             "Query": query,
             "RAG Results": rag_results
         })
 
-        print()
-        for chunk in self._call_model(llm_prepared_query):
-            print(chunk.text, end='', flush=True)
-        print("\n")
-
-        playsound("ding.mp3")
-
+        self._call_model(llm_prepared_query)
 
     def _rag_results(self, query, k=K):
         query_embedding = self.sentence_model.encode(
@@ -75,17 +71,32 @@ class RagCall:
         return str_results
 
     def _call_model(self, llm_prepared_query: str):
-        messages = [{'role': 'user', 'content': llm_prepared_query}]
-        prompt = self.tokenizer.apply_chat_template(
-            messages, add_generation_prompt=True,
-            tokenize=False, enable_thinking=False
+        print()
+        self.messages.append(
+            {'role': 'user', 'content': llm_prepared_query}
         )
 
-        model_response = stream_generate(
+        prompt = self.tokenizer.apply_chat_template(
+            self.messages, add_generation_prompt=True,
+            tokenize=True, enable_thinking=False
+        )
+
+        stream = stream_generate(
             self.model,
             self.tokenizer,
             prompt,
             max_tokens=MAX_TOKENS
         )
 
-        return model_response
+        model_response = ""
+        for chunk in stream:
+            model_response += chunk.text
+            print(chunk.text, end='', flush=True)
+
+        self.messages.append({
+            'role' : 'asistant',
+            'content' : model_response
+        })
+
+        print("\n")
+        playsound("ding.mp3")
