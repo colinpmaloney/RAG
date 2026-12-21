@@ -14,18 +14,45 @@ logging.getLogger("huggingface_hub").setLevel(
 
 class RagCall:
     def __init__(self, corpus_path: str = "corpus/corpus_beyond_july_2024.txt"):
-        self.load_sentence_model()
+        self._load_sentence_model()
         self.chunks = Chunker.chunk(corpus_path)
         self.embeddings = self.sentence_model.encode(
             self.chunks, batch_size=32,
             normalize_embeddings=True
         )
         self.model, self.tokenizer = load(LLM_MODEL)
+        self._clear_context()
+
+    def loop(self):
+        while True:
+            query = input("\nWhat would you like to know? X to Quit\n")
+            match query.lower().strip():
+                case "x":
+                    break
+                case "/tokens":
+                    print("Context:", self._token_count())
+                case "/clear":
+                    self._clear_context(verbose=True)
+                case "":
+                    continue
+                case _:
+                    self._run(query)
+
+    def _clear_context(self, verbose=False):
         self.messages = [
             {'role': 'system', 'content': SYSTEM_PROMPT}
         ]
 
-    def load_sentence_model(self):
+        if verbose:
+            print("\nContext Cleared\n")
+
+    def _token_count(self):
+        tokens = self.tokenizer.apply_chat_template(
+            self.messages, tokenize=True, add_generation_prompt=True
+        )
+        return len(tokens)
+
+    def _load_sentence_model(self):
         try:
             self.sentence_model = SentenceTransformer(
                 "models/sentence_transformer")
@@ -34,19 +61,6 @@ class RagCall:
                 "models/sentence_transformer")
             self.sentence_model = SentenceTransformer(
                 "models/sentence_transformer")
-
-    def loop(self):
-        while True:
-            query = input("\nWhat would you like to know? X to Quit\n")
-            match query.lower().strip():
-                case "x":
-                    break
-                case "":
-                    continue
-                case _:
-                    pass
-
-            self._run(query)
 
     def _run(self, query: str, k=K):
         rag_results = self._rag_results(query, k=k)
@@ -64,9 +78,11 @@ class RagCall:
         )
 
         scores = self.embeddings @ query_embedding
+        results = [
+            (scores[index], self.chunks[index])
+            for index in np.argsort(-scores)[:k]
+        ]
 
-        results = [(scores[index], self.chunks[index])
-                   for index in np.argsort(-scores)[:k]]
         str_results = "\n".join([str(result) for result in results])
         return str_results
 
@@ -94,8 +110,8 @@ class RagCall:
             print(chunk.text, end='', flush=True)
 
         self.messages.append({
-            'role' : 'asistant',
-            'content' : model_response
+            'role': 'asistant',
+            'content': model_response
         })
 
         print("\n")
