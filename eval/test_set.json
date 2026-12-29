@@ -2,345 +2,557 @@
   {
     "question": "How much did Anthropic donate to Public First Action?",
     "reference_answer": "$20 million.",
-    "source_quote": "Anthropic donated $20 million to Public First Action",
+    "source_quotes": [
+      [
+        "Anthropic donated $20 million to Public First Action"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "When did OpenAI's AI video generator stop working on phones?",
     "reference_answer": "April 26, 2026.",
-    "source_quote": "shut down on April 26, 2026",
+    "source_quotes": [
+      [
+        "The app was shut down on April 26, 2026",
+        "The Sora app was shut down on April 26, 2026"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How much did it cost Anthropic to train Claude 4?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "How many MCP servers were reportedly running in production by mid-2026?",
     "reference_answer": "More than 10,000.",
-    "source_quote": "more than 10,000 MCP servers",
+    "source_quotes": [
+      [
+        "more than 10,000 MCP servers"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How many CNN stories, videos and other works did CNN accuse Perplexity of copying?",
     "reference_answer": "More than 17,000.",
-    "source_quote": "more than 17,000 CNN stories",
+    "source_quotes": [
+      [
+        "more than 17,000 CNN stories"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "Who coined the term 'vibe coding', and when?",
     "reference_answer": "Andrej Karpathy, in February 2025.",
-    "source_quote": "The term was coined",
+    "source_quotes": [
+      [
+        "coined by AI researcher Andrej Karpathy in February 2025",
+        "coined in February 2025 by computer scientist Andrej Karpathy"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What is the estimated output of the solar farm xAI planned near Colossus?",
     "reference_answer": "30 megawatts.",
-    "source_quote": "estimated output of 30 megawatts",
+    "source_quotes": [
+      [
+        "estimated output of 30 megawatts"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How much does the General Catalyst-led coalition plan to invest in AI in Europe?",
     "reference_answer": "€150 billion over five years.",
-    "source_quote": "plans to invest €150 billion",
+    "source_quotes": [
+      [
+        "plans to invest €150 billion"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "By what year did Huang project Nvidia's data center revenue would reach $1 trillion?",
     "reference_answer": "2028.",
-    "source_quote": "data center revenue to $1 trillion by 2028",
+    "source_quotes": [
+      [
+        "data center revenue to $1 trillion by 2028"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What share of Humanity's Last Exam questions are mathematics?",
     "reference_answer": "41%.",
-    "source_quote": "mathematics (41%)",
+    "source_quotes": [
+      [
+        "mathematics (41%)"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "When was the Aurora image model released on the API?",
     "reference_answer": "March 21, 2025.",
-    "source_quote": "released on the API on March 21, 2025",
+    "source_quotes": [
+      [
+        "released on the API on March 21, 2025"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "When was Grok Bot released in beta?",
     "reference_answer": "August 11, 2026.",
-    "source_quote": "August 11, 2026",
+    "source_quotes": [
+      [
+        "Grok Bot was released in beta on August 11, 2026",
+        "On August 11, 2026, Grok Bot, an AI agent platform, was released in beta"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "In how many countries did Claude Duet launch?",
     "reference_answer": "153.",
-    "source_quote": "Duet launched in 153 countries",
+    "source_quotes": [
+      [
+        "Duet launched in 153 countries"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How many jobs does the Stargate venture claim it will create in the United States?",
     "reference_answer": "More than 100,000.",
-    "source_quote": "create more than 100,000 jobs",
+    "source_quotes": [
+      [
+        "create more than 100,000 jobs"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How quickly did Larry Ellison suggest a custom cancer shot could be designed?",
     "reference_answer": "In about 48 hours.",
-    "source_quote": "\"in about 48 hours\"",
+    "source_quotes": [
+      [
+        "\"in about 48 hours\""
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "Which tech company's legal fine print helped shape the guiding principles of Claude 2?",
     "reference_answer": "Apple (its terms of service).",
-    "source_quote": "and Apple's terms of service",
+    "source_quotes": [
+      [
+        "and Apple's terms of service"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "When was Musk's chatbot changed to stop spreading false election claims?",
     "reference_answer": "August 2024.",
-    "source_quote": "In August 2024, Grok was altered to stop producing misinformation",
+    "source_quotes": [
+      [
+        "In August 2024, Grok was altered to stop producing misinformation"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How big is the trimmed-down version of the Humanity's Last Exam benchmark?",
     "reference_answer": "1,000 questions.",
-    "source_quote": "consisting of 1,000 questions",
+    "source_quotes": [
+      [
+        "consisting of 1,000 questions"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "When did Nvidia's big developer conference go back to being held face to face?",
     "reference_answer": "March 2024.",
-    "source_quote": "GTC in March 2024 returned to an in-person format",
+    "source_quotes": [
+      [
+        "GTC in March 2024 returned to an in-person format"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "Roughly how much of Llama 3's training text was not in English?",
     "reference_answer": "Over 5%.",
-    "source_quote": "with over 5% in over 30 other languages",
+    "source_quotes": [
+      [
+        "with over 5% in over 30 other languages"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
     "reference_answer": "It dropped much more sharply.",
-    "source_quote": "logically inconsequential information to the problems caused a much greater drop",
+    "source_quotes": [
+      [
+        "logically inconsequential information to the problems caused a much greater drop"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How many employees does DeepSeek have?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "What is the monthly price of Perplexity Pro?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "Who is Mistral AI's chief financial officer?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "How many times has the Manus mobile app been downloaded?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "Under what license did DeepSeek release DeepSeek V3.1?",
     "reference_answer": "The MIT License.",
-    "source_quote": "released DeepSeek V3.1 under the MIT License",
+    "source_quotes": [
+      [
+        "released DeepSeek V3.1 under the MIT License"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What punishing work schedule does DeepSeek's workplace culture steer clear of?",
     "reference_answer": "The '996' schedule: 9 AM to 9 PM, six days a week.",
-    "source_quote": "\"996\" overtime practices",
+    "source_quotes": [
+      [
+        "\"996\" overtime practices"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "Before it was nicknamed Strawberry, what was o1 called inside OpenAI?",
     "reference_answer": "Q*.",
-    "source_quote": "formerly known within OpenAI as \"Q*\"",
+    "source_quotes": [
+      [
+        "formerly known within OpenAI as \"Q*\""
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "When was o3 scheduled to be retired from ChatGPT?",
     "reference_answer": "August 26, 2026.",
-    "source_quote": "retired from ChatGPT on August 26, 2026",
+    "source_quotes": [
+      [
+        "retired from ChatGPT on August 26, 2026"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How well did o3 do on the test of fixing real GitHub issues?",
     "reference_answer": "71.7% on SWE-bench Verified.",
-    "source_quote": "o3 scored 71.7%",
+    "source_quotes": [
+      [
+        "o3 scored 71.7%"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "When did OpenAI file for a GPT-5 trademark in the United States?",
     "reference_answer": "July 18.",
-    "source_quote": "filed for a \"GPT-5\" trademark",
+    "source_quotes": [
+      [
+        "filed for a \"GPT-5\" trademark"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "Which Spanish lender put GPT-5 to work on financial analysis?",
     "reference_answer": "BBVA.",
-    "source_quote": "the Spanish bank BBVA",
+    "source_quotes": [
+      [
+        "the Spanish bank BBVA"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "What CVSS score did the critical flaw in mcp-remote receive?",
     "reference_answer": "9.6.",
-    "source_quote": "(CVSS 9.6) in mcp-remote",
+    "source_quotes": [
+      [
+        "(CVSS 9.6) in mcp-remote"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How many words long is the 2026 version of Claude's constitution?",
     "reference_answer": "23,000 words.",
-    "source_quote": "has 23,000 words",
+    "source_quotes": [
+      [
+        "has 23,000 words"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How many new users did Nano Banana help attract to the Gemini app?",
     "reference_answer": "Over 10 million.",
-    "source_quote": "over 10 million new users to the Gemini app",
+    "source_quotes": [
+      [
+        "over 10 million new users to the Gemini app"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "At what rate does Gemini sample sound before turning it into tokens?",
     "reference_answer": "16 kHz.",
-    "source_quote": "Audio is sampled at 16 kHz",
+    "source_quotes": [
+      [
+        "Audio is sampled at 16 kHz"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How many tokens were the Llama 1 foundational models trained on?",
     "reference_answer": "1.4 trillion.",
-    "source_quote": "data set with 1.4 trillion tokens",
+    "source_quotes": [
+      [
+        "data set with 1.4 trillion tokens"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "Where does the name of OpenAI's video model come from?",
     "reference_answer": "The Japanese word for 'sky'.",
-    "source_quote": "after the Japanese word for 'sky'",
+    "source_quotes": [
+      [
+        "after the Japanese word for 'sky'"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How much did OpenAI agree to pay to acquire Statsig?",
     "reference_answer": "$1.1 billion in stock.",
-    "source_quote": "Statsig for $1.1 billion",
+    "source_quotes": [
+      [
+        "Statsig for $1.1 billion"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How deep in the red were OpenAI's operations for 2025?",
     "reference_answer": "An operating loss of US$20.92 billion.",
-    "source_quote": "operating loss of US$20.92 billion",
+    "source_quotes": [
+      [
+        "operating loss of US$20.92 billion"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How large was the Department of Defense contract xAI received for military AI?",
     "reference_answer": "$200 million.",
-    "source_quote": "xAI had received a $200 million contract",
+    "source_quotes": [
+      [
+        "xAI had received a $200 million contract"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How many of Mistral Large 4's parameters are active?",
     "reference_answer": "52 billion.",
-    "source_quote": "52 billion are active",
+    "source_quotes": [
+      [
+        "52 billion are active"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "Which shipping firm signed a partnership worth 100 million euros with Mistral?",
     "reference_answer": "CMA CGM.",
-    "source_quote": "with the shipping company CMA CGM",
+    "source_quotes": [
+      [
+        "with the shipping company CMA CGM"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How much did Perplexity bid to buy Chrome from Google?",
     "reference_answer": "$34.5 billion.",
-    "source_quote": "Chrome from Google for $34.5 billion",
+    "source_quotes": [
+      [
+        "Chrome from Google for $34.5 billion"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What were people paying on the resale market to get into Manus?",
     "reference_answer": "More than US$1,000 per invitation code.",
-    "source_quote": "codes were resold for more than US$1,000",
+    "source_quotes": [
+      [
+        "codes were resold for more than US$1,000"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How much did ByteDance offer to acquire Butterfly Effect in 2024?",
     "reference_answer": "About US$30 million.",
-    "source_quote": "acquisition offer of approximately US$30 million",
+    "source_quotes": [
+      [
+        "acquisition offer of approximately US$30 million"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "According to Y Combinator, what portion of its Winter 2025 startups had code that was almost entirely written by AI?",
     "reference_answer": "25%.",
-    "source_quote": "25% of startup companies in its Winter 2025 batch",
+    "source_quotes": [
+      [
+        "25% of startup companies in its Winter 2025 batch"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "How much did the French government endow Current AI with?",
     "reference_answer": "$400 million.",
-    "source_quote": "$400 million endowment of Current AI",
+    "source_quotes": [
+      [
+        "$400 million endowment of Current AI"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What was the European Parliament's final vote on the AI Act?",
     "reference_answer": "523 for, 46 against, 49 abstaining.",
-    "source_quote": "523 for, 46 against, and 49 abstaining",
+    "source_quotes": [
+      [
+        "523 for, 46 against, and 49 abstaining"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
     "reference_answer": "EUR 15 million or 3% of worldwide annual turnover.",
-    "source_quote": "fines up to EUR 15,000,000 or 3%",
+    "source_quotes": [
+      [
+        "fines up to EUR 15,000,000 or 3%"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "When did Alibaba release reasoning versions of its Qwen models?",
     "reference_answer": "November 2024.",
-    "source_quote": "reasoning versions of its Qwen LLMs in November 2024",
+    "source_quotes": [
+      [
+        "reasoning versions of its Qwen LLMs in November 2024"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "How do models without reasoning usually fare on the AIME math contest?",
     "reference_answer": "They usually solve under 30% of problems.",
-    "source_quote": "usually solve under 30% of problems",
+    "source_quotes": [
+      [
+        "usually solve under 30% of problems"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "Which US city's Department of Neighborhoods deployed a customer service AI agent in two districts?",
     "reference_answer": "Detroit.",
-    "source_quote": "Department of Neighborhoods in Detroit",
+    "source_quotes": [
+      [
+        "Department of Neighborhoods in Detroit"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "What fraction of surveyed experts saw agentic AI as the likeliest present danger to the financial system?",
     "reference_answer": "44%.",
-    "source_quote": "44% of experts surveyed",
+    "source_quotes": [
+      [
+        "44% of experts surveyed"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "Which actors' union president called AI an existential threat to creative professions?",
     "reference_answer": "Fran Drescher, president of the Screen Actors Guild.",
-    "source_quote": "existential threat to creative professions",
+    "source_quotes": [
+      [
+        "existential threat to creative professions"
+      ]
+    ],
     "type": "single_fact"
   },
   {
     "question": "Why won't the US protect art made entirely by a machine?",
     "reference_answer": "It lacks human authorship.",
-    "source_quote": "because they lack human authorship",
+    "source_quotes": [
+      [
+        "because they lack human authorship"
+      ]
+    ],
     "type": "reworded"
   },
   {
     "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
     "reference_answer": "Mistral (21 billion euros versus $14 billion).",
     "source_quotes": [
-      "€21 billion",
-      "elevating its valuation to $14 billion"
+      [
+        "total valuation of €21 billion",
+        "valuation subsequently reached €21 billion"
+      ],
+      [
+        "elevating its valuation to $14 billion"
+      ]
     ],
     "type": "multi_chunk"
   },
@@ -348,8 +560,13 @@
     "question": "Which did OpenAI retire first: the Sora app, or o3 in ChatGPT?",
     "reference_answer": "The Sora app (April 2026).",
     "source_quotes": [
-      "shut down on April 26, 2026",
-      "retired from ChatGPT on August 26, 2026"
+      [
+        "The app was shut down on April 26, 2026",
+        "The Sora app was shut down on April 26, 2026"
+      ],
+      [
+        "retired from ChatGPT on August 26, 2026"
+      ]
     ],
     "type": "multi_chunk"
   },
@@ -357,8 +574,13 @@
     "question": "Which happened first: the EU AI Act entering into force, or Meta releasing Llama 3?",
     "reference_answer": "Llama 3 (April 2024, versus August 2024).",
     "source_quotes": [
-      "entered into force on 1 August 2024",
-      "On April 18, 2024, Meta released Llama 3"
+      [
+        "The regulation entered into force on 1 August 2024",
+        "It entered into force on 1 August 2024"
+      ],
+      [
+        "On April 18, 2024, Meta released Llama 3"
+      ]
     ],
     "type": "multi_chunk"
   },
@@ -366,8 +588,12 @@
     "question": "Which was larger: the military AI contract xAI received, or ByteDance's offer for Butterfly Effect?",
     "reference_answer": "The xAI contract ($200 million versus about $30 million).",
     "source_quotes": [
-      "xAI had received a $200 million contract",
-      "acquisition offer of approximately US$30 million"
+      [
+        "xAI had received a $200 million contract"
+      ],
+      [
+        "acquisition offer of approximately US$30 million"
+      ]
     ],
     "type": "multi_chunk"
   },
@@ -375,45 +601,49 @@
     "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
     "reference_answer": "SpaceX's price for Cursor ($60 billion versus $34.5 billion).",
     "source_quotes": [
-      "acquisition of Cursor for $60 billion",
-      "Chrome from Google for $34.5 billion"
+      [
+        "acquisition of Cursor for $60 billion"
+      ],
+      [
+        "Chrome from Google for $34.5 billion"
+      ]
     ],
     "type": "multi_chunk"
   },
   {
     "question": "How many parameters does GPT-5 have?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "How much did OpenAI spend to train GPT-5?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "How many employees does Perplexity have?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "How much does a Manus subscription cost per month?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "What was the budget for organizing the AI Action Summit in Paris?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   },
   {
     "question": "How many parameters does Sora 2 have?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "source_quote": null,
+    "source_quotes": [],
     "type": "unanswerable"
   }
 ]

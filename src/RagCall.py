@@ -72,12 +72,9 @@ class RagCall:
         rag_results = self._rag_results(query, k=k)
         rag_results_str = self._rag_results_formatted(rag_results)
 
-        llm_prepared_query = str({
-            "Query": query,
-            "RAG Results": rag_results_str
-        })
+        llm_prepared_query = f"RAG Results:\n{rag_results_str}\n\nQuery: {query}"
 
-        self._call_model(llm_prepared_query)
+        return self._call_model(llm_prepared_query)
 
     def _rag_results(self, query, k=K):
         query_embedding = self.sentence_model.encode(
@@ -93,7 +90,7 @@ class RagCall:
         return results
 
     def _rag_results_formatted(self, results: list[tuple]):
-        return "\n".join([str((score, chunk)) for _, score, chunk in results])
+        return "\n\n---\n\n".join(chunk.strip() for _, _, chunk in results)
 
     def _call_model(self, llm_prepared_query: str):
         print()
@@ -119,9 +116,10 @@ class RagCall:
             print(chunk.text, end='', flush=True)
 
         self.messages.append({
-            'role': 'asistant',
+            'role': 'assistant',
             'content': model_response
         })
 
         print("\n")
         playsound("ding.mp3")
+        return model_response
