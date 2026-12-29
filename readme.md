@@ -15,16 +15,25 @@ The app is a text-based RAG pipeline that runs entirely on a local machine.
 
 The retriever is scored against 67 hand-checked cases in `eval/test_set.json`: 56 answerable questions covering all 25 articles, and 11 unanswerable ones kept for scoring answers later. A question counts as a hit when the top 5 chunks contain its supporting quote. Multi-chunk questions need every quote.
 
-Baseline: 159 chunks, split on top-level headings only.
+### Results
+
+| Chunking | Chunks | Hit rate@5 | MRR |
+|---|---|---|---|
+| Top-level headings only | 159 | 51/56 (91%) | 0.71 |
+| Split to fit 512 tokens | 331 | 49/56 (88%) | 0.70 |
+| 512 tokens, with missing headings added | 350 | 49/56 (88%) | 0.72 |
+
+Latest run by question type:
 
 | Question type | Hit rate@5 | MRR |
 |---|---|---|
-| Single fact | 27/29 (93%) | 0.78 |
-| Reworded | 20/22 (91%) | 0.70 |
-| Multi-chunk | 4/5 (80%) | 0.30 |
-| **Overall** | **51/56 (91%)** | **0.71** |
+| Single fact | 27/29 (93%) | 0.82 |
+| Reworded | 19/22 (86%) | 0.69 |
+| Multi-chunk | 3/5 (60%) | 0.22 |
 
-Many of these chunks are longer than the embedding model's 512-token limit, so the text past that point does not affect retrieval.
+In the first run, many chunks were longer than the embedding model's 512-token limit, so the text past that point did not affect retrieval. Fitting chunks to the limit has not produced a measurable gain: only a few questions changed between runs.
+
+Chunks are now split at subheadings, paragraphs, lines and sentences as needed. A chunk that does not mention its article or section gets those names added at the top.
 
 Run it from the project root:
 
