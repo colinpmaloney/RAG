@@ -15,7 +15,13 @@ logging.getLogger("huggingface_hub").setLevel(
 class RagCall:
     def __init__(self, corpus_path: str = "corpus/corpus_beyond_july_2024.txt"):
         self._load_sentence_model()
-        self.chunks = Chunker.chunk(corpus_path)
+        self.chunks = Chunker.chunk(
+            corpus_path,
+            count_tokens=lambda text: len(
+                self.sentence_model.tokenizer(text, verbose=False)["input_ids"]
+            ),
+            token_limit=self.sentence_model.max_seq_length,
+        )
         self.embeddings = self.sentence_model.encode(
             self.chunks, batch_size=32,
             normalize_embeddings=True
