@@ -5,7 +5,7 @@ from mlx_lm import load, stream_generate
 import logging
 
 from chunker import Chunker
-from constants import LLM_MODEL, MAX_TOKENS, SENTENCE_TRANSFORMER_MODEL, K
+from constants import CHUNK_TOKENS, LLM_MODEL, MAX_TOKENS, SENTENCE_TRANSFORMER_MODEL, K
 from prompt import SYSTEM_PROMPT
 
 logging.getLogger("huggingface_hub").setLevel(
@@ -20,7 +20,7 @@ class RagCall:
             count_tokens=lambda text: len(
                 self.sentence_model.tokenizer(text, verbose=False)["input_ids"]
             ),
-            token_limit=self.sentence_model.max_seq_length,
+            token_limit=CHUNK_TOKENS,
         )
         self.embeddings = self.sentence_model.encode(
             self.chunks, batch_size=32,
