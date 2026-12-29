@@ -64,10 +64,11 @@ class RagCall:
 
     def _run(self, query: str, k=K):
         rag_results = self._rag_results(query, k=k)
+        rag_results_str = self._rag_results_formatted(rag_results)
 
         llm_prepared_query = str({
             "Query": query,
-            "RAG Results": rag_results
+            "RAG Results": rag_results_str
         })
 
         self._call_model(llm_prepared_query)
@@ -79,12 +80,14 @@ class RagCall:
 
         scores = self.embeddings @ query_embedding
         results = [
-            (scores[index], self.chunks[index])
+            (int(index), scores[index], self.chunks[index])
             for index in np.argsort(-scores)[:k]
         ]
 
-        str_results = "\n".join([str(result) for result in results])
-        return str_results
+        return results
+
+    def _rag_results_formatted(self, results: list[tuple]):
+        return "\n".join([str((score, chunk)) for _, score, chunk in results])
 
     def _call_model(self, llm_prepared_query: str):
         print()

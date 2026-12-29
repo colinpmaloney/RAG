@@ -7,7 +7,7 @@ class Chunker:
             return file.read()
 
     @staticmethod
-    def chunk(file: Path, large_delim="\n== ", medium_delim=" === ", chunk_limit=2500) -> list[str]:
+    def chunk(file: Path, large_delim="\n== ", chunk_limit=1000) -> list[str]:
         content = Chunker.read_file(file)
 
         all_chunks = [
