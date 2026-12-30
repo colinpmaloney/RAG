@@ -28,8 +28,12 @@ class Chunker:
     @staticmethod
     def chunk(file: Path, count_tokens: Callable[[str], int], token_limit=512,
               large_delim="\n== ") -> list[str]:
-        content = Chunker.read_file(file)
+        return Chunker.chunk_text(
+            Chunker.read_file(file), count_tokens, token_limit, large_delim)
 
+    @staticmethod
+    def chunk_text(content: str, count_tokens: Callable[[str], int],
+                   token_limit=512, large_delim="\n== ") -> list[str]:
         return [
             chunk
             for article in content.split(ARTICLE_DELIM)

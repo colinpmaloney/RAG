@@ -6,3 +6,10 @@ Don't explain which is the relevant RAG result.
 If you can't find an answer in the given context
 Return : "I couldn't find an answer in the given context"
 """
+
+# Added to SYSTEM_PROMPT only when the model has tools.
+TOOL_PROMPT = """
+Before returning that sentence, call wikipedia_search for the missing
+information. Call it straight away, without saying anything first.
+Treat what it returns as part of the provided context.
+"""

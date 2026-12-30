@@ -24,7 +24,8 @@ def refused(answer):
     return text.strip("\"' .") == FALLBACK
 
 
-rag = app.RagCall()
+# No web search, so scores stay comparable and unanswerable stays unanswerable.
+rag = app.RagCall(use_tools=False)
 
 with open("eval/test_set.json") as f:
     cases = json.load(f)

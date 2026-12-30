@@ -1,16 +1,14 @@
 """Download plain-text Wikipedia articles on Star Wars into corpus.txt.
 
-Uses only the standard library. Run: python build_corpus.py
+Uses only the standard library. Run from corpus/: python corpus_build.py
 Wikipedia text is CC BY-SA 4.0, so keep the attribution note if you share the corpus.
 """
-import json
+import sys
 import time
-import urllib.parse
-import urllib.request
+from pathlib import Path
 
-API = "https://en.wikipedia.org/w/api.php"
-# Wikipedia asks API clients to send a descriptive User-Agent.
-HEADERS = {"User-Agent": "rag-learning-project/0.1 (personal study; contact: you@example.com)"}
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+from wikipedia import fetch_article
 
 TITLES = [
     "DeepSeek",
@@ -39,25 +37,6 @@ TITLES = [
     "Agentic AI",
     "Generative artificial intelligence",
 ]
-
-def fetch_article(title: str) -> tuple[str, str] | None:
-    params = {
-        "action": "query",
-        "format": "json",
-        "prop": "extracts",
-        "explaintext": 1,
-        "redirects": 1,
-        "titles": title,
-    }
-    url = f"{API}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.load(resp)
-    page = next(iter(data["query"]["pages"].values()))
-    if "missing" in page or not page.get("extract"):
-        return None
-    return page["title"], page["extract"]
-
 
 def main() -> None:
     seen = set()

@@ -8,6 +8,7 @@ The app is a text-based RAG pipeline. Retrieval runs on the local machine, and a
 
 - **Embeddings:** the `BAAI/bge-small-en-v1.5` model, loaded through `sentence-transformers`, converts text into normalized 384-dimensional vectors.
 - **Retrieval:** cosine similarity shortlists 20 chunks, then the `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker picks the best K=5.
+- **Web search:** on Bedrock, the model can call a `wikipedia_search` tool when the corpus lacks an answer. The article is chunked and searched the same way as the corpus, up to 3 searches per question. `answer_eval.py` turns it off.
 - **Generation:** the matched chunks, along with the query, are passed to the LLM as context to produce a natural language response.
 - **LLM:** Amazon Nova Micro on Bedrock, streamed through the Converse API. The open-source `granite4.2:3b` model can be run locally through MLX-LM instead.
 
