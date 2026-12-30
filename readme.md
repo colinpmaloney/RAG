@@ -15,6 +15,8 @@ A question-answering app over 25 Wikipedia articles about AI, built without a RA
 
 Answers were graded by an AI assistant (Claude) and have not been checked by hand.
 
+[`web/`](web/) has a Next.js site that replays every test question through the pipeline, stage by stage.
+
 ## How It Works
 
 ```mermaid
