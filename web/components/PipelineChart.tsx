@@ -136,8 +136,8 @@ export default function PipelineChart({ candidates, stage, active, onHover, onPi
               <g className="reveal" data-off={stage < 3}>
                 <path d={curve(x1, fused, x2, reranked)} pathLength={1} />
               </g>
-              <circle cx={x0} cy={meaning} r={4} />
-              <circle cx={x0} cy={keywords} r={4} />
+              <circle data-dot={`semantic-${c.chunk}`} cx={x0} cy={meaning} r={4} />
+              <circle data-dot={`keyword-${c.chunk}`} cx={x0} cy={keywords} r={4} />
               <g className="node" data-off={stage < 2}>
                 <circle cx={x1} cy={fused} r={10} />
                 <text x={x1} y={fused + 3.5}>{c.fused}</text>

@@ -5,12 +5,14 @@ import { roleOf } from "./PipelineChart";
 type Props = {
   trace: Trace;
   active: number;
+  /** Set while the badges fly to the chart, when this is only decoration. */
+  leaving: boolean;
   onHover: (chunk: number | null) => void;
   onPin: (chunk: number) => void;
 };
 
 /** The first stage: what each search found on its own. */
-export default function SearchLists({ trace, active, onHover, onPin }: Props) {
+export default function SearchLists({ trace, active, leaving, onHover, onPin }: Props) {
   const shortlist = new Map(trace.candidates.map((c) => [c.chunk, c]));
 
   const list = (key: "semantic" | "keyword", title: string, hint: string) => {
@@ -25,7 +27,7 @@ export default function SearchLists({ trace, active, onHover, onPin }: Props) {
       const candidate: Candidate | undefined = shortlist.get(chunk);
       const content = (
         <>
-          <b>{rank}</b>
+          <b data-dot={candidate && `${key}-${chunk}`}>{rank}</b>
           <span>
             {shortTitle(article)}
             <small>{candidate?.quotes.length ? "Has the evidence" : section}</small>
@@ -67,7 +69,7 @@ export default function SearchLists({ trace, active, onHover, onPin }: Props) {
   };
 
   return (
-    <div className="searches">
+    <div className={leaving ? "searches leaving" : "searches"} inert={leaving}>
       {list("semantic", "By meaning", "Embedding similarity")}
       {list("keyword", "By keywords", "BM25 word matching")}
     </div>

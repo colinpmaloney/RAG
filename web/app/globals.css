@@ -332,6 +332,15 @@ footer p + p { margin-top: 6px; }
 .searches li.evidence button { font-weight: 700; }
 .searches button:hover, .searches [aria-pressed="true"] { background: var(--page); }
 
+/* The tables on their way out: the text fades while the badges fly. */
+.searches.leaving { position: absolute; inset: 0 0 auto; z-index: 2; }
+.leaving h3, .leaving p, .leaving span, .leaving .gap, .leaving .out b {
+  animation: leave 0.35s forwards;
+}
+.leaving li { border-color: transparent; transition: border-color 0.35s; }
+.leaving button, .leaving [aria-pressed="true"] { background: none; }
+@keyframes leave { to { opacity: 0; } }
+
 /* Corpus download */
 .build { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.4fr); gap: 32px 64px; }
 .build p { margin-top: 12px; color: var(--muted); }
