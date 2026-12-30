@@ -15,23 +15,22 @@
       46,
       52,
       54,
-      55,
       56,
       57,
       58,
       60,
       61
     ],
-    "single_fact": "21/29",
+    "single_fact": "22/29",
     "reworded": "15/22",
     "multi_chunk": "1/5",
-    "answerable_total": "37/56"
+    "answerable_total": "38/56"
   },
   "nova-micro": {
     "incorrect_ids": [
       16,
-      21,
       29,
+      36,
       59,
       61
     ],
@@ -44,12 +43,14 @@
     "incorrect_ids": [
       16,
       21,
-      59
+      59,
+      60,
+      61
     ],
     "single_fact": "29/29",
     "reworded": "20/22",
-    "multi_chunk": "4/5",
-    "answerable_total": "53/56"
+    "multi_chunk": "2/5",
+    "answerable_total": "51/56"
   },
   "haiku-4.5": {
     "incorrect_ids": [

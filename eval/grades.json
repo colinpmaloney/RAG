@@ -142,9 +142,9 @@
   {
     "id": 21,
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
-    "correct": false,
-    "faithful": false,
-    "note": "Gives o1 the 65.7% drop, which belongs to the worst model tested."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 22,
@@ -247,9 +247,9 @@
   {
     "id": 36,
     "question": "At what rate does Gemini sample sound before turning it into tokens?",
-    "correct": true,
-    "faithful": true,
-    "note": ""
+    "correct": false,
+    "faithful": null,
+    "note": "Refused although the evidence was retrieved."
   },
   {
     "id": 37,
@@ -346,8 +346,8 @@
     "id": 50,
     "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
     "correct": true,
-    "faithful": false,
-    "note": "Right maximum, but attaches the EUR 7.5 million cap to the wrong violation."
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 51,
@@ -424,7 +424,7 @@
     "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
     "correct": false,
     "faithful": false,
-    "note": "Contradicts itself about which figure is bigger."
+    "note": "Says Perplexity's bid was higher, against its own figures."
   },
   {
     "id": 62,

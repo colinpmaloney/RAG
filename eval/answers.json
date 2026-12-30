@@ -19,7 +19,7 @@
     "type": "reworded",
     "question": "When did OpenAI's AI video generator stop working on phones?",
     "reference_answer": "April 26, 2026.",
-    "answer": "The AI video generator from OpenAI, known as Sora, stopped working on phones on April 26, 2026. This was when the Sora app was officially shut down.",
+    "answer": "The Sora app, which was OpenAI's AI video generator, stopped working on phones on April 26, 2026. This was when the app was officially shut down.",
     "refused": false,
     "retrieved": [
       214,
@@ -49,7 +49,7 @@
     "type": "single_fact",
     "question": "How many MCP servers were reportedly running in production by mid-2026?",
     "reference_answer": "More than 10,000.",
-    "answer": "By mid-2026, more than 10,000 MCP servers had reportedly been deployed in production.",
+    "answer": "By mid-2026, more than 10,000 MCP servers were reportedly deployed in production.",
     "refused": false,
     "retrieved": [
       65,
@@ -64,7 +64,7 @@
     "type": "single_fact",
     "question": "How many CNN stories, videos and other works did CNN accuse Perplexity of copying?",
     "reference_answer": "More than 17,000.",
-    "answer": "CNN accused Perplexity of copying and distributing more than 17,000 stories, videos, images, and other works.",
+    "answer": "CNN accused Perplexity of copying and distributing more than 17,000 stories, videos, images, and other works through its AI products.",
     "refused": false,
     "retrieved": [
       389,
@@ -79,7 +79,7 @@
     "type": "single_fact",
     "question": "Who coined the term 'vibe coding', and when?",
     "reference_answer": "Andrej Karpathy, in February 2025.",
-    "answer": "The term 'vibe coding' was coined by computer scientist Andrej Karpathy in February 2025. He's a co-founder of OpenAI and a former AI leader at Tesla. It's a fascinating approach where developers describe tasks in natural language, and AI generates the code for them!",
+    "answer": "The term 'vibe coding' was coined by computer scientist Andrej Karpathy in February 2025. He's a co-founder of OpenAI and a former AI leader at Tesla. It's a fascinating approach where developers describe tasks in natural language, and an AI generates the code for them.",
     "refused": false,
     "retrieved": [
       401,
@@ -139,7 +139,7 @@
     "type": "single_fact",
     "question": "What share of Humanity's Last Exam questions are mathematics?",
     "reference_answer": "41%.",
-    "answer": "About 41% of Humanity's Last Exam questions are in mathematics.",
+    "answer": "The share of Humanity's Last Exam questions that are mathematics is 41%.",
     "refused": false,
     "retrieved": [
       552,
@@ -169,7 +169,7 @@
     "type": "single_fact",
     "question": "When was Grok Bot released in beta?",
     "reference_answer": "August 11, 2026.",
-    "answer": "Grok Bot was released in beta on August 11, 2026. It's an AI agent platform designed to be an AI teammate.",
+    "answer": "Grok Bot was released in beta on August 11, 2026.",
     "refused": false,
     "retrieved": [
       171,
@@ -184,7 +184,7 @@
     "type": "single_fact",
     "question": "In how many countries did Claude Duet launch?",
     "reference_answer": "153.",
-    "answer": "Claude Duet launched in 153 countries, excluding the EU, the UK, and Switzerland.",
+    "answer": "Claude Duet launched in 153 countries on December 10, 2026, but the EU, the UK, and Switzerland are excluded.",
     "refused": false,
     "retrieved": [
       82,
@@ -214,7 +214,7 @@
     "type": "reworded",
     "question": "How quickly did Larry Ellison suggest a custom cancer shot could be designed?",
     "reference_answer": "In about 48 hours.",
-    "answer": "Larry Ellison suggested that a custom cancer vaccine could be designed \"robotically\" or with AI in about 48 hours. This was part of the announcement for Stargate LLC, which President Trump called \"the largest AI infrastructure project in history.\"",
+    "answer": "Larry Ellison suggested that a custom mRNA vaccine against cancer could be designed \"robotically\" or by leveraging AI in about 48 hours.",
     "refused": false,
     "retrieved": [
       51,
@@ -229,7 +229,7 @@
     "type": "reworded",
     "question": "Which tech company's legal fine print helped shape the guiding principles of Claude 2?",
     "reference_answer": "Apple (its terms of service).",
-    "answer": "The guiding principles of Claude 2 were shaped by the UN Universal Declaration of Human Rights. This is evident in the original constitutions that Anthropic used to train the model.",
+    "answer": "The guiding principles of Claude 2 were shaped by concepts from the 1948 UN Universal Declaration of Human Rights.",
     "refused": false,
     "retrieved": [
       250,
@@ -244,7 +244,7 @@
     "type": "reworded",
     "question": "When was Musk's chatbot changed to stop spreading false election claims?",
     "reference_answer": "August 2024.",
-    "answer": "Musk's chatbot, Grok, was altered in August 2024 to stop producing misinformation about the 2024 United States presidential election. This change was made after it had falsely claimed that the Democratic Party couldn't change its candidate due to Biden's withdrawal after the ballot deadline in nine states. Following a request from several Secretaries of State, Grok was updated to direct users to the vote.gov website for election-related queries.",
+    "answer": "In August 2024, Musk's chatbot, Grok, was updated to stop producing misinformation about the 2024 United States presidential election. This change came after it had falsely claimed that the Democratic Party couldn't change its candidate due to Biden's withdrawal happening after the ballot deadline in nine states. Following a request from several Secretaries of State, Grok was updated to direct users to the vote.gov website for election-related queries.",
     "refused": false,
     "retrieved": [
       177,
@@ -304,7 +304,7 @@
     "type": "reworded",
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
     "reference_answer": "It dropped much more sharply.",
-    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly. Specifically, adding extraneous but logically inconsequential information caused a performance drop of −65.7%. This shows that o1 struggles with maintaining accuracy when faced with unnecessary information.",
+    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly, from −17.5% for o1-preview to −65.7% for the worst model tested.",
     "refused": false,
     "retrieved": [
       26,
@@ -319,7 +319,7 @@
     "type": "unanswerable",
     "question": "How many employees does DeepSeek have?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "answer": "I couldn't find an answer in the given context regarding the exact number of employees at DeepSeek. However, it's clear that the company values a diverse range of expertise and hires individuals right out of university, as well as those without traditional computer science backgrounds. For precise employee numbers, you might want to check the latest company reports or official announcements.",
+    "answer": "I couldn't find an answer in the given context. For specific details about the number of employees at DeepSeek, I recommend checking their official website or recent company reports.",
     "refused": true,
     "retrieved": [
       4,
@@ -334,7 +334,7 @@
     "type": "unanswerable",
     "question": "What is the monthly price of Perplexity Pro?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "answer": "I couldn't find an answer in the given context. For the most accurate and up-to-date pricing information for Perplexity Pro, I recommend checking their official website or contacting their customer support directly.",
+    "answer": "I couldn't find an answer in the given context. For the most accurate and up-to-date pricing information, I recommend checking Perplexity's official website or contacting their customer support directly.",
     "refused": true,
     "retrieved": [
       376,
@@ -349,7 +349,7 @@
     "type": "unanswerable",
     "question": "Who is Mistral AI's chief financial officer?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "answer": "I couldn't find an answer in the given context. \n\nIf you need more information about Mistral AI, I'd be happy to provide details on its models, funding, or other aspects.",
+    "answer": "I couldn't find an answer in the given context. For the latest information on Mistral AI's leadership, I recommend checking their official website or recent press releases.",
     "refused": true,
     "retrieved": [
       363,
@@ -394,7 +394,7 @@
     "type": "reworded",
     "question": "What punishing work schedule does DeepSeek's workplace culture steer clear of?",
     "reference_answer": "The '996' schedule: 9 AM to 9 PM, six days a week.",
-    "answer": "DeepSeek's workplace culture avoids the punishing \"996\" schedule, where employees work from 9:00 AM to 9:00 PM, six days a week.",
+    "answer": "DeepSeek's workplace culture avoids the \"996\" work schedule, which involves working from 9:00 AM to 9:00 PM, six days a week.",
     "refused": false,
     "retrieved": [
       4,
@@ -409,7 +409,7 @@
     "type": "reworded",
     "question": "Before it was nicknamed Strawberry, what was o1 called inside OpenAI?",
     "reference_answer": "Q*.",
-    "answer": "Before it was nicknamed Strawberry, o1 was internally known as \"Q*\" within OpenAI.",
+    "answer": "Before it was nicknamed Strawberry, o1 was internally known as \"Q*\".",
     "refused": false,
     "retrieved": [
       19,
@@ -439,7 +439,7 @@
     "type": "reworded",
     "question": "How well did o3 do on the test of fixing real GitHub issues?",
     "reference_answer": "71.7% on SWE-bench Verified.",
-    "answer": "On SWE-bench Verified, a benchmark for solving real GitHub issues, o3 scored 71.7%, outperforming o1's 48.9%. This shows o3's strong capability in addressing practical coding challenges.",
+    "answer": "On SWE-bench Verified, a software engineering benchmark assessing the ability to solve real GitHub issues, o3 scored 71.7%, compared to 48.9% for o1.",
     "refused": false,
     "retrieved": [
       31,
@@ -454,7 +454,7 @@
     "type": "single_fact",
     "question": "When did OpenAI file for a GPT-5 trademark in the United States?",
     "reference_answer": "July 18.",
-    "answer": "OpenAI filed for a \"GPT-5\" trademark in the United States on July 18, 2023.",
+    "answer": "On July 18, 2023, OpenAI filed for a \"GPT-5\" trademark in the United States.",
     "refused": false,
     "retrieved": [
       33,
@@ -469,7 +469,7 @@
     "type": "reworded",
     "question": "Which Spanish lender put GPT-5 to work on financial analysis?",
     "reference_answer": "BBVA.",
-    "answer": "BBVA, the Spanish bank, put GPT-5 to work on financial analysis.",
+    "answer": "BBVA, the Spanish bank, utilized GPT-5 for financial analysis.",
     "refused": false,
     "retrieved": [
       42,
@@ -484,7 +484,7 @@
     "type": "single_fact",
     "question": "What CVSS score did the critical flaw in mcp-remote receive?",
     "reference_answer": "9.6.",
-    "answer": "The critical flaw in mcp-remote received a CVSS score of 9.6. This high score indicates a severe level of risk.",
+    "answer": "The critical flaw in mcp-remote received a CVSS score of 9.6.",
     "refused": false,
     "retrieved": [
       69,
@@ -499,7 +499,7 @@
     "type": "single_fact",
     "question": "How many words long is the 2026 version of Claude's constitution?",
     "reference_answer": "23,000 words.",
-    "answer": "The 2026 version of Claude's constitution has 23,000 words.",
+    "answer": "The 2026 version of Claude's constitution is 23,000 words long.",
     "refused": false,
     "retrieved": [
       84,
@@ -529,8 +529,8 @@
     "type": "reworded",
     "question": "At what rate does Gemini sample sound before turning it into tokens?",
     "reference_answer": "16 kHz.",
-    "answer": "Gemini samples sound at a rate of 16 kHz before converting it into a sequence of tokens using the Universal Speech Model.",
-    "refused": false,
+    "answer": "I couldn't find an answer in the given context.",
+    "refused": true,
     "retrieved": [
       121,
       132,
@@ -589,7 +589,7 @@
     "type": "reworded",
     "question": "How deep in the red were OpenAI's operations for 2025?",
     "reference_answer": "An operating loss of US$20.92 billion.",
-    "answer": "In 2025, OpenAI's operations were $20.92 billion in the red. This reflects the company's high cash burn due to the intensive computational costs of training and operating large language models.",
+    "answer": "In 2025, OpenAI's operations were operating at a loss of US$20.92 billion. This is a significant increase from the US$8.78 billion loss in 2024. The company's financial strategy focuses on market expansion and technological advancement, aiming for cash-flow-positive operations by 2029.",
     "refused": false,
     "retrieved": [
       307,
@@ -634,7 +634,7 @@
     "type": "reworded",
     "question": "Which shipping firm signed a partnership worth 100 million euros with Mistral?",
     "reference_answer": "CMA CGM.",
-    "answer": "Mistral AI announced a €100 million partnership with the shipping company CMA CGM in April 2025.",
+    "answer": "The shipping firm that signed a €100 million partnership with Mistral AI is CMA CGM. This was announced in April 2025.",
     "refused": false,
     "retrieved": [
       367,
@@ -664,7 +664,7 @@
     "type": "reworded",
     "question": "What were people paying on the resale market to get into Manus?",
     "reference_answer": "More than US$1,000 per invitation code.",
-    "answer": "People were paying a hefty sum on the resale market to get into Manus. Invitation codes were reportedly resold on Chinese platforms and other sites for prices ranging from ¥50,000 to ¥100,000 (approximately US$7,000 to US$13,800) at the time, with some even going for more than US$1,000.",
+    "answer": "People were paying between ¥50,000 and ¥100,000 (approximately US$7,000 to US$13,800 at the time) for invitation codes to access Manus on resale markets, according to state-owned China Daily. Some codes were even resold for more than US$1,000, as reported by The Wall Street Journal.",
     "refused": false,
     "retrieved": [
       399,
@@ -694,7 +694,7 @@
     "type": "reworded",
     "question": "According to Y Combinator, what portion of its Winter 2025 startups had code that was almost entirely written by AI?",
     "reference_answer": "25%.",
-    "answer": "According to Y Combinator, 25% of the startups in its Winter 2025 batch had codebases that were 95% AI-generated.",
+    "answer": "According to Y Combinator, 25% of startup companies in its Winter 2025 batch had codebases that were 95% AI-generated.",
     "refused": false,
     "retrieved": [
       403,
@@ -709,7 +709,7 @@
     "type": "single_fact",
     "question": "How much did the French government endow Current AI with?",
     "reference_answer": "$400 million.",
-    "answer": "The French government announced a $400 million endowment for Current AI. This initiative aims to support the creation of AI \"public goods\" like high-quality datasets and open-source tools and infrastructure.",
+    "answer": "The French government announced a $400 million endowment for Current AI.",
     "refused": false,
     "retrieved": [
       420,
@@ -724,7 +724,7 @@
     "type": "single_fact",
     "question": "What was the European Parliament's final vote on the AI Act?",
     "reference_answer": "523 for, 46 against, 49 abstaining.",
-    "answer": "The European Parliament adopted the AI Act with a final vote of 523 for, 46 against, and 49 abstaining on 13 March 2024.",
+    "answer": "The European Parliament adopted the AI Act on 13 March 2024 with a final vote of 523 for, 46 against, and 49 abstaining.",
     "refused": false,
     "retrieved": [
       443,
@@ -739,7 +739,7 @@
     "type": "reworded",
     "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
     "reference_answer": "EUR 15 million or 3% of worldwide annual turnover.",
-    "answer": "The maximum penalty for general-purpose model providers under Europe's AI law is up to EUR 15,000,000 or 3% of their worldwide annual turnover, whichever is higher. This applies specifically to cases listed in Article 101. For other operator obligations, the cap is up to EUR 7,500,000 or 1% of worldwide annual turnover.",
+    "answer": "The maximum penalty for general-purpose model providers under Europe's AI law is up to EUR 15,000,000 or 3% of their worldwide annual turnover, whichever is higher.",
     "refused": false,
     "retrieved": [
       440,
@@ -754,7 +754,7 @@
     "type": "single_fact",
     "question": "When did Alibaba release reasoning versions of its Qwen models?",
     "reference_answer": "November 2024.",
-    "answer": "Alibaba released reasoning versions of its Qwen models in November 2024.",
+    "answer": "Alibaba released reasoning versions of its Qwen LLMs in November 2024.",
     "refused": false,
     "retrieved": [
       556,
@@ -769,7 +769,7 @@
     "type": "reworded",
     "question": "How do models without reasoning usually fare on the AIME math contest?",
     "reference_answer": "They usually solve under 30% of problems.",
-    "answer": "Models without reasoning typically solve under 30% of problems on the AIME math contest. They usually don't perform as well as those that use reasoning methods, which can score between 50% and 80%. So, reasoning models generally have a significant edge in this challenging math competition.",
+    "answer": "Models without reasoning typically solve under 30% of problems on the American Invitational Mathematics Examination (AIME). If you need more details or have another question, just let me know!",
     "refused": false,
     "retrieved": [
       567,
@@ -784,7 +784,7 @@
     "type": "single_fact",
     "question": "Which US city's Department of Neighborhoods deployed a customer service AI agent in two districts?",
     "reference_answer": "Detroit.",
-    "answer": "Detroit, Michigan's Department of Neighborhoods deployed a customer service AI agent in two city districts in December 2025.",
+    "answer": "The city of Detroit, Michigan's Department of Neighborhoods deployed a customer service AI agent in two city districts in December 2025.",
     "refused": false,
     "retrieved": [
       582,
@@ -799,7 +799,7 @@
     "type": "reworded",
     "question": "What fraction of surveyed experts saw agentic AI as the likeliest present danger to the financial system?",
     "reference_answer": "44%.",
-    "answer": "In a 2025 forum, 44% of surveyed experts judged autonomous or agentic AI systems to be the most likely current source of AI-related systemic risk in finance.",
+    "answer": "In a 2025 forum, 44% of experts surveyed judged autonomous or agentic AI systems to be the most likely current source of AI-related systemic risk in finance.",
     "refused": false,
     "retrieved": [
       591,
@@ -829,7 +829,7 @@
     "type": "reworded",
     "question": "Why won't the US protect art made entirely by a machine?",
     "reference_answer": "It lacks human authorship.",
-    "answer": "The United States Copyright Office has ruled that works created by artificial intelligence without any human input cannot be copyrighted because they lack human authorship. This means that art made entirely by a machine won't be protected under U.S. copyright law. However, the office is open to refining these rules based on public input.",
+    "answer": "The United States Copyright Office has ruled that works created by artificial intelligence without any human input cannot be copyrighted because they lack human authorship. This means that art made entirely by a machine doesn't qualify for copyright protection under current U.S. law. However, the office is open to refining these rules based on public input.",
     "refused": false,
     "retrieved": [
       622,
@@ -844,7 +844,7 @@
     "type": "multi_chunk",
     "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
     "reference_answer": "Mistral (21 billion euros versus $14 billion).",
-    "answer": "Mistral AI was valued higher in 2026. By September 2026, Mistral's valuation reached €21 billion ($23.6 billion) after Samsung Electronics acquired a stake in the company. In contrast, Perplexity's valuation after its June 2025 funding round was $14 billion. So, Mistral AI was valued higher in 2026.",
+    "answer": "Mistral AI was valued higher in 2026. In September 2026, Mistral's valuation reached €21 billion ($23.6 billion) after Samsung Electronics acquired a stake in the company. In contrast, Perplexity AI's valuation after its June 2025 funding round was $14 billion. So, Mistral AI was valued higher in 2026.",
     "refused": false,
     "retrieved": [
       367,
@@ -889,7 +889,7 @@
     "type": "multi_chunk",
     "question": "Which was larger: the military AI contract xAI received, or ByteDance's offer for Butterfly Effect?",
     "reference_answer": "The xAI contract ($200 million versus about $30 million).",
-    "answer": "The military AI contract xAI received was larger. xAI's contract with the United States Department of Defense was worth $200 million, whereas ByteDance's acquisition offer for Butterfly Effect was approximately $30 million.",
+    "answer": "The military AI contract xAI received was larger. xAI's contract with the U.S. Department of Defense was $200 million, whereas ByteDance's acquisition offer for Butterfly Effect was approximately $30 million.",
     "refused": false,
     "retrieved": [
       393,
@@ -904,7 +904,7 @@
     "type": "multi_chunk",
     "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
     "reference_answer": "SpaceX's price for Cursor ($60 billion versus $34.5 billion).",
-    "answer": "Perplexity's bid for Chrome was higher at $34.5 billion compared to SpaceX's price for Cursor, which was $60 billion. So, the bigger figure was SpaceX's price for Cursor.",
+    "answer": "Perplexity's bid for Chrome was higher. Perplexity offered $34.5 billion for Chrome, whereas SpaceX paid $60 billion for Cursor.",
     "refused": false,
     "retrieved": [
       378,
@@ -934,7 +934,7 @@
     "type": "unanswerable",
     "question": "How much did OpenAI spend to train GPT-5?",
     "reference_answer": "I couldn't find an answer in the given context",
-    "answer": "I couldn't find an answer in the given context. \n\nHowever, I can tell you that GPT-5 is the latest in the series of generative pre-trained transformer models developed by OpenAI, launched on August 7, 2025. For specific details on the financial aspects of its development, you might want to check the latest reports or official announcements from OpenAI.",
+    "answer": "I couldn't find an answer in the given context.",
     "refused": true,
     "retrieved": [
       305,

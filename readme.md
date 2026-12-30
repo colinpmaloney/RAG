@@ -9,7 +9,7 @@ A question-answering app over 25 Wikipedia articles about AI, built without a RA
 | Retrieval hit rate@5 | 55/56 (98%) |
 | Retrieval MRR | 0.87 |
 | Correct answers (Amazon Nova Micro) | 51/56 (91%) |
-| Faithful answers | 50/55 (91%) |
+| Faithful answers | 51/54 (94%) |
 | Unanswerable questions refused | 11/11 |
 | Model cost per 1,000 questions | about $0.04 |
 
@@ -88,14 +88,15 @@ Quotes are used instead of chunk IDs, so the test set stays valid when the chunk
 | Embeddings only, K=10 | 51/56 | 0.76 | 29/56 | not run |
 | Added the reranker, K=5 | 54/56 | 0.88 | 38/56 | 50/56 |
 | Added keyword search | 55/56 | 0.87 | 37/56 | 51/56 |
+| Fixed a typo in the system prompt | 55/56 | 0.87 | 38/56 | 51/56 |
 
 ### What I learned
 
 - **Dilution:** a large chunk covers many topics in one embedding, so one relevant sentence barely registers. A 473-token chunk ranked 11th for a question that its key sentence alone would have ranked 1st.
 - **Smaller chunks have their own cost:** they carry less context. At K=5, going from 512 to 256 tokens raised MRR from 0.72 to 0.75 but lost a net one hit, and multi-chunk questions fell from 3/5 to 2/5.
 - **Reranking helped most:** it found three more answers than K=10 without it, while sending half as much text.
-- **A better score can hide losses:** keyword search added one retrieval hit. With Granite, correct answers then went from 38 to 37: one question was fixed and two broke. Comparing question by question shows what a total hides.
-- **The model matters as much as retrieval:** with the same chunks, Granite answered 37 and Nova Micro 51. Hit rate and MRR cannot move, because both are measured before the model is called.
+- **A better score can hide losses:** keyword search added one retrieval hit. With Granite, correct answers then went from 38 to 37: one question was fixed and two broke. Comparing question by question shows what a total hides. Nova Micro stayed at 51 when the prompt typo was fixed, but one question was gained and another lost.
+- **The model matters as much as retrieval:** with the same chunks, Granite answered 38 and Nova Micro 51. Hit rate and MRR cannot move, because both are measured before the model is called.
 - **A refusal check needs care:** models often say they cannot find an answer and then explain why. An exact match on the sentence counted only 7 of Nova Micro's 11 refusals, so the script now checks how the reply opens.
 
 ### Retrieval by chunking and K
@@ -124,10 +125,10 @@ Current setup by question type:
 | Question | What goes wrong | Stage |
 |---|---|---|
 | Whose legal fine print shaped Claude 2's principles? | The article says "terms of service", and that chunk is not retrieved | Retrieval |
-| What happened to o1 with irrelevant details? | Gives o1 the worst model's 65.7% drop | Generation |
 | When was o3 to be retired from ChatGPT? | Refuses with the evidence in hand | Generation |
-| Which came first, the EU AI Act or Llama 3? | States both dates, then picks the wrong one | Generation |
-| Which was bigger, Cursor's price or the Chrome bid? | Contradicts itself | Generation |
+| At what rate does Gemini sample sound? | Refuses with the evidence in hand | Generation |
+| Which came first, the EU AI Act or Llama 3? | Picks the wrong one, against its own dates | Generation |
+| Which was bigger, Cursor's price or the Chrome bid? | Picks the wrong one, against its own figures | Generation |
 
 ### Model comparison
 
@@ -135,14 +136,14 @@ The same retrieved chunks and system prompt, temperature 0, one run each. Costs 
 
 | | Granite 4.2 3B (local) | Nova Micro | Nova 2 Lite | Claude Haiku 4.5 |
 |---|---|---|---|---|
-| Single fact | 21/29 | 28/29 | 29/29 | 29/29 |
+| Single fact | 22/29 | 28/29 | 29/29 | 29/29 |
 | Reworded | 15/22 | 20/22 | 20/22 | 20/22 |
-| Multi-chunk | 1/5 | 3/5 | 4/5 | 5/5 |
-| **Correct** | **37/56** | **51/56** | **53/56** | **54/56** |
+| Multi-chunk | 1/5 | 3/5 | 2/5 | 5/5 |
+| **Correct** | **38/56** | **51/56** | **51/56** | **54/56** |
 | Unanswerable refused | 11/11 | 11/11 | 11/11 | 11/11 |
 | Cost per 1,000 questions | free | $0.04 | $0.46 | $1.65 |
 
-Nova Micro is the default: it is within three answers of Haiku 4.5 at about a fortieth of the cost. Differences of one to three answers are too small to rank the three Bedrock models.
+Nova Micro is the default: it matches Nova 2 Lite at about a tenth of the cost, and is within three answers of Haiku 4.5 at about a fortieth. Differences of one to three answers are too small to rank the three Bedrock models.
 
 ### Run the evals
 
