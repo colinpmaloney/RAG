@@ -26,11 +26,16 @@ export type Candidate = {
   quotes: string[];
 };
 
+/** One search's own result: chunk, score, article, section. */
+export type SearchResult = [number, number, string, string];
+
 export type Trace = {
   id: number;
   reference: string;
   faithful: boolean | null;
   note: string;
+  /** The top 10 of each search, before the two are combined. */
+  searches: { semantic: SearchResult[]; keyword: SearchResult[] };
   candidates: Candidate[];
   replies: Record<ModelKey, string>;
 };
@@ -47,6 +52,9 @@ export const TYPE_NAMES: Record<QuestionType, string> = {
   multi_chunk: "Multi-chunk",
   unanswerable: "Unanswerable",
 };
+
+/** "Llama (language model)" is just "Llama" where space is tight. */
+export const shortTitle = (title: string) => title.split(" (")[0];
 
 /** Chunks sent to the model (K in src/constants.py). */
 export const K = 5;

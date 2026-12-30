@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Candidate, Corpus } from "@/lib/types";
+import type { Candidate, Corpus, Question } from "@/lib/types";
 import { roleOf } from "./PipelineChart";
 
 const W = 720;
@@ -12,7 +12,7 @@ const py = (y: number) => PAD + y * (H - 2 * PAD);
 const median = (values: number[]) =>
   [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
 
-type Props = { corpus: Corpus; candidates: Candidate[]; question: string };
+type Props = { corpus: Corpus; candidates: Candidate[]; question: Question };
 
 export default function CorpusMap({ corpus, candidates, question }: Props) {
   const [article, setArticle] = useState<number | null>(null);
@@ -43,12 +43,12 @@ export default function CorpusMap({ corpus, candidates, question }: Props) {
   const label = article === null ? null : centres[article];
 
   return (
-    <section className="map">
+    <section className={question.hit === null ? "map unanswerable" : "map"}>
       <div>
         <h2>Where the shortlist came from</h2>
         <p>
           Each dot is one of the {corpus.points.length} chunks, placed so that chunks with similar
-          embeddings sit together. The 20 shortlisted for “{question}” are lit. Dots far apart may
+          embeddings sit together. The 20 shortlisted for “{question.question}” are lit. Dots far apart may
           still be related, because the map flattens 384 dimensions into two.
         </p>
         <ul onPointerLeave={() => setArticle(null)}>

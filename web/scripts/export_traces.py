@@ -23,6 +23,7 @@ from constants import CHUNK_TOKENS, RERANK_CANDIDATES, K
 from RagCall import RagCall
 
 CORPUS = ROOT / "corpus/corpus_beyond_july_2024.txt"
+SEARCH_RESULTS = 10  # shown for each of the two searches
 DATA = ROOT / "web/data"
 TRACES = ROOT / "web/public/traces"
 
@@ -42,9 +43,10 @@ class Retriever(RagCall):
     def _load_llm(self):
         self.provider = None
 
-    def trace(self, question: str) -> list[dict]:
+    def trace(self, question: str) -> tuple[list[dict], dict]:
         """The shortlisted chunks in reranked order, with each one's rank at
-        every stage. Follows RagCall._search."""
+        every stage, and the best results of each search on its own. Follows
+        RagCall._search."""
         query = self.sentence_model.encode(question, normalize_embeddings=True)
         semantic = self.embeddings @ query
         keyword = self.keyword_index.scores(question)
@@ -56,6 +58,11 @@ class Retriever(RagCall):
         semantic_rank, keyword_rank = ranks(semantic), ranks(keyword)
         fused_rank = {int(index): n for n, index in enumerate(fused, start=1)}
 
+        searches = {
+            name: [[int(index), round(float(scores[index]), 3)]
+                   for index in np.argsort(-scores)[:SEARCH_RESULTS]]
+            for name, scores in (("semantic", semantic), ("keyword", keyword))
+        }
         return [
             {
                 "chunk": index,
@@ -66,7 +73,7 @@ class Retriever(RagCall):
             }
             for position, (index, score, _) in enumerate(
                 self._rag_results(question, k=RERANK_CANDIDATES), start=1)
-        ]
+        ], searches
 
 
 def load(path: str):
@@ -132,7 +139,7 @@ def main() -> None:
             zip(cases, answers, grades, strict=True), start=1):
         question = case["question"]
         assert question == answer["question"] == grade["question"]
-        candidates = rag.trace(question)
+        candidates, searches = rag.trace(question)
         groups = [[normalize(q) for q in group] for group in case["source_quotes"]]
 
         ranks = [None] * len(groups)  # where each required fact first shows up
@@ -150,6 +157,12 @@ def main() -> None:
                 "text": text.strip(),
                 "quotes": [q for n in facts for q in groups[n] if q in flat],
             }
+
+        # Name every result, including ones that missed the shortlist.
+        for results in searches.values():
+            for result in results:
+                title = titles[article_of[result[0]]]
+                result += [title, section_of(rag.chunks[result[0]], title)]
 
         top = [c["chunk"] for c in candidates[:K]]
         if top != answer["retrieved"]:
@@ -173,6 +186,7 @@ def main() -> None:
             "reference": case["reference_answer"],
             "faithful": grade["faithful"],
             "note": grade["note"],
+            "searches": searches,
             "candidates": candidates,
             "replies": {key: replies[key][number - 1]["answer"] for key, _, _ in MODELS},
         })

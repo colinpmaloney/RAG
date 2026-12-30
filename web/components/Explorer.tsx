@@ -8,22 +8,31 @@ import PipelineChart from "./PipelineChart";
 import Passage from "./Passage";
 import Replies from "./Replies";
 import Scoreboard from "./Scoreboard";
+import SearchLists from "./SearchLists";
 
 const STAGES = [
   {
     name: "Search",
-    text: "Two searches rank all 650 chunks. Embeddings compare meaning, so they cope with rewording. BM25 counts shared words, so it catches exact names and numbers.",
+    text: "Two searches each rank all 650 chunks. One compares meaning, so it copes with rewording; the other matches exact words.",
   },
   {
     name: "Fuse",
-    text: "The two scores are on different scales, so reciprocal rank fusion ignores them and combines each chunk's positions. The best 20 go through.",
+    text: "The two rankings are merged by position, because their scores are on different scales (reciprocal rank fusion). The best 20 chunks go through.",
   },
   {
     name: "Rerank",
-    text: "A cross-encoder reads the question together with each of the 20 chunks and puts them in a new order. Only the top 5 are sent to the model.",
+    text: "A slower, more careful model (a cross-encoder) reads the question beside each of the 20 chunks and reorders them. Only the top 5 are sent to the language model.",
   },
 ];
-const STEP_MS = 1400;
+const STEP_MS = 2200;
+
+/** One question for each way a run can end. */
+const EXAMPLES: [number, string][] = [
+  [38, "It works"],
+  [16, "Search misses"],
+  [59, "Model slips"],
+  [3, "Unanswerable"],
+];
 
 type Filter = "all" | "wrong" | QuestionType;
 const FILTERS: [Filter, string][] = [
@@ -58,6 +67,10 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
 
   const select = useCallback((next: number) => {
     setId(next);
+    // Bring the answer back into view if the choice was made further down.
+    if (top.current && top.current.getBoundingClientRect().top < 0) {
+      top.current.scrollIntoView();
+    }
     window.history.replaceState(null, "", `#q${next}`);
   }, []);
 
@@ -154,7 +167,8 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
               <li key={q.id}>
                 <button aria-current={q.id === id} onClick={() => select(q.id)}>
                   <span>{q.question}</span>
-                  {!q.correct["nova-micro"] && <em>✕ Wrong</em>}
+                  {!q.correct["nova-micro"] && <em className="wrong">✕ Wrong</em>}
+                  {q.hit === null && <em>Unanswerable</em>}
                 </button>
               </li>
             ))}
@@ -162,8 +176,15 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
         </div>
 
         <div className="stage">
+          <div className="examples" role="group" aria-label="Example questions">
+            {EXAMPLES.map(([example, name]) => (
+              <button key={example} aria-pressed={id === example} onClick={() => select(example)}>
+                {name}
+              </button>
+            ))}
+          </div>
           <h2 aria-live="polite">{question.question}</h2>
-          <p className="outcome">{outcome(question)}</p>
+          <Result question={question} trace={trace} models={models} />
           {failed && (
             <p className="error" role="alert">
               That question didn&apos;t load. Check your connection and pick it again.
@@ -181,7 +202,7 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
                     setStage(i + 1);
                   }}
                 >
-                  {s.name}
+                  {i + 1}. {s.name}
                 </button>
               ))}
             </div>
@@ -191,48 +212,95 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
           </div>
           <p className="explain">{STAGES[stage - 1].text}</p>
 
-          <PipelineChart
-            candidates={candidates}
-            stage={stage}
-            active={active.chunk}
-            onHover={setHovered}
-            onPin={setPinned}
-          />
-          <ul className="legend">
-            <li><i className="evidence" />Contains the evidence</li>
-            <li><i className="sent" />Sent to the model (top {K})</li>
+          <div className={question.hit === null ? "plot unanswerable" : "plot"} data-stage={stage}>
+            {question.hit === null && (
+              <p className="callout">
+                <strong>Unanswerable</strong>
+                {stage === 1
+                  ? "These are just the closest matches. None of them holds the answer."
+                  : stage === 2
+                    ? "None of these 20 chunks holds the answer."
+                    : `None of these top ${K} holds the answer, so the model should refuse.`}
+              </p>
+            )}
+            {stage === 1 ? (
+              <SearchLists
+                trace={trace}
+                active={active.chunk}
+                onHover={setHovered}
+                onPin={setPinned}
+              />
+            ) : (
+              <PipelineChart
+                candidates={candidates}
+                stage={stage}
+                active={active.chunk}
+                onHover={setHovered}
+                onPin={setPinned}
+              />
+            )}
+          </div>
+          <ul className={question.hit === null ? "legend unanswerable" : "legend"}>
+            {question.hit !== null && <li><i className="evidence" />Contains the evidence</li>}
+            <li><i className="sent" />{question.hit === null ? "Sent to the model, but no answer inside" : `Sent to the model (top ${K})`}</li>
             <li><i className="rest" />Shortlisted, then dropped</li>
+            {stage === 1 && <li><i className="out" />Never shortlisted</li>}
           </ul>
         </div>
 
-        <Passage candidate={active} />
+        <Passage candidate={active} answerable={question.hit !== null} />
       </section>
 
       <Replies trace={trace} question={question} models={models} />
-      <CorpusMap corpus={corpus} candidates={candidates} question={question.question} />
+      <CorpusMap corpus={corpus} candidates={candidates} question={question} />
       <Scoreboard
         questions={questions}
         models={models}
         selected={id}
-        onSelect={(next) => {
-          select(next);
-          top.current?.scrollIntoView();
-        }}
+        onSelect={select}
       />
     </>
   );
 }
 
-function outcome(q: Question): string {
-  const kind = TYPE_NAMES[q.type];
-  if (q.hit === null) {
-    return `${kind}: the articles don't say, so the right reply is to refuse.`;
-  }
+const ordinals = new Intl.PluralRules("en", { type: "ordinal" });
+const SUFFIX: Record<string, string> = { one: "st", two: "nd", few: "rd", other: "th" };
+const ordinal = (n: number) => `${n}${SUFFIX[ordinals.select(n)]}`;
+
+/** The end of the story, told first: what was replied and whether it was right. */
+function Result({ question: q, trace, models }: { question: Question; trace: Trace; models: Model[] }) {
   const right = q.correct["nova-micro"];
-  if (!q.hit) {
-    return `${kind}: the top ${K} are missing evidence, and Nova Micro answered ${right ? "correctly anyway" : "wrongly"}.`;
+  if (q.hit === null) {
+    const refused = models.filter((m) => q.correct[m.key]).length;
+    return (
+      <div className="result none">
+        <h3>Unanswerable on purpose</h3>
+        <p>
+          None of the articles say. Search still returns its {K} closest chunks, so the model has
+          to notice that they don&apos;t help and refuse. {" "}
+          {refused === models.length ? `All ${refused}` : `${refused} of ${models.length}`} models did.
+        </p>
+      </div>
+    );
   }
-  return right
-    ? `${kind}: the evidence was found and Nova Micro answered correctly.`
-    : `${kind}: the evidence was found, but Nova Micro still got it wrong.`;
+  const evidence = trace.candidates.filter((c) => c.quotes.length);
+  // With one evidence chunk, its journey can be told in a sentence.
+  const only = evidence.length === 1 ? evidence[0] : null;
+  const [before, after] = only ? [only.fused, only.rerank[0]] : [0, 0];
+  const why = !q.hit
+    ? only
+      ? `The evidence only ranked ${ordinal(after)}. The model sees the top ${K}, so it never got it.`
+      : `Some of the evidence missed the top ${K}, so the model never got it.`
+    : !right
+      ? "The evidence reached the model, so this mistake is the model's."
+      : before > after
+        ? `Reranking lifted the evidence from ${ordinal(before)} to ${ordinal(after)}, so the model saw it.`
+        : "The evidence reached the model.";
+  return (
+    <div className={right ? "result good" : "result bad"}>
+      <h3>{right ? "✓ Answered correctly" : "✕ Answered wrongly"}</h3>
+      <p>{trace.replies["nova-micro"]}</p>
+      <p className="why">{why}</p>
+    </div>
+  );
 }
