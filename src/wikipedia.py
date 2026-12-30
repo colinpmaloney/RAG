@@ -9,7 +9,7 @@ import urllib.request
 
 API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia asks API clients to send a descriptive User-Agent.
-HEADERS = {"User-Agent": "rag-learning-project/0.1 (personal study; contact: you@example.com)"}
+HEADERS = {"User-Agent": "rag-learning-project/0.1 (personal study)"}
 
 
 def _query(**params) -> dict:
