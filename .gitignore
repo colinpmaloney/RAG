@@ -17,3 +17,6 @@ models
 .DS_Store
 .ipynb_checkpoints/
 graphify-out/
+
+# test
+test.ipynb

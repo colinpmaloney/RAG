@@ -18,10 +18,10 @@ FALLBACK = "i couldn't find an answer in the given context"
 
 
 def refused(answer):
-    """True only if the whole reply is the fallback, ignoring case, spacing,
-    surrounding quotes and the final period."""
+    """True if the reply opens with the fallback sentence, ignoring case,
+    spacing and quotes. Models often add an explanation after it."""
     text = " ".join(answer.split()).lower()
-    return text.strip("\"' .") == FALLBACK
+    return text.lstrip("\"' ").startswith(FALLBACK)
 
 
 # No web search, so scores stay comparable and unanswerable stays unanswerable.

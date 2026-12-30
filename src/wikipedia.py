@@ -3,6 +3,7 @@
 Wikipedia text is CC BY-SA 4.0.
 """
 import json
+import time
 import urllib.parse
 import urllib.request
 
@@ -15,8 +16,17 @@ def _query(**params) -> dict:
     params = {"action": "query", "format": "json", **params}
     url = f"{API}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)["query"]
+    for wait in (1, 2, None):
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.load(resp)
+        if "query" in data:
+            return data["query"]
+        # Errors such as "search is too busy" arrive as a normal response and
+        # usually clear within seconds.
+        if wait is None:
+            error = data.get("error", {}).get("info", "no results in the reply")
+            raise RuntimeError(f"Wikipedia: {error}")
+        time.sleep(wait)
 
 
 def search_title(topic: str) -> str | None:

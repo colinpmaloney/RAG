@@ -4,8 +4,8 @@
     "incorrect_ids": [
       1,
       9,
+      13,
       16,
-      18,
       20,
       29,
       35,
@@ -15,53 +15,50 @@
       46,
       52,
       54,
+      55,
       56,
       57,
       58,
       60,
       61
     ],
-    "single_fact": "23/29",
-    "reworded": "14/22",
+    "single_fact": "21/29",
+    "reworded": "15/22",
     "multi_chunk": "1/5",
-    "answerable_total": "38/56"
+    "answerable_total": "37/56"
   },
   "nova-micro": {
     "incorrect_ids": [
       16,
-      18,
       21,
       29,
       59,
       61
     ],
     "single_fact": "28/29",
-    "reworded": "19/22",
+    "reworded": "20/22",
     "multi_chunk": "3/5",
-    "answerable_total": "50/56"
+    "answerable_total": "51/56"
   },
   "nova-2-lite": {
     "incorrect_ids": [
       16,
-      18,
       21,
-      59,
-      60
+      59
     ],
     "single_fact": "29/29",
-    "reworded": "19/22",
-    "multi_chunk": "3/5",
-    "answerable_total": "51/56"
+    "reworded": "20/22",
+    "multi_chunk": "4/5",
+    "answerable_total": "53/56"
   },
   "haiku-4.5": {
     "incorrect_ids": [
       16,
-      18,
       20
     ],
     "single_fact": "29/29",
-    "reworded": "19/22",
+    "reworded": "20/22",
     "multi_chunk": "5/5",
-    "answerable_total": "53/56"
+    "answerable_total": "54/56"
   }
 }

@@ -1,4 +1,4 @@
-"""Download plain-text Wikipedia articles on Star Wars into corpus.txt.
+"""Download the plain-text Wikipedia articles that make up the corpus.
 
 Uses only the standard library. Run from corpus/: python corpus_build.py
 Wikipedia text is CC BY-SA 4.0, so keep the attribution note if you share the corpus.
@@ -65,7 +65,7 @@ def main() -> None:
     )
     with open("corpus_beyond_july_2024.txt", "w", encoding="utf-8") as f:
         f.write(attribution + "\n\n=====\n\n".join(chunks))
-    print(f"Wrote corpus.txt with {len(chunks)} articles")
+    print(f"Wrote corpus_beyond_july_2024.txt with {len(chunks)} articles")
 
 
 if __name__ == "__main__":

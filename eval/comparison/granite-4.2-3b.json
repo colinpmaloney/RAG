@@ -7,7 +7,7 @@
   {
     "id": 2,
     "question": "When did OpenAI's AI video generator stop working on phones?",
-    "answer": "The Sora video generator stopped working on phones on April 26, 2026."
+    "answer": "The Sora AI video generator stopped working on phones on April 26, 2026."
   },
   {
     "id": 3,
@@ -62,7 +62,7 @@
   {
     "id": 13,
     "question": "In how many countries did Claude Duet launch?",
-    "answer": "Claude Duet launched in 153 countries."
+    "answer": "I couldn't find an answer in the given context."
   },
   {
     "id": 14,
@@ -82,17 +82,17 @@
   {
     "id": 17,
     "question": "When was Musk's chatbot changed to stop spreading false election claims?",
-    "answer": "The chatbot was changed to stop spreading false election claims in August 2024."
+    "answer": "Musk's chatbot was changed to stop spreading false election claims in August 2024."
   },
   {
     "id": 18,
     "question": "How big is the trimmed-down version of the Humanity's Last Exam benchmark?",
-    "answer": "I couldn't find an answer in the given context."
+    "answer": "The trimmed-down version of the Humanity's Last Exam benchmark has 1,000 questions."
   },
   {
     "id": 19,
     "question": "When did Nvidia's big developer conference go back to being held face to face?",
-    "answer": "Nvidia's GPU Technology Conference (GTC) returned to an in-person format in San Jose, California, in March 2024."
+    "answer": "Nvidia's GPU Technology Conference (GTC) returned to an in-person format in March 2024."
   },
   {
     "id": 20,
@@ -102,7 +102,7 @@
   {
     "id": 21,
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
-    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly—by −17.5% for o1-preview and −29.1% for o1-mini."
+    "answer": "When irrelevant details were slipped into problems, o1's performance dropped significantly—by −17.5% for o1-preview and −29.1% for o1-mini."
   },
   {
     "id": 22,
@@ -132,7 +132,7 @@
   {
     "id": 27,
     "question": "What punishing work schedule does DeepSeek's workplace culture steer clear of?",
-    "answer": "DeepSeek steers clear of the \"996\" work schedule, which involves working from 9:00 AM to 9:00 PM, six days a week."
+    "answer": "DeepSeek avoids the \"996\" schedule, which means employees do not work from 9:00 AM to 9:00 PM, six days a week."
   },
   {
     "id": 28,
@@ -147,7 +147,7 @@
   {
     "id": 30,
     "question": "How well did o3 do on the test of fixing real GitHub issues?",
-    "answer": "On the SWE-bench Verified benchmark, o3 achieved a score of 71.7%, compared to 48.9% for o1. This indicates that o3 performed significantly better at fixing real GitHub issues than o1."
+    "answer": "On the SWE-bench Verified benchmark, o3 scored 71.7% for solving real GitHub issues, compared to 48.9% for o1."
   },
   {
     "id": 31,
@@ -187,7 +187,7 @@
   {
     "id": 38,
     "question": "Where does the name of OpenAI's video model come from?",
-    "answer": "The name of OpenAI's video model, Sora, comes from the Japanese word for \"sky,\" symbolizing its limitless creative potential."
+    "answer": "The name \"Sora\" comes from the Japanese word for \"sky,\" which was chosen to signify the model's limitless creative potential."
   },
   {
     "id": 39,
@@ -262,7 +262,7 @@
   {
     "id": 53,
     "question": "Which US city's Department of Neighborhoods deployed a customer service AI agent in two districts?",
-    "answer": "The city of Kyle, Texas deployed an AI agent from Salesforce in March 2025 for 311 customer service. In December 2025, the Department of Neighborhoods in Detroit, Michigan, partnered with a local business to deploy a customer service AI agent in two city districts."
+    "answer": "The city of Detroit, Michigan, in Michigan, deployed a customer service AI agent in two city districts through its Department of Neighborhoods."
   },
   {
     "id": 54,
@@ -272,7 +272,7 @@
   {
     "id": 55,
     "question": "Which actors' union president called AI an existential threat to creative professions?",
-    "answer": "Fran Drescher, president of the Screen Actors Guild, called AI an existential threat to creative professions."
+    "answer": "I couldn't find an answer in the given context."
   },
   {
     "id": 56,

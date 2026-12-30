@@ -1,31 +1,42 @@
-# RAG Development Journey
+# RAG from Scratch, Measured
 
-This repository documents my journey learning Retrieval-Augmented Generation (RAG). I will keep updating and improving the code as I learn more about the topic.
+A question-answering app over 25 Wikipedia articles about AI, built without a RAG framework to learn how each stage works. Every change to it is measured with an evaluation set.
 
-## Current State
+**Current results** on 56 answerable and 11 unanswerable questions:
 
-The app is a text-based RAG pipeline. Retrieval runs on the local machine, and answers are generated on Amazon Bedrock when AWS credentials are set.
+| Measure | Result |
+|---|---|
+| Retrieval hit rate@5 | 55/56 (98%) |
+| Retrieval MRR | 0.87 |
+| Correct answers (Amazon Nova Micro) | 51/56 (91%) |
+| Faithful answers | 50/55 (91%) |
+| Unanswerable questions refused | 11/11 |
+| Model cost per 1,000 questions | about $0.04 |
 
-- **Embeddings:** the `BAAI/bge-small-en-v1.5` model, loaded through `sentence-transformers`, converts text into normalized 384-dimensional vectors.
-- **Retrieval:** cosine similarity shortlists 20 chunks, then the `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker picks the best K=5.
-- **Web search:** on Bedrock, the model can call a `wikipedia_search` tool when the corpus lacks an answer. The article is chunked and searched the same way as the corpus, up to 3 searches per question. `answer_eval.py` turns it off.
-- **Generation:** the matched chunks, along with the query, are passed to the LLM as context to produce a natural language response.
-- **LLM:** Amazon Nova Micro on Bedrock, streamed through the Converse API. The open-source `granite4.2:3b` model can be run locally through MLX-LM instead.
+Answers were graded by an AI assistant (Claude) and have not been checked by hand.
 
-## Progress So Far
+## How It Works
 
-Retrieval and answers are scored separately, so each gain can be traced to one stage.
+```mermaid
+flowchart LR
+    Q[Question] --> S[Embedding search]
+    Q --> K[BM25 keyword search]
+    S --> F[Reciprocal rank fusion<br/>top 20]
+    K --> F
+    F --> R[Cross-encoder reranker<br/>top 5]
+    R --> L[LLM on Bedrock]
+    L -->|not in the corpus| W[wikipedia_search tool]
+    W --> L
+    L --> A[Answer]
+```
 
-| Setup | Hit rate | MRR | Correct answers |
-|---|---|---|---|
-| Embeddings only, K=10, Granite | 51/56 (91%) | 0.76 | 29/56 (52%) |
-| Added the reranker, K=5, Granite | 54/56 (96%) | 0.88 | 38/56 (68%) |
-| Same retrieval, Nova Micro | 54/56 (96%) | 0.88 | 50/56 (89%) |
+- **Chunking:** the corpus is split into 650 chunks of at most 256 tokens. A chunk without its topic heading has one added.
+- **Hybrid search:** `BAAI/bge-small-en-v1.5` embeddings and a BM25 index each rank every chunk. Reciprocal rank fusion merges the rankings by position, because their scores are on different scales.
+- **Reranking:** `cross-encoder/ms-marco-MiniLM-L-6-v2` reads the question and each of the 20 shortlisted chunks together and keeps the best 5.
+- **Generation:** Amazon Nova Micro, streamed through the Bedrock Converse API. IBM's `granite4.2:3b` can be run locally through MLX-LM instead.
+- **Agent loop:** when the chunks lack an answer, the model can search Wikipedia. The article is chunked and ranked the same way as the corpus, with up to 3 rounds of tool calls per question.
 
-- **The reranker** raised hit rate and MRR, which also helped the answers.
-- **Nova Micro** raised correct answers only. The answer model cannot change hit rate or MRR, because both are measured before it is called.
-
-Correctness was judged by an AI assistant (Claude) and has not been checked by hand.
+Retrieval, reranking and keyword search run on the local machine.
 
 ## Setup
 
@@ -45,106 +56,121 @@ Then run the app from the project root:
 python src/main.py
 ```
 
-Variables already set in your shell override the file.
+Type a question, or `/tokens` to see the context size, `/clear` to start over, and `x` to quit.
 
-Without AWS credentials, the app runs the local Granite model instead (Apple silicon only). To force either one, set `LLM_PROVIDER` in `src/constants.py` to `"bedrock"` or `"local"`. Expired credentials still count as set, so sign in again if Bedrock reports an expired token. Both eval scripts load the app, and `answer_eval.py` uses whichever provider is set.
+Without AWS credentials, the app runs the local Granite model (Apple silicon only) with no web search. To force either one, set `LLM_PROVIDER` in `src/constants.py` to `"bedrock"` or `"local"`. Variables already set in your shell override `.env.local`.
 
-## Retrieval Eval
+## Evaluation
 
-The retriever is scored against 67 hand-checked cases in `eval/test_set.json`: 56 answerable questions covering all 25 articles, and 11 unanswerable ones kept for scoring answers later. Each case lists the facts it needs in `source_quotes`, and each fact lists every wording of it found in the corpus. A question counts as a hit when the top K chunks contain at least one wording of every fact, ignoring differences in whitespace.
+Retrieval and answers are scored separately, so a wrong answer can be traced to the stage that caused it.
 
-### Results
+### Test set
+
+`eval/test_set.json` has 67 cases: 29 single-fact, 22 reworded (the question avoids the article's wording), 5 multi-chunk and 11 unanswerable. Each answerable case has a reference answer and, in `source_quotes`, the facts it needs with every wording of them found in the corpus.
+
+Quotes are used instead of chunk IDs, so the test set stays valid when the chunking changes.
+
+### Metrics
+
+| Metric | A question counts when |
+|---|---|
+| Hit rate@5 | the top 5 chunks contain every required fact |
+| MRR | scored as 1 / rank of the chunk that completes the facts |
+| Correct | the reply agrees with the reference answer, or refuses an unanswerable question |
+| Faithful | the retrieved chunks support everything the reply says |
+
+### Progress
+
+| Setup | Hit rate | MRR | Correct, Granite | Correct, Nova Micro |
+|---|---|---|---|---|
+| Embeddings only, K=10 | 51/56 | 0.76 | 29/56 | not run |
+| Added the reranker, K=5 | 54/56 | 0.88 | 38/56 | 50/56 |
+| Added keyword search | 55/56 | 0.87 | 37/56 | 51/56 |
+
+### What I learned
+
+- **Dilution:** a large chunk covers many topics in one embedding, so one relevant sentence barely registers. A 473-token chunk ranked 11th for a question that its key sentence alone would have ranked 1st.
+- **Smaller chunks have their own cost:** they carry less context. At K=5, going from 512 to 256 tokens raised MRR from 0.72 to 0.75 but lost a net one hit, and multi-chunk questions fell from 3/5 to 2/5.
+- **Reranking helped most:** it found three more answers than K=10 without it, while sending half as much text.
+- **A better score can hide losses:** keyword search added one retrieval hit. With Granite, correct answers then went from 38 to 37: one question was fixed and two broke. Comparing question by question shows what a total hides.
+- **The model matters as much as retrieval:** with the same chunks, Granite answered 37 and Nova Micro 51. Hit rate and MRR cannot move, because both are measured before the model is called.
+- **A refusal check needs care:** models often say they cannot find an answer and then explain why. An exact match on the sentence counted only 7 of Nova Micro's 11 refusals, so the script now checks how the reply opens.
+
+### Retrieval by chunking and K
 
 | Chunking | Chunks | K | Hit rate | MRR | Tokens sent per question |
 |---|---|---|---|---|---|
-| Top-level headings only | 159 | 5 | 51/56 (91%) | 0.71 | not measured |
-| 512-token limit | 331 | 5 | 49/56 (88%) | 0.70 | not measured |
-| 512, with missing headings added | 350 | 5 | 49/56 (88%) | 0.72 | about 1,700 |
-| 512, with missing headings added | 350 | 10 | 53/56 (95%) | 0.73 | about 3,500 |
-| 256, with missing headings added | 650 | 5 | 48/56 (86%) | 0.75 | about 1,000 |
-| 256, with missing headings added | 650 | 10 | 51/56 (91%) | 0.76 | about 2,000 |
-| **256, reranked from 20 candidates (current)** | **650** | **5** | **54/56 (96%)** | **0.88** | **about 1,000** |
+| Top-level headings only | 159 | 5 | 51/56 | 0.71 | not measured |
+| 512-token limit | 331 | 5 | 49/56 | 0.70 | not measured |
+| 512, with missing headings added | 350 | 5 | 49/56 | 0.72 | about 1,700 |
+| 512, with missing headings added | 350 | 10 | 53/56 | 0.73 | about 3,500 |
+| 256, with missing headings added | 650 | 5 | 48/56 | 0.75 | about 1,000 |
+| 256, with missing headings added | 650 | 10 | 51/56 | 0.76 | about 2,000 |
+| 256, reranked from 20 | 650 | 5 | 54/56 | 0.88 | about 1,000 |
+| **256, hybrid search, reranked (current)** | **650** | **5** | **55/56** | **0.87** | **about 1,000** |
 
 Current setup by question type:
 
-| Question type | Hit rate@5 | MRR |
+| Question type | Hit rate@5 | MRR | Correct, Nova Micro |
+|---|---|---|---|
+| Single fact | 29/29 | 0.98 | 28/29 |
+| Reworded | 21/22 | 0.84 | 20/22 |
+| Multi-chunk | 5/5 | 0.37 | 3/5 |
+
+### Where it still fails
+
+| Question | What goes wrong | Stage |
 |---|---|---|
-| Single fact | 29/29 (100%) | 0.98 |
-| Reworded | 20/22 (91%) | 0.86 |
-| Multi-chunk | 5/5 (100%) | 0.37 |
+| Whose legal fine print shaped Claude 2's principles? | The article says "terms of service", and that chunk is not retrieved | Retrieval |
+| What happened to o1 with irrelevant details? | Gives o1 the worst model's 65.7% drop | Generation |
+| When was o3 to be retired from ChatGPT? | Refuses with the evidence in hand | Generation |
+| Which came first, the EU AI Act or Llama 3? | States both dates, then picks the wrong one | Generation |
+| Which was bigger, Cursor's price or the Chrome bid? | Contradicts itself | Generation |
 
-### Findings
+### Model comparison
 
-- **Dilution:** a large chunk covers many topics in one embedding, so a single relevant sentence barely registers. One 473-token chunk ranked 11th for a question that its key sentence alone would have ranked 1st.
-- **Concentrated chunks bring their own problem:** smaller chunks carry less surrounding context. At K=5, moving from 512 to 256 tokens ranked found evidence slightly higher (MRR 0.72 to 0.75) but lost a net one hit, and multi-chunk questions fell from 3/5 to 2/5. That chunk also ranked lower (14th), as more chunks competed with it.
-- **Raising K gives some context back:** 256 tokens at K=10 found two more than 512 at K=5, while sending about 15% more text. The difference is too small to be conclusive.
-- **Reranking helped most:** reading the query and chunk together found three more answers than K=10 without it, while sending half as much text.
-- **A higher K is not a better retriever:** 512 tokens at K=10 scored highest, but sends about twice as much text. Whether that helps the answers still needs to be measured.
+The same retrieved chunks and system prompt, temperature 0, one run each. Costs are `us-east-1` list prices applied to measured token counts. Faithfulness was graded for Nova Micro only.
 
-Run it from the project root:
+| | Granite 4.2 3B (local) | Nova Micro | Nova 2 Lite | Claude Haiku 4.5 |
+|---|---|---|---|---|
+| Single fact | 21/29 | 28/29 | 29/29 | 29/29 |
+| Reworded | 15/22 | 20/22 | 20/22 | 20/22 |
+| Multi-chunk | 1/5 | 3/5 | 4/5 | 5/5 |
+| **Correct** | **37/56** | **51/56** | **53/56** | **54/56** |
+| Unanswerable refused | 11/11 | 11/11 | 11/11 | 11/11 |
+| Cost per 1,000 questions | free | $0.04 | $0.46 | $1.65 |
+
+Nova Micro is the default: it is within three answers of Haiku 4.5 at about a fortieth of the cost. Differences of one to three answers are too small to rank the three Bedrock models.
+
+### Run the evals
 
 ```bash
 python eval/retrieval_eval.py
 ```
 
-To see which chunks a single question retrieves, open `eval/eval.ipynb`.
-
-## Answer Eval
-
-The results in this section, and the replies and grades saved in `eval/`, are from the local Granite model. See Model Comparison for Nova Micro. With AWS credentials set, running the script replaces `eval/answers.json` with Nova Micro replies, and `eval/grades.json` no longer matches.
-
-The script also marks each reply that is only the "couldn't find an answer" sentence, and prints how many unanswerable and answerable questions were refused.
-
-`eval/answer_eval.py` asks the app all 67 questions, each with a cleared context, and saves the replies to `eval/answers.json`. The grades in `eval/grades.json` were judged by an AI assistant (Claude) and have not yet been checked by hand. They need to be redone after each new run.
-
-A reply is **correct** if it agrees with the reference answer, and **faithful** if the retrieved chunks support what it says.
-
-| Setup | Correct | Faithful (of those answered) | Refused with the evidence retrieved | Unanswerable refused |
-|---|---|---|---|---|
-| K=10, Python tuples of score and chunk | 32/56 (57%) | 31/32 | 19 | 11/11 |
-| K=10, plain text chunks | 29/56 (52%) | 28/30 | 21 | 11/11 |
-| **Reranked K=5, plain text (current)** | **38/56 (68%)** | **37/38** | **16** | **11/11** |
-
-Current setup by question type:
-
-| Question type | Correct |
-|---|---|
-| Single fact | 23/29 |
-| Reworded | 14/22 |
-| Multi-chunk | 1/5 |
-
-### Findings
-
-- **The model is the weaker part:** retrieval finds the evidence for 54 of 56 questions, but the model often replies that it could not find an answer.
-- **Fewer, better chunks helped:** reranking to 5 chunks raised correct answers from 29 to 38.
-- **A perfect refusal score can mislead:** a model that refuses often will do well on unanswerable questions.
-
-## Model Comparison
-
-The same retrieved chunks and system prompt were sent to Granite and to three models on Amazon Bedrock (temperature 0, one run each). Correctness was judged by an AI assistant (Claude) and not checked by hand; faithfulness was not graded. Costs are `us-east-1` list prices applied to the measured token counts.
-
-| | Granite 4.2 3B (local) | Nova Micro | Nova 2 Lite | Claude Haiku 4.5 |
-|---|---|---|---|---|
-| Single fact | 23/29 | 28/29 | 29/29 | 29/29 |
-| Reworded | 14/22 | 19/22 | 19/22 | 19/22 |
-| Multi-chunk | 1/5 | 3/5 | 3/5 | 5/5 |
-| **Correct** | **38/56** | **50/56** | **51/56** | **53/56** |
-| Unanswerable refused | 11/11 | 11/11 | 11/11 | 11/11 |
-| Cost per 1,000 questions | free | $0.04 | $0.45 | $1.65 |
-
-Nova Micro gives nearly the accuracy of Nova 2 Lite at about a tenth of the cost. Differences of one to three answers are too small to rank models. The replies and grades are in `eval/comparison/`.
-
-Nova Micro's wording varies between runs even at temperature 0. A second run through the app matched 46 of 67 replies word for word, and one previously correct answer became a refusal.
-
-Run it from the project root:
-
 ```bash
 python eval/answer_eval.py
 ```
 
-## Future Improvements
+```bash
+python eval/compare_models.py
+```
 
-- Check the answer grades by hand, then test an LLM judge against them
-- Better chunking algorithm
-- Updating the document corpus at run time
-- Multi-threaded Wikipedia requests for multiple sources
+The first runs locally. The second saves replies to `eval/answers.json`, and the third saves each model's replies to `eval/comparison/`. Both call Bedrock. Grades are made separately and saved in `eval/grades.json` and `eval/comparison/grades.json`, so they need redoing after a new run. To see which chunks one question retrieves, open `eval/eval.ipynb`.
+
+## Limitations
+
+- The grades have not been checked by a person.
+- The retriever hits 55 of 56 questions, so the test set can no longer show much improvement.
+- Five multi-chunk questions are too few to compare setups on that type.
+- Replies vary between runs, even at temperature 0.
+- Nova Micro sometimes adds facts from its own training, despite being told to use only the context. A test question about the Eiffel Tower got an outdated height this way.
+- Follow-up questions are searched as typed, so "Who created it?" loses what "it" refers to.
+- The evals turn web search off, so the agent loop has only been tried by hand.
+
+## Next Steps
+
+- Check the grades by hand, then test an LLM judge against them
+- Add harder questions, especially multi-chunk ones
+- Rewrite follow-up questions before retrieval
+- Evaluate the web search tool

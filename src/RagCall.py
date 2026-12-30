@@ -13,13 +13,15 @@ from constants import (BEDROCK_MODEL, BEDROCK_REGION, CHUNK_TOKENS, LLM_MODEL,
                        LLM_PROVIDER, MAX_TOKENS, MAX_TOOL_ROUNDS, RERANK_CANDIDATES,
                        RERANKER_MODEL, RRF_K, SENTENCE_TRANSFORMER_MODEL, K)
 from keyword_search import BM25
-from prompt import SYSTEM_PROMPT, TOOL_PROMPT
+from prompt import FALLBACK_ANSWER, SYSTEM_PROMPT, TOOL_PROMPT
 from thinking_filter import ThinkingFilter
 from tools import tools
 from wikipedia import fetch_article, search_title
 
 logging.getLogger("huggingface_hub").setLevel(
     logging.ERROR)  # hides the unauthenticated warning
+
+FALLBACK = FALLBACK_ANSWER.lower()
 
 # Settings such as AWS_PROFILE. Variables already set in the shell win.
 load_dotenv(Path(__file__).resolve().parent.parent / ".env.local")
@@ -176,16 +178,25 @@ class RagCall:
                   else self._stream_local)
 
         model_response = ""
+        shown = False
         for text in stream(messages):
             if text is None:  # a tool call: what came before isn't the answer
-                model_response = ""
-                print()
+                if shown:
+                    print()
+                model_response, shown = "", False
                 continue
-            if not model_response:
-                text = text.lstrip()  # no blank lines before the reply
             model_response += text
-            print(text, end='', flush=True)
+            if shown:
+                print(text, end='', flush=True)
+            # A reply that so far reads as a refusal is held back, because a
+            # tool call may follow and replace it.
+            elif not FALLBACK.startswith(
+                    model_response.strip().lower().rstrip('.')):
+                print(model_response.lstrip(), end='', flush=True)
+                shown = True
         model_response = model_response.strip()
+        if not shown:
+            print(model_response, end='')
 
         # Saved only after a full reply, so a failed call leaves no half turn.
         self.messages = messages + [
@@ -224,7 +235,7 @@ class RagCall:
                 for block in content if 'toolUse' in block
             ]})
 
-        yield "I couldn't find an answer in the given context"
+        yield FALLBACK_ANSWER
 
     def _converse(self, prompt: str, turns: list[dict], options: dict):
         """One model call. Yields the text to show, then returns the reply's
@@ -279,7 +290,9 @@ class RagCall:
             print(f"[Searching Wikipedia: {topic}]", flush=True)
             result, status = self._wikipedia_search(topic), 'success'
         except Exception as exc:  # network trouble, bad input and so on
-            result, status = f"The search failed: {exc}", 'error'
+            result, status = (
+                f"The search failed: {exc}. Tell the user the search failed. "
+                "Do not answer from your own knowledge."), 'error'
 
         return {'toolResult': {
             'toolUseId': call['toolUseId'],

@@ -7,7 +7,7 @@
   {
     "id": 2,
     "question": "When did OpenAI's AI video generator stop working on phones?",
-    "answer": "The AI video generator Sora stopped working on phones on April 26, 2026, when the app was shut down."
+    "answer": "The AI video generator from OpenAI, known as Sora, stopped working on phones on April 26, 2026. This was when the Sora app was officially shut down."
   },
   {
     "id": 3,
@@ -17,7 +17,7 @@
   {
     "id": 4,
     "question": "How many MCP servers were reportedly running in production by mid-2026?",
-    "answer": "By mid-2026, more than 10,000 MCP servers were reportedly deployed in production."
+    "answer": "By mid-2026, more than 10,000 MCP servers had reportedly been deployed in production."
   },
   {
     "id": 5,
@@ -27,12 +27,12 @@
   {
     "id": 6,
     "question": "Who coined the term 'vibe coding', and when?",
-    "answer": "The term 'vibe coding' was coined by computer scientist Andrej Karpathy in February 2025. He's a co-founder of OpenAI and previously led AI efforts at Tesla. It's a fascinating approach where developers describe tasks in natural language, and an AI generates the code for them."
+    "answer": "The term 'vibe coding' was coined by computer scientist Andrej Karpathy in February 2025. He's a co-founder of OpenAI and a former AI leader at Tesla. It's a fascinating approach where developers describe tasks in natural language, and AI generates the code for them!"
   },
   {
     "id": 7,
     "question": "What is the estimated output of the solar farm xAI planned near Colossus?",
-    "answer": "The solar farm xAI planned near Colossus is estimated to produce 30 megawatts of electricity, which is 10% of the data center's estimated power use."
+    "answer": "The estimated output of the solar farm xAI planned near Colossus is 30 megawatts of electricity, which is 10% of the data center's estimated power use."
   },
   {
     "id": 8,
@@ -62,7 +62,7 @@
   {
     "id": 13,
     "question": "In how many countries did Claude Duet launch?",
-    "answer": "Claude Duet launched in 153 countries on December 10, 2026, excluding the EU, the UK, and Switzerland."
+    "answer": "Claude Duet launched in 153 countries, excluding the EU, the UK, and Switzerland."
   },
   {
     "id": 14,
@@ -72,22 +72,22 @@
   {
     "id": 15,
     "question": "How quickly did Larry Ellison suggest a custom cancer shot could be designed?",
-    "answer": "Larry Ellison suggested that a custom mRNA vaccine against cancer could be designed \"robotically\" or with AI in about 48 hours. This was part of the excitement around the Stargate Project's potential in AI-facilitated medical advancements."
+    "answer": "Larry Ellison suggested that a custom cancer vaccine could be designed \"robotically\" or with AI in about 48 hours. This was part of the announcement for Stargate LLC, which President Trump called \"the largest AI infrastructure project in history.\""
   },
   {
     "id": 16,
     "question": "Which tech company's legal fine print helped shape the guiding principles of Claude 2?",
-    "answer": "The guiding principles of Claude 2 were shaped by concepts taken from the 1948 UN Universal Declaration of Human Rights. \n\n"
+    "answer": "The guiding principles of Claude 2 were shaped by the UN Universal Declaration of Human Rights. This is evident in the original constitutions that Anthropic used to train the model."
   },
   {
     "id": 17,
     "question": "When was Musk's chatbot changed to stop spreading false election claims?",
-    "answer": "In August 2024, Musk's chatbot, Grok, was updated to stop spreading false claims about the 2024 United States presidential election. This change came after it had previously falsely claimed that the Democratic Party couldn't change its candidate due to Biden's withdrawal happening after the ballot deadline in nine states. Following requests from several Secretaries of State, Grok was updated to direct users to the vote.gov website for election-related queries."
+    "answer": "Musk's chatbot, Grok, was altered in August 2024 to stop producing misinformation about the 2024 United States presidential election. This change was made after it had falsely claimed that the Democratic Party couldn't change its candidate due to Biden's withdrawal after the ballot deadline in nine states. Following a request from several Secretaries of State, Grok was updated to direct users to the vote.gov website for election-related queries."
   },
   {
     "id": 18,
     "question": "How big is the trimmed-down version of the Humanity's Last Exam benchmark?",
-    "answer": "The trimmed-down version of the Humanity's Last Exam benchmark, known as HLE, includes 2,500 questions. It's a comprehensive test designed to evaluate expert-level reasoning across various subjects."
+    "answer": "The trimmed-down version of the Humanity's Last Exam benchmark, known as HLE-Diamond, consists of 1,000 questions."
   },
   {
     "id": 19,
@@ -102,22 +102,22 @@
   {
     "id": 21,
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
-    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly. Specifically, the model's performance decreased by −65.7% in the worst-case scenario, compared to its best benchmark results. This indicates that o1 struggles more with problems that include extraneous information."
+    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly. Specifically, adding extraneous but logically inconsequential information caused a performance drop of −65.7%. This shows that o1 struggles with maintaining accuracy when faced with unnecessary information."
   },
   {
     "id": 22,
     "question": "How many employees does DeepSeek have?",
-    "answer": "I couldn't find an answer in the given context. For specific details about the number of employees at DeepSeek, I recommend checking the latest company reports or official announcements from the organization."
+    "answer": "I couldn't find an answer in the given context regarding the exact number of employees at DeepSeek. However, it's clear that the company values a diverse range of expertise and hires individuals right out of university, as well as those without traditional computer science backgrounds. For precise employee numbers, you might want to check the latest company reports or official announcements."
   },
   {
     "id": 23,
     "question": "What is the monthly price of Perplexity Pro?",
-    "answer": "I couldn't find an answer in the given context. For the most accurate and up-to-date pricing information, I recommend checking Perplexity's official website or contacting their customer support directly."
+    "answer": "I couldn't find an answer in the given context. For the most accurate and up-to-date pricing information for Perplexity Pro, I recommend checking their official website or contacting their customer support directly."
   },
   {
     "id": 24,
     "question": "Who is Mistral AI's chief financial officer?",
-    "answer": "I couldn't find an answer in the given context. For the latest information on Mistral AI's leadership, I recommend checking their official website or recent press releases."
+    "answer": "I couldn't find an answer in the given context. \n\nIf you need more information about Mistral AI, I'd be happy to provide details on its models, funding, or other aspects."
   },
   {
     "id": 25,
@@ -132,12 +132,12 @@
   {
     "id": 27,
     "question": "What punishing work schedule does DeepSeek's workplace culture steer clear of?",
-    "answer": "DeepSeek's workplace culture avoids the grueling \"996\" schedule, which is a common practice in China where employees work from 9:00 AM to 9:00 PM, six days a week. This helps foster a more relaxed and creative research environment."
+    "answer": "DeepSeek's workplace culture avoids the punishing \"996\" schedule, where employees work from 9:00 AM to 9:00 PM, six days a week."
   },
   {
     "id": 28,
     "question": "Before it was nicknamed Strawberry, what was o1 called inside OpenAI?",
-    "answer": "Before it was nicknamed Strawberry, o1 was called \"Q*\" inside OpenAI."
+    "answer": "Before it was nicknamed Strawberry, o1 was internally known as \"Q*\" within OpenAI."
   },
   {
     "id": 29,
@@ -147,7 +147,7 @@
   {
     "id": 30,
     "question": "How well did o3 do on the test of fixing real GitHub issues?",
-    "answer": "On the SWE-bench Verified, which assesses the ability to solve real GitHub issues, o3 scored 71.7%, outperforming o1's 48.9%. This indicates o3's strong capability in practical coding tasks."
+    "answer": "On SWE-bench Verified, a benchmark for solving real GitHub issues, o3 scored 71.7%, outperforming o1's 48.9%. This shows o3's strong capability in addressing practical coding challenges."
   },
   {
     "id": 31,
@@ -162,12 +162,12 @@
   {
     "id": 33,
     "question": "What CVSS score did the critical flaw in mcp-remote receive?",
-    "answer": "The critical flaw in mcp-remote received a CVSS score of 9.6."
+    "answer": "The critical flaw in mcp-remote received a CVSS score of 9.6. This high score indicates a severe level of risk."
   },
   {
     "id": 34,
     "question": "How many words long is the 2026 version of Claude's constitution?",
-    "answer": "The 2026 version of Claude's constitution is 23,000 words long."
+    "answer": "The 2026 version of Claude's constitution has 23,000 words."
   },
   {
     "id": 35,
@@ -187,7 +187,7 @@
   {
     "id": 38,
     "question": "Where does the name of OpenAI's video model come from?",
-    "answer": "The name of OpenAI's video model, Sora, comes from the Japanese word for 'sky', symbolizing its \"limitless creative potential\"."
+    "answer": "The name \"Sora\" for OpenAI's video model comes from the Japanese word for 'sky', symbolizing its \"limitless creative potential\"."
   },
   {
     "id": 39,
@@ -197,7 +197,7 @@
   {
     "id": 40,
     "question": "How deep in the red were OpenAI's operations for 2025?",
-    "answer": "In 2025, OpenAI's operations were operating at a loss of US$20.92 billion. This shows just how intensive their computational costs are for training and operating large language models."
+    "answer": "In 2025, OpenAI's operations were $20.92 billion in the red. This reflects the company's high cash burn due to the intensive computational costs of training and operating large language models."
   },
   {
     "id": 41,
@@ -222,7 +222,7 @@
   {
     "id": 45,
     "question": "What were people paying on the resale market to get into Manus?",
-    "answer": "People were paying a significant amount on the resale market to get into Manus. Invitation codes for the beta launch were reportedly resold on Chinese platforms and other sites for prices ranging from ¥50,000 to ¥100,000 (approximately US$7,000 to US$13,800 at the time), and even more, with some codes going for over US$1,000."
+    "answer": "People were paying a hefty sum on the resale market to get into Manus. Invitation codes were reportedly resold on Chinese platforms and other sites for prices ranging from ¥50,000 to ¥100,000 (approximately US$7,000 to US$13,800) at the time, with some even going for more than US$1,000."
   },
   {
     "id": 46,
@@ -237,17 +237,17 @@
   {
     "id": 48,
     "question": "How much did the French government endow Current AI with?",
-    "answer": "The French government announced a $400 million endowment for Current AI."
+    "answer": "The French government announced a $400 million endowment for Current AI. This initiative aims to support the creation of AI \"public goods\" like high-quality datasets and open-source tools and infrastructure."
   },
   {
     "id": 49,
     "question": "What was the European Parliament's final vote on the AI Act?",
-    "answer": "The European Parliament passed the AI Act on 13 March 2024 with a final vote of 523 in favor, 46 against, and 49 abstaining."
+    "answer": "The European Parliament adopted the AI Act with a final vote of 523 for, 46 against, and 49 abstaining on 13 March 2024."
   },
   {
     "id": 50,
     "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
-    "answer": "The maximum penalty for general-purpose model providers under Europe's AI law is up to EUR 15,000,000 or 3% of their worldwide annual turnover, whichever is higher. For SMEs, the cap is the lower of the relevant percentage or the fixed amount."
+    "answer": "The maximum penalty for general-purpose model providers under Europe's AI law is up to EUR 15,000,000 or 3% of their worldwide annual turnover, whichever is higher. This applies specifically to cases listed in Article 101. For other operator obligations, the cap is up to EUR 7,500,000 or 1% of worldwide annual turnover."
   },
   {
     "id": 51,
@@ -257,17 +257,17 @@
   {
     "id": 52,
     "question": "How do models without reasoning usually fare on the AIME math contest?",
-    "answer": "Models without reasoning usually solve under 30% of problems on the AIME math contest. If you need more details, just let me know!"
+    "answer": "Models without reasoning typically solve under 30% of problems on the AIME math contest. They usually don't perform as well as those that use reasoning methods, which can score between 50% and 80%. So, reasoning models generally have a significant edge in this challenging math competition."
   },
   {
     "id": 53,
     "question": "Which US city's Department of Neighborhoods deployed a customer service AI agent in two districts?",
-    "answer": "Detroit, Michigan's Department of Neighborhoods deployed a customer service AI agent in two city districts."
+    "answer": "Detroit, Michigan's Department of Neighborhoods deployed a customer service AI agent in two city districts in December 2025."
   },
   {
     "id": 54,
     "question": "What fraction of surveyed experts saw agentic AI as the likeliest present danger to the financial system?",
-    "answer": "In a 2025 forum, 44% of experts surveyed judged autonomous or agentic AI systems to be the most likely current source of AI-related systemic risk in finance."
+    "answer": "In a 2025 forum, 44% of surveyed experts judged autonomous or agentic AI systems to be the most likely current source of AI-related systemic risk in finance."
   },
   {
     "id": 55,
@@ -277,12 +277,12 @@
   {
     "id": 56,
     "question": "Why won't the US protect art made entirely by a machine?",
-    "answer": "The United States Copyright Office has ruled that works created by artificial intelligence without any human input cannot be copyrighted because they lack human authorship. This means that art made entirely by a machine won't be protected under current U.S. copyright laws. However, the office is open to refining these rules based on public input."
+    "answer": "The United States Copyright Office has ruled that works created by artificial intelligence without any human input cannot be copyrighted because they lack human authorship. This means that art made entirely by a machine won't be protected under U.S. copyright law. However, the office is open to refining these rules based on public input."
   },
   {
     "id": 57,
     "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
-    "answer": "Mistral AI was valued higher in 2026. In September 2026, Mistral's valuation reached €21 billion after Samsung Electronics acquired a stake in the company. In contrast, Perplexity's valuation was $14 billion as of June 2025 after its funding round. So, Mistral AI had a higher valuation in 2026."
+    "answer": "Mistral AI was valued higher in 2026. By September 2026, Mistral's valuation reached €21 billion ($23.6 billion) after Samsung Electronics acquired a stake in the company. In contrast, Perplexity's valuation after its June 2025 funding round was $14 billion. So, Mistral AI was valued higher in 2026."
   },
   {
     "id": 58,
@@ -297,12 +297,12 @@
   {
     "id": 60,
     "question": "Which was larger: the military AI contract xAI received, or ByteDance's offer for Butterfly Effect?",
-    "answer": "The military AI contract xAI received was larger. xAI's contract was worth $200 million, whereas ByteDance's offer for Butterfly Effect was approximately $30 million. So, the military AI contract was seven times larger."
+    "answer": "The military AI contract xAI received was larger. xAI's contract with the United States Department of Defense was worth $200 million, whereas ByteDance's acquisition offer for Butterfly Effect was approximately $30 million."
   },
   {
     "id": 61,
     "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
-    "answer": "Perplexity's bid for Chrome was bigger. Perplexity made a bid to purchase Chrome from Google for $34.5 billion, whereas SpaceX acquired Cursor for $60 billion."
+    "answer": "Perplexity's bid for Chrome was higher at $34.5 billion compared to SpaceX's price for Cursor, which was $60 billion. So, the bigger figure was SpaceX's price for Cursor."
   },
   {
     "id": 62,
@@ -312,7 +312,7 @@
   {
     "id": 63,
     "question": "How much did OpenAI spend to train GPT-5?",
-    "answer": "I couldn't find an answer in the given context."
+    "answer": "I couldn't find an answer in the given context. \n\nHowever, I can tell you that GPT-5 is the latest in the series of generative pre-trained transformer models developed by OpenAI, launched on August 7, 2025. For specific details on the financial aspects of its development, you might want to check the latest reports or official announcements from OpenAI."
   },
   {
     "id": 64,
@@ -322,12 +322,12 @@
   {
     "id": 65,
     "question": "How much does a Manus subscription cost per month?",
-    "answer": "I couldn't find an answer in the given context regarding the current monthly subscription cost for Manus. For the most accurate and up-to-date pricing information, I recommend checking the official website or contacting Butterfly Effect directly."
+    "answer": "I couldn't find an answer in the given context."
   },
   {
     "id": 66,
     "question": "What was the budget for organizing the AI Action Summit in Paris?",
-    "answer": "I couldn't find an answer in the given context. \n\nIf you need more details, I recommend checking official reports or press releases from the event organizers."
+    "answer": "I couldn't find an answer in the given context."
   },
   {
     "id": 67,

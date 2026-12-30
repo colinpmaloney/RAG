@@ -2,9 +2,9 @@
   {
     "id": 1,
     "question": "How much did Anthropic donate to Public First Action?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 2,
@@ -58,9 +58,9 @@
   {
     "id": 9,
     "question": "By what year did Huang project Nvidia's data center revenue would reach $1 trillion?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 10,
@@ -108,8 +108,8 @@
     "id": 16,
     "question": "Which tech company's legal fine print helped shape the guiding principles of Claude 2?",
     "correct": false,
-    "faithful": null,
-    "note": "Refused: evidence was not retrieved."
+    "faithful": true,
+    "note": "Names the UN declaration, not Apple's terms of service. The evidence was not retrieved."
   },
   {
     "id": 17,
@@ -121,9 +121,9 @@
   {
     "id": 18,
     "question": "How big is the trimmed-down version of the Humanity's Last Exam benchmark?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused: evidence was not retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 19,
@@ -135,16 +135,16 @@
   {
     "id": 20,
     "question": "Roughly how much of Llama 3's training text was not in English?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 21,
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
-    "correct": true,
-    "faithful": true,
-    "note": ""
+    "correct": false,
+    "faithful": false,
+    "note": "Gives o1 the 65.7% drop, which belongs to the worst model tested."
   },
   {
     "id": 22,
@@ -240,16 +240,16 @@
   {
     "id": 35,
     "question": "How many new users did Nano Banana help attract to the Gemini app?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 36,
     "question": "At what rate does Gemini sample sound before turning it into tokens?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 37,
@@ -275,9 +275,9 @@
   {
     "id": 40,
     "question": "How deep in the red were OpenAI's operations for 2025?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 41,
@@ -289,9 +289,9 @@
   {
     "id": 42,
     "question": "How many of Mistral Large 4's parameters are active?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 43,
@@ -311,15 +311,15 @@
     "id": 45,
     "question": "What were people paying on the resale market to get into Manus?",
     "correct": true,
-    "faithful": false,
-    "note": "Gives China Daily's figure, a second one in the corpus, and wrongly credits it to the Wall Street Journal too."
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 46,
     "question": "How much did ByteDance offer to acquire Butterfly Effect in 2024?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 47,
@@ -346,8 +346,8 @@
     "id": 50,
     "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
     "correct": true,
-    "faithful": true,
-    "note": ""
+    "faithful": false,
+    "note": "Right maximum, but attaches the EUR 7.5 million cap to the wrong violation."
   },
   {
     "id": 51,
@@ -359,9 +359,9 @@
   {
     "id": 52,
     "question": "How do models without reasoning usually fare on the AIME math contest?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 53,
@@ -373,9 +373,9 @@
   {
     "id": 54,
     "question": "What fraction of surveyed experts saw agentic AI as the likeliest present danger to the financial system?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 55,
@@ -387,44 +387,44 @@
   {
     "id": 56,
     "question": "Why won't the US protect art made entirely by a machine?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
-  },
-  {
-    "id": 57,
-    "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
-  },
-  {
-    "id": 58,
-    "question": "Which did OpenAI retire first: the Sora app, or o3 in ChatGPT?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
-  },
-  {
-    "id": 59,
-    "question": "Which happened first: the EU AI Act entering into force, or Meta releasing Llama 3?",
     "correct": true,
     "faithful": true,
     "note": ""
   },
   {
+    "id": 57,
+    "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
+    "correct": true,
+    "faithful": false,
+    "note": "Right answer, but adds a $23.6 billion conversion that is not in the corpus."
+  },
+  {
+    "id": 58,
+    "question": "Which did OpenAI retire first: the Sora app, or o3 in ChatGPT?",
+    "correct": true,
+    "faithful": true,
+    "note": ""
+  },
+  {
+    "id": 59,
+    "question": "Which happened first: the EU AI Act entering into force, or Meta releasing Llama 3?",
+    "correct": false,
+    "faithful": false,
+    "note": "Says the AI Act came first, against its own dates."
+  },
+  {
     "id": 60,
     "question": "Which was larger: the military AI contract xAI received, or ByteDance's offer for Butterfly Effect?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 61,
     "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
     "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "faithful": false,
+    "note": "Contradicts itself about which figure is bigger."
   },
   {
     "id": 62,
