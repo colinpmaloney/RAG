@@ -1,5 +1,7 @@
 SENTENCE_TRANSFORMER_MODEL = "BAAI/bge-small-en-v1.5"
-LLM_PROVIDER = "bedrock"  # "bedrock", or "local" to run the model on this Mac
+# "auto" uses Bedrock if AWS credentials are set and the local model if not.
+# "bedrock" or "local" forces one.
+LLM_PROVIDER = "auto"
 BEDROCK_MODEL = "us.amazon.nova-micro-v1:0"
 BEDROCK_REGION = "us-east-1"
 LLM_MODEL = "lmstudio-community/granite-4.2-3b-MLX-4bit"  # used when local

@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from dotenv import load_dotenv
 from playsound3 import playsound
 from sentence_transformers import CrossEncoder, SentenceTransformer
 import numpy as np
@@ -12,6 +15,9 @@ from prompt import SYSTEM_PROMPT
 
 logging.getLogger("huggingface_hub").setLevel(
     logging.ERROR)  # hides the unauthenticated warning
+
+# Settings such as AWS_PROFILE. Variables already set in the shell win.
+load_dotenv(Path(__file__).resolve().parent.parent / ".env.local")
 
 
 class RagCall:
@@ -57,7 +63,16 @@ class RagCall:
             print("\nContext Cleared\n")
 
     def _load_llm(self):
-        if LLM_PROVIDER == "bedrock":
+        self.provider = LLM_PROVIDER
+        if self.provider == "auto":
+            # Finds credentials without checking them, so expired ones still
+            # choose Bedrock and fail there with AWS's own error.
+            has_credentials = boto3.Session().get_credentials() is not None
+            self.provider = "bedrock" if has_credentials else "local"
+            if not has_credentials:
+                print("No AWS credentials found, using the local model.")
+
+        if self.provider == "bedrock":
             # Credentials come from the usual AWS chain, such as AWS_PROFILE.
             self.bedrock = boto3.client(
                 "bedrock-runtime", region_name=BEDROCK_REGION)
@@ -67,7 +82,7 @@ class RagCall:
             self.model, self.tokenizer = load(LLM_MODEL)
 
     def _token_count(self):
-        if LLM_PROVIDER == "bedrock":
+        if self.provider == "bedrock":
             return self.bedrock_tokens  # as reported by the last reply
         tokens = self.tokenizer.apply_chat_template(
             self.messages, tokenize=True, add_generation_prompt=True
@@ -127,7 +142,7 @@ class RagCall:
         messages = self.messages + [
             {'role': 'user', 'content': llm_prepared_query}
         ]
-        stream = (self._stream_bedrock if LLM_PROVIDER == "bedrock"
+        stream = (self._stream_bedrock if self.provider == "bedrock"
                   else self._stream_local)
 
         model_response = ""

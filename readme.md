@@ -4,7 +4,7 @@ This repository documents my journey learning Retrieval-Augmented Generation (RA
 
 ## Current State
 
-The app is a text-based RAG pipeline. Retrieval runs on the local machine and, by default, answers are generated on Amazon Bedrock.
+The app is a text-based RAG pipeline. Retrieval runs on the local machine, and answers are generated on Amazon Bedrock when AWS credentials are set.
 
 - **Embeddings:** the `BAAI/bge-small-en-v1.5` model, loaded through `sentence-transformers`, converts text into normalized 384-dimensional vectors.
 - **Retrieval:** cosine similarity shortlists 20 chunks, then the `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker picks the best K=5.
@@ -17,13 +17,21 @@ The app is a text-based RAG pipeline. Retrieval runs on the local machine and, b
 pip install -r requirements.txt
 ```
 
-Nova Micro needs AWS credentials with access to Bedrock in `us-east-1`. The app uses the standard AWS credential chain, so choose a profile with `AWS_PROFILE`:
+Nova Micro needs AWS credentials with access to Bedrock in `us-east-1`. The app uses the standard AWS credential chain. To choose a profile, put it in a `.env.local` file in the project root, which git ignores:
 
-```bash
-AWS_PROFILE=your-profile python src/main.py
+```
+AWS_PROFILE=your-profile
 ```
 
-To run without AWS, set `LLM_PROVIDER = "local"` in `src/constants.py` (Apple silicon only). Both eval scripts load the app, and `answer_eval.py` uses whichever provider is set.
+Then run the app from the project root:
+
+```bash
+python src/main.py
+```
+
+Variables already set in your shell override the file.
+
+Without AWS credentials, the app runs the local Granite model instead (Apple silicon only). To force either one, set `LLM_PROVIDER` in `src/constants.py` to `"bedrock"` or `"local"`. Expired credentials still count as set, so sign in again if Bedrock reports an expired token. Both eval scripts load the app, and `answer_eval.py` uses whichever provider is set.
 
 ## Retrieval Eval
 
