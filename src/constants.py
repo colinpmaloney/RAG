@@ -1,5 +1,8 @@
 SENTENCE_TRANSFORMER_MODEL = "BAAI/bge-small-en-v1.5"
-LLM_MODEL = "lmstudio-community/granite-4.2-3b-MLX-4bit"
+LLM_PROVIDER = "bedrock"  # "bedrock", or "local" to run the model on this Mac
+BEDROCK_MODEL = "us.amazon.nova-micro-v1:0"
+BEDROCK_REGION = "us-east-1"
+LLM_MODEL = "lmstudio-community/granite-4.2-3b-MLX-4bit"  # used when local
 MAX_TOKENS= 512
 K=5  # chunks sent to the model
 RERANK_CANDIDATES=20  # chunks the reranker chooses from

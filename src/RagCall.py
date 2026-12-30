@@ -1,11 +1,12 @@
 from playsound3 import playsound
 from sentence_transformers import CrossEncoder, SentenceTransformer
 import numpy as np
-from mlx_lm import load, stream_generate
+import boto3
 import logging
 
 from chunker import Chunker
-from constants import (CHUNK_TOKENS, LLM_MODEL, MAX_TOKENS, RERANK_CANDIDATES,
+from constants import (BEDROCK_MODEL, BEDROCK_REGION, CHUNK_TOKENS, LLM_MODEL,
+                       LLM_PROVIDER, MAX_TOKENS, RERANK_CANDIDATES,
                        RERANKER_MODEL, SENTENCE_TRANSFORMER_MODEL, K)
 from prompt import SYSTEM_PROMPT
 
@@ -28,7 +29,7 @@ class RagCall:
             self.chunks, batch_size=32,
             normalize_embeddings=True
         )
-        self.model, self.tokenizer = load(LLM_MODEL)
+        self._load_llm()
         self._clear_context()
 
     def loop(self):
@@ -50,11 +51,24 @@ class RagCall:
         self.messages = [
             {'role': 'system', 'content': SYSTEM_PROMPT}
         ]
+        self.bedrock_tokens = 0
 
         if verbose:
             print("\nContext Cleared\n")
 
+    def _load_llm(self):
+        if LLM_PROVIDER == "bedrock":
+            # Credentials come from the usual AWS chain, such as AWS_PROFILE.
+            self.bedrock = boto3.client(
+                "bedrock-runtime", region_name=BEDROCK_REGION)
+        else:
+            # Imported here so that Bedrock users don't need MLX.
+            from mlx_lm import load
+            self.model, self.tokenizer = load(LLM_MODEL)
+
     def _token_count(self):
+        if LLM_PROVIDER == "bedrock":
+            return self.bedrock_tokens  # as reported by the last reply
         tokens = self.tokenizer.apply_chat_template(
             self.messages, tokenize=True, add_generation_prompt=True
         )
@@ -110,32 +124,50 @@ class RagCall:
 
     def _call_model(self, llm_prepared_query: str):
         print()
-        self.messages.append(
+        messages = self.messages + [
             {'role': 'user', 'content': llm_prepared_query}
-        )
-
-        prompt = self.tokenizer.apply_chat_template(
-            self.messages, add_generation_prompt=True,
-            tokenize=True, enable_thinking=False
-        )
-
-        stream = stream_generate(
-            self.model,
-            self.tokenizer,
-            prompt,
-            max_tokens=MAX_TOKENS
-        )
+        ]
+        stream = (self._stream_bedrock if LLM_PROVIDER == "bedrock"
+                  else self._stream_local)
 
         model_response = ""
-        for chunk in stream:
-            model_response += chunk.text
-            print(chunk.text, end='', flush=True)
+        for text in stream(messages):
+            model_response += text
+            print(text, end='', flush=True)
 
-        self.messages.append({
-            'role': 'assistant',
-            'content': model_response
-        })
+        # Saved only after a full reply, so a failed call leaves no half turn.
+        self.messages = messages + [
+            {'role': 'assistant', 'content': model_response}
+        ]
 
         print("\n")
         playsound("ding.mp3")
         return model_response
+
+    def _stream_bedrock(self, messages: list[dict]):
+        system, *turns = messages
+        response = self.bedrock.converse_stream(
+            modelId=BEDROCK_MODEL,
+            system=[{'text': system['content']}],
+            messages=[
+                {'role': m['role'], 'content': [{'text': m['content']}]}
+                for m in turns
+            ],
+            inferenceConfig={'maxTokens': MAX_TOKENS, 'temperature': 0}
+        )
+        for event in response['stream']:
+            if 'contentBlockDelta' in event:
+                yield event['contentBlockDelta']['delta'].get('text', '')
+            elif 'metadata' in event:
+                self.bedrock_tokens = event['metadata']['usage']['totalTokens']
+
+    def _stream_local(self, messages: list[dict]):
+        from mlx_lm import stream_generate
+
+        prompt = self.tokenizer.apply_chat_template(
+            messages, add_generation_prompt=True,
+            tokenize=True, enable_thinking=False
+        )
+        for chunk in stream_generate(self.model, self.tokenizer, prompt,
+                                     max_tokens=MAX_TOKENS):
+            yield chunk.text

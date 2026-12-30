@@ -4,12 +4,26 @@ This repository documents my journey learning Retrieval-Augmented Generation (RA
 
 ## Current State
 
-The app is a text-based RAG pipeline that runs entirely on a local machine.
+The app is a text-based RAG pipeline. Retrieval runs on the local machine and, by default, answers are generated on Amazon Bedrock.
 
 - **Embeddings:** the `BAAI/bge-small-en-v1.5` model, loaded through `sentence-transformers`, converts text into normalized 384-dimensional vectors.
 - **Retrieval:** cosine similarity shortlists 20 chunks, then the `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker picks the best K=5.
 - **Generation:** the matched chunks, along with the query, are passed to the LLM as context to produce a natural language response.
-- **LLM:** the open-source `granite4.2:3b` model, run locally through MLX-LM.
+- **LLM:** Amazon Nova Micro on Bedrock, streamed through the Converse API. The open-source `granite4.2:3b` model can be run locally through MLX-LM instead.
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+Nova Micro needs AWS credentials with access to Bedrock in `us-east-1`. The app uses the standard AWS credential chain, so choose a profile with `AWS_PROFILE`:
+
+```bash
+AWS_PROFILE=your-profile python src/main.py
+```
+
+To run without AWS, set `LLM_PROVIDER = "local"` in `src/constants.py` (Apple silicon only). Both eval scripts load the app, and `answer_eval.py` uses whichever provider is set.
 
 ## Retrieval Eval
 
@@ -53,6 +67,8 @@ To see which chunks a single question retrieves, open `eval/eval.ipynb`.
 
 ## Answer Eval
 
+The results in this section are from the local Granite model. See Model Comparison for Nova Micro.
+
 `eval/answer_eval.py` asks the app all 67 questions, each with a cleared context, and saves the replies to `eval/answers.json`. The grades in `eval/grades.json` were judged by an AI assistant (Claude) and have not yet been checked by hand. They need to be redone after each new run.
 
 A reply is **correct** if it agrees with the reference answer, and **faithful** if the retrieved chunks support what it says.
@@ -91,6 +107,8 @@ The same retrieved chunks and system prompt were sent to Granite and to three mo
 | Cost per 1,000 questions | free | $0.04 | $0.45 | $1.65 |
 
 Nova Micro gives nearly the accuracy of Nova 2 Lite at about a tenth of the cost. Differences of one to three answers are too small to rank models. The replies and grades are in `eval/comparison/`.
+
+Nova Micro's wording varies between runs even at temperature 0. A second run through the app matched 46 of 67 replies word for word, and one previously correct answer became a refusal.
 
 Run it from the project root:
 
