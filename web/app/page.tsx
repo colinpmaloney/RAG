@@ -1,7 +1,7 @@
 import Tour, { type Example } from "@/components/Tour";
 import { corpus, questions } from "@/lib/data";
 import { readTrace } from "@/lib/readTrace";
-import { K, shortTitle } from "@/lib/types";
+import { K, shortTitle, type SearchResult } from "@/lib/types";
 
 /** One question for each way a run can end, so the tour shows a failure too. */
 const EXAMPLES: [number, string][] = [
@@ -9,6 +9,15 @@ const EXAMPLES: [number, string][] = [
   [3, "One the articles can't answer"],
   [16, "One it gets wrong"],
 ];
+
+const best = (results: SearchResult[]) =>
+  results.slice(0, K).map(([chunk, , article, section]) => passage(chunk, article, section));
+
+const passage = (chunk: number, article: string, section: string) => ({
+  chunk,
+  article: shortTitle(article),
+  section: section.split(" > ").at(-1)!,
+});
 
 function example([id, label]: [number, string]): Example {
   const { question, hit, correct } = questions.find((q) => q.id === id)!;
@@ -23,14 +32,18 @@ function example([id, label]: [number, string]): Example {
     correct: correct["nova-micro"],
     reply: trace.replies["nova-micro"],
     reference: trace.reference,
+    searches: { meaning: best(trace.searches.semantic), words: best(trace.searches.keyword) },
     shortlist: ranked.map((c) => c.chunk),
-    top: ranked.slice(0, K).map((c) => ({
-      chunk: c.chunk,
-      article: shortTitle(c.article),
-      section: c.section.split(" > ").at(-1)!,
-    })),
+    top: ranked.slice(0, K).map((c) => passage(c.chunk, c.article, c.section)),
     evidence: evidence
-      ? { rank: evidence.rerank[0], article: shortTitle(evidence.article), quote: evidence.quotes[0] }
+      ? {
+          meaning: evidence.semantic[0],
+          words: evidence.keyword[0],
+          fused: evidence.fused,
+          rank: evidence.rerank[0],
+          article: shortTitle(evidence.article),
+          quote: evidence.quotes[0],
+        }
       : null,
   };
 }
