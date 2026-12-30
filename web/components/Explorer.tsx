@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Corpus, Model, Question, QuestionType, Trace } from "@/lib/types";
 import { K, TYPE_NAMES } from "@/lib/types";
+import { MORPH_MS, morphToDots } from "@/lib/morph";
 import CorpusMap from "./CorpusMap";
 import PipelineChart from "./PipelineChart";
 import Passage from "./Passage";
@@ -25,6 +26,8 @@ const STAGES = [
   },
 ];
 const STEP_MS = 2200;
+
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** One question for each way a run can end. */
 const EXAMPLES: [number, string][] = [
@@ -50,6 +53,10 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
   const [stage, setStage] = useState(STAGES.length);
   const [playing, setPlaying] = useState(false);
+  // True while the search tables turn into the chart's first column of dots.
+  const [morphing, setMorphing] = useState(false);
+  const plot = useRef<HTMLDivElement>(null);
+  const tableTop = useRef(0);
   const [pinned, setPinned] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const cache = useRef(new Map([[first.id, first]]));
@@ -57,13 +64,34 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
   const list = useRef<HTMLUListElement>(null);
 
   const play = useCallback(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setMorphing(false);
+    if (calm()) {
       setStage(STAGES.length);
       return;
     }
     setStage(1);
     setPlaying(true);
   }, []);
+
+  const goTo = useCallback((next: number) => {
+    const tables = plot.current?.querySelector(".searches:not(.leaving)");
+    if (next === 1) setMorphing(false);
+    else if (tables && !calm()) {
+      tableTop.current = tables.getBoundingClientRect().top;
+      setMorphing(true);
+    }
+    setStage(next);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!morphing) return;
+    const undo = morphToDots(plot.current!, tableTop.current);
+    const timer = setTimeout(() => setMorphing(false), MORPH_MS);
+    return () => {
+      clearTimeout(timer);
+      undo();
+    };
+  }, [morphing]);
 
   const select = useCallback((next: number) => {
     setId(next);
@@ -111,14 +139,14 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
   }, [id, trace.id, play]);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || morphing) return;
     if (stage >= STAGES.length) {
       setPlaying(false);
       return;
     }
-    const timer = setTimeout(() => setStage((s) => s + 1), STEP_MS);
+    const timer = setTimeout(() => goTo(stage + 1), STEP_MS);
     return () => clearTimeout(timer);
-  }, [playing, stage]);
+  }, [playing, morphing, stage, goTo]);
 
   const shown = useMemo(
     () =>
@@ -199,7 +227,7 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
                   aria-pressed={stage === i + 1}
                   onClick={() => {
                     setPlaying(false);
-                    setStage(i + 1);
+                    goTo(i + 1);
                   }}
                 >
                   {i + 1}. {s.name}
@@ -212,7 +240,7 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
           </div>
           <p className="explain">{STAGES[stage - 1].text}</p>
 
-          <div className={question.hit === null ? "plot unanswerable" : "plot"} data-stage={stage}>
+          <div className={question.hit === null ? "plot unanswerable" : "plot"} data-stage={stage} ref={plot}>
             {question.hit === null && (
               <p className="callout">
                 <strong>Unanswerable</strong>
@@ -223,17 +251,19 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
                     : `None of these top ${K} holds the answer, so the model should refuse.`}
               </p>
             )}
-            {stage === 1 ? (
+            {(stage === 1 || morphing) && (
               <SearchLists
                 trace={trace}
+                leaving={morphing}
                 active={active.chunk}
                 onHover={setHovered}
                 onPin={setPinned}
               />
-            ) : (
+            )}
+            {stage > 1 && (
               <PipelineChart
                 candidates={candidates}
-                stage={stage}
+                stage={morphing ? 1 : stage}
                 active={active.chunk}
                 onHover={setHovered}
                 onPin={setPinned}
