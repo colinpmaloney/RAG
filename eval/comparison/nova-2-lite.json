@@ -1,0 +1,337 @@
+[
+  {
+    "id": 1,
+    "question": "How much did Anthropic donate to Public First Action?",
+    "answer": "Anthropic donated $20 million to Public First Action, an AI regulation advocacy group, in February 2026."
+  },
+  {
+    "id": 2,
+    "question": "When did OpenAI's AI video generator stop working on phones?",
+    "answer": "OpenAI's AI video generator, Sora, stopped working on phones on April 26, 2026, when the mobile app was shut down. The application programming interface (API) for Sora was also discontinued later, on September 24, 2026."
+  },
+  {
+    "id": 3,
+    "question": "How much did it cost Anthropic to train Claude 4?",
+    "answer": "I couldn't find an answer in the given context\n\nThe context provided does not mention the cost to train Claude 4 specifically. It does mention the cost of an experiment involving Claude Opus 4.6 to write a C compiler in Rust, which was nearly $20,000, but this is not the training cost of Claude 4 itself."
+  },
+  {
+    "id": 4,
+    "question": "How many MCP servers were reportedly running in production by mid-2026?",
+    "answer": "By mid-2026, more than 10,000 MCP servers had reportedly been deployed in production."
+  },
+  {
+    "id": 5,
+    "question": "How many CNN stories, videos and other works did CNN accuse Perplexity of copying?",
+    "answer": "CNN accused Perplexity of copying and distributing more than 17,000 of their stories, videos, images, and other works through its AI products."
+  },
+  {
+    "id": 6,
+    "question": "Who coined the term 'vibe coding', and when?",
+    "answer": "The term 'vibe coding' was coined by computer scientist Andrej Karpathy in February 2025. Karpathy is a co-founder of OpenAI and former AI leader at Tesla."
+  },
+  {
+    "id": 7,
+    "question": "What is the estimated output of the solar farm xAI planned near Colossus?",
+    "answer": "The solar farm that xAI planned to build near Colossus has an estimated output of 30 megawatts of electricity. This solar farm is intended to supply about 10% of the data center's estimated power use."
+  },
+  {
+    "id": 8,
+    "question": "How much does the General Catalyst-led coalition plan to invest in AI in Europe?",
+    "answer": "The General Catalyst-led coalition plans to invest €150 billion in AI-related businesses and infrastructure in Europe over five years."
+  },
+  {
+    "id": 9,
+    "question": "By what year did Huang project Nvidia's data center revenue would reach $1 trillion?",
+    "answer": "Huang projected that Nvidia's data center revenue would reach $1 trillion by **2028**. This projection was made during the GTC 2025 conference, where Nvidia unveiled its next-generation AI hardware, including the Blackwell Ultra and Vera Rubin chips."
+  },
+  {
+    "id": 10,
+    "question": "What share of Humanity's Last Exam questions are mathematics?",
+    "answer": "According to the information provided, mathematics makes up 41% of the questions in Humanity's Last Exam. This benchmark includes a diverse range of subjects, with mathematics being the most prominent category among them."
+  },
+  {
+    "id": 11,
+    "question": "When was the Aurora image model released on the API?",
+    "answer": "The Aurora image model was released on the API on **March 21, 2025**."
+  },
+  {
+    "id": 12,
+    "question": "When was Grok Bot released in beta?",
+    "answer": "Grok Bot was released in beta on August 11, 2026."
+  },
+  {
+    "id": 13,
+    "question": "In how many countries did Claude Duet launch?",
+    "answer": "Claude Duet launched in 153 countries on December 10, 2026. However, it is important to note that the EU, the UK, and Switzerland were excluded from this launch."
+  },
+  {
+    "id": 14,
+    "question": "How many jobs does the Stargate venture claim it will create in the United States?",
+    "answer": "The Stargate venture claims that it will create more than 100,000 jobs in the United States."
+  },
+  {
+    "id": 15,
+    "question": "How quickly did Larry Ellison suggest a custom cancer shot could be designed?",
+    "answer": "Larry Ellison suggested that AI could design custom mRNA vaccines against cancer \"robotically\" in about 48 hours."
+  },
+  {
+    "id": 16,
+    "question": "Which tech company's legal fine print helped shape the guiding principles of Claude 2?",
+    "answer": "The guiding principles of Claude 2 were shaped by Anthropic's own legal fine print, specifically through their \"Constitutional AI\" approach. This method involves training the Claude series of large language models to adhere to a set of principles outlined in a constitution, which was developed internally by Anthropic to ensure the models behave in an ethical and helpful manner. The constitution itself evolved from earlier versions and includes guidelines inspired by documents like the 1948 UN Universal Declaration of Human Rights."
+  },
+  {
+    "id": 17,
+    "question": "When was Musk's chatbot changed to stop spreading false election claims?",
+    "answer": "Musk's chatbot, Grok, was altered in August 2024 to stop producing misinformation about the 2024 United States presidential election. This change was made after it falsely claimed that the Democratic Party could not change its candidate due to Biden's withdrawal occurring after the ballot deadline in nine states. The update was implemented following requests from several Secretaries of State, directing users to the vote.gov website for election-related queries."
+  },
+  {
+    "id": 18,
+    "question": "How big is the trimmed-down version of the Humanity's Last Exam benchmark?",
+    "answer": "The trimmed-down version of the Humanity's Last Exam (HLE) benchmark consists of 2,500 questions in the publicly released set. This version includes a variety of subjects such as mathematics, physics, biology/medicine, humanities/social science, computer science/artificial intelligence, engineering, chemistry, and other topics. Additionally, around 14% of these questions require multi-modal understanding (both text and images), and 24% are multiple-choice questions, with the rest being short-answer, exact-match questions."
+  },
+  {
+    "id": 19,
+    "question": "When did Nvidia's big developer conference go back to being held face to face?",
+    "answer": "Nvidia's GPU Technology Conference (GTC) returned to an in-person format in March 2024, held in San Jose, California. This marked the conference's revival to a live audience after several years of remote-only events."
+  },
+  {
+    "id": 20,
+    "question": "Roughly how much of Llama 3's training text was not in English?",
+    "answer": "Llama 3's training dataset consists mainly of English data, with over 5% in over 30 other languages. This means that approximately 95% of the training text was in English, leaving roughly 5% in other languages."
+  },
+  {
+    "id": 21,
+    "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
+    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly. Specifically, its performance decreased by 65.7%, which was a much greater drop compared to when just numbers and names in a math problem were changed. This indicates that extraneous but logically inconsequential information had a substantial negative impact on o1's ability to solve the problems effectively."
+  },
+  {
+    "id": 22,
+    "question": "How many employees does DeepSeek have?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context discusses DeepSeek's culture, infrastructure, finances, and operations, but it does not mention the total number of employees at the company."
+  },
+  {
+    "id": 23,
+    "question": "What is the monthly price of Perplexity Pro?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context does not specify the monthly price of Perplexity Pro. While it describes features and benefits of the Pro subscription, such as enhanced security, data protection, and access to advanced models, the exact pricing details are not mentioned."
+  },
+  {
+    "id": 24,
+    "question": "Who is Mistral AI's chief financial officer?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context does not mention Mistral AI's Chief Financial Officer (CFO)."
+  },
+  {
+    "id": 25,
+    "question": "How many times has the Manus mobile app been downloaded?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context discusses the launch, acquisition, and background of the Manus AI agent but does not mention the number of times the Manus mobile app has been downloaded."
+  },
+  {
+    "id": 26,
+    "question": "Under what license did DeepSeek release DeepSeek V3.1?",
+    "answer": "DeepSeek released DeepSeek V3.1 under the MIT License."
+  },
+  {
+    "id": 27,
+    "question": "What punishing work schedule does DeepSeek's workplace culture steer clear of?",
+    "answer": "DeepSeek's workplace culture deliberately avoids China's \"996\" overtime practices, where employees work from 9:00 AM to 9:00 PM, six days a week. The company emphasizes a relaxed, academic research-style environment that allows for unstructured research and creative exploration, steering clear of rigid schedules and mandatory overtime."
+  },
+  {
+    "id": 28,
+    "question": "Before it was nicknamed Strawberry, what was o1 called inside OpenAI?",
+    "answer": "Before it was nicknamed \"Strawberry,\" o1 was called \"Q*\" inside OpenAI. This codename first surfaced in November 2023, around the time of Sam Altman's ousting and subsequent reinstatement."
+  },
+  {
+    "id": 29,
+    "question": "When was o3 scheduled to be retired from ChatGPT?",
+    "answer": "According to the context, OpenAI announced on May 28, 2026, that the o3 model would be retired from ChatGPT on August 26, 2026, following a 90-day sunset period. This change applied specifically to ChatGPT and did not affect the API."
+  },
+  {
+    "id": 30,
+    "question": "How well did o3 do on the test of fixing real GitHub issues?",
+    "answer": "O3 performed significantly better on the test of fixing real GitHub issues compared to its predecessor, o1. On the SWE-bench Verified benchmark, which assesses the ability to solve real GitHub issues, o3 scored 71.7%. In contrast, o1 achieved a score of 48.9%. This indicates a notable improvement in o3's capability to handle practical software engineering tasks and resolve issues reported on GitHub."
+  },
+  {
+    "id": 31,
+    "question": "When did OpenAI file for a GPT-5 trademark in the United States?",
+    "answer": "OpenAI filed for a \"GPT-5\" trademark in the United States on July 18."
+  },
+  {
+    "id": 32,
+    "question": "Which Spanish lender put GPT-5 to work on financial analysis?",
+    "answer": "BBVA, the Spanish bank, utilized GPT-5 for financial analysis."
+  },
+  {
+    "id": 33,
+    "question": "What CVSS score did the critical flaw in mcp-remote receive?",
+    "answer": "The critical flaw in mcp-remote, identified as CVE-2025-6514, received a CVSS score of 9.6."
+  },
+  {
+    "id": 34,
+    "question": "How many words long is the 2026 version of Claude's constitution?",
+    "answer": "The 2026 version of Claude's constitution is 23,000 words long. This version includes more thorough explanations for how Claude is intended to behave and why, marking a significant increase from the 2,700 words in the 2023 version."
+  },
+  {
+    "id": 35,
+    "question": "How many new users did Nano Banana help attract to the Gemini app?",
+    "answer": "Nano Banana helped attract over 10 million new users to the Gemini app, according to Google. This surge in user growth occurred shortly after the model's release, highlighting its significant impact on increasing the app's user base."
+  },
+  {
+    "id": 36,
+    "question": "At what rate does Gemini sample sound before turning it into tokens?",
+    "answer": "Gemini samples audio at 16 kHz before converting it into a sequence of tokens using the Universal Speech Model."
+  },
+  {
+    "id": 37,
+    "question": "How many tokens were the Llama 1 foundational models trained on?",
+    "answer": "The Llama 1 foundational models were trained on a dataset containing **1.4 trillion tokens**. This dataset was sourced from various publicly available data sources, including webpages from CommonCrawl, open-source code repositories from GitHub, Wikipedia in 20 languages, public domain books from Project Gutenberg, the Books3 books dataset, LaTeX source code from ArXiv, and questions and answers from Stack Exchange websites."
+  },
+  {
+    "id": 38,
+    "question": "Where does the name of OpenAI's video model come from?",
+    "answer": "The name Sora was chosen to reflect the Japanese word for 'sky,' symbolizing its \"limitless creative potential.\" This meaningful name was selected by the team that developed the model to represent the expansive possibilities it offers in generating high-definition videos from text prompts."
+  },
+  {
+    "id": 39,
+    "question": "How much did OpenAI agree to pay to acquire Statsig?",
+    "answer": "OpenAI agreed to acquire the product testing startup Statsig for $1.1 billion in an all-stock deal in September 2025."
+  },
+  {
+    "id": 40,
+    "question": "How deep in the red were OpenAI's operations for 2025?",
+    "answer": "OpenAI recorded an operating loss of US$20.92 billion in 2025. This substantial loss reflects the high computational costs associated with training and operating large language models, as well as the company's significant investments in expanding compute infrastructure, developing proprietary AI chips, and funding intensive model training programs."
+  },
+  {
+    "id": 41,
+    "question": "How large was the Department of Defense contract xAI received for military AI?",
+    "answer": "xAI received a $200 million contract from the United States Department of Defense for AI in the military, as announced on July 14, 2025."
+  },
+  {
+    "id": 42,
+    "question": "How many of Mistral Large 4's parameters are active?",
+    "answer": "Mistral Large 4, released on October 29, 2026, is a mixture of experts model with a total of 1 trillion parameters, of which 52 billion are active."
+  },
+  {
+    "id": 43,
+    "question": "Which shipping firm signed a partnership worth 100 million euros with Mistral?",
+    "answer": "CMA CGM signed a partnership worth €100 million with Mistral AI in April 2025."
+  },
+  {
+    "id": 44,
+    "question": "How much did Perplexity bid to buy Chrome from Google?",
+    "answer": "Perplexity made a bid to purchase Chrome from Google for $34.5 billion in August 2025. The company stated that this acquisition could help resolve antitrust litigation against Google, as a judge was considering compelling the sale of Chrome."
+  },
+  {
+    "id": 45,
+    "question": "What were people paying on the resale market to get into Manus?",
+    "answer": "People were paying between ¥50,000 and ¥100,000 (approximately US$7,000 to US$13,800) on the resale market to get invitation codes for Manus. According to reports, some codes were even resold for more than US$1,000."
+  },
+  {
+    "id": 46,
+    "question": "How much did ByteDance offer to acquire Butterfly Effect in 2024?",
+    "answer": "ByteDance approached Butterfly Effect with an acquisition offer of approximately US$30 million in 2024, but the offer was declined by the company's founder, Xiao Hong."
+  },
+  {
+    "id": 47,
+    "question": "According to Y Combinator, what portion of its Winter 2025 startups had code that was almost entirely written by AI?",
+    "answer": "According to Y Combinator, 25% of startup companies in its Winter 2025 batch had codebases that were 95% AI-generated."
+  },
+  {
+    "id": 48,
+    "question": "How much did the French government endow Current AI with?",
+    "answer": "The French government announced a $400 million endowment of Current AI at the AI Action Summit 2025. This initiative, launched by President Macron, aims to support the creation of AI \"public goods\" such as high-quality datasets and open-source tools and infrastructure."
+  },
+  {
+    "id": 49,
+    "question": "What was the European Parliament's final vote on the AI Act?",
+    "answer": "The European Parliament adopted the final text of the AI Act in plenary session on 13 March 2024, with a vote of 523 in favor, 46 against, and 49 abstentions."
+  },
+  {
+    "id": 50,
+    "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
+    "answer": "The maximum penalty for providers of general-purpose AI models under Europe's AI Act can be up to EUR 15,000,000 or 3% of the company's worldwide annual turnover, whichever is higher. This applies specifically in cases listed in Article 101 of the Act."
+  },
+  {
+    "id": 51,
+    "question": "When did Alibaba release reasoning versions of its Qwen models?",
+    "answer": "Alibaba released reasoning versions of its Qwen LLMs in November 2024."
+  },
+  {
+    "id": 52,
+    "question": "How do models without reasoning usually fare on the AIME math contest?",
+    "answer": "Models without reasoning typically solve under 30% of problems on the American Invitational Mathematics Examination (AIME). In contrast, models that incorporate reasoning methods generally achieve scores between 50% and 80%, demonstrating a significant performance gap."
+  },
+  {
+    "id": 53,
+    "question": "Which US city's Department of Neighborhoods deployed a customer service AI agent in two districts?",
+    "answer": "The Department of Neighborhoods in Detroit, Michigan, deployed a customer service AI agent in two city districts in December 2025."
+  },
+  {
+    "id": 54,
+    "question": "What fraction of surveyed experts saw agentic AI as the likeliest present danger to the financial system?",
+    "answer": "According to the context, 44% of experts surveyed in a 2025 forum judged autonomous or agentic AI systems to be the most likely current source of AI-related systemic risk in finance."
+  },
+  {
+    "id": 55,
+    "question": "Which actors' union president called AI an existential threat to creative professions?",
+    "answer": "Fran Drescher, the president of the Screen Actors Guild, called AI an existential threat to creative professions during the 2023 SAG-AFTRA strike."
+  },
+  {
+    "id": 56,
+    "question": "Why won't the US protect art made entirely by a machine?",
+    "answer": "The United States won't protect art made entirely by a machine because, according to the United States Copyright Office, such works lack human authorship. Copyright protection is traditionally granted to works that exhibit human creativity and originality. Since AI-generated works, without any human input, do not meet this criterion, they are not eligible for copyright protection. This stance is supported by legal precedents such as *Naruto v. Slater* (2018), which held that non-humans cannot be copyright holders of artistic works. However, the US Copyright Office is considering public input to potentially refine these rules for generative AI in the future."
+  },
+  {
+    "id": 57,
+    "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
+    "answer": "Mistral AI was valued higher in 2026 compared to Perplexity after its June 2025 funding round. \n\nBy September 2026, Mistral AI's valuation had reached €21 billion ($25 billion), following Samsung Electronics' acquisition of a stake in the company. In contrast, Perplexity's valuation after its June 2025 funding round was $14 billion. Therefore, Mistral AI's valuation of €21 billion surpassed Perplexity's $14 billion valuation post its June 2025 funding."
+  },
+  {
+    "id": 58,
+    "question": "Which did OpenAI retire first: the Sora app, or o3 in ChatGPT?",
+    "answer": "OpenAI retired the Sora app first. The Sora app was shut down on April 26, 2026, while o3 was retired from ChatGPT on August 26, 2026."
+  },
+  {
+    "id": 59,
+    "question": "Which happened first: the EU AI Act entering into force, or Meta releasing Llama 3?",
+    "answer": "The EU AI Act entering into force happened first. The AI Act entered into force on **1 August 2024**, whereas Meta released Llama 3 on **18 April 2024**."
+  },
+  {
+    "id": 60,
+    "question": "Which was larger: the military AI contract xAI received, or ByteDance's offer for Butterfly Effect?",
+    "answer": "The **ByteDance's offer for Butterfly Effect** was larger. \n\n- **ByteDance's offer for Butterfly Effect**: Approximately **US$30 million**.\n- **xAI's military AI contract**: **$200 million**.\n\nThus, the **xAI military AI contract** was significantly larger than ByteDance's offer for Butterfly Effect."
+  },
+  {
+    "id": 61,
+    "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
+    "answer": "Based on the context, Perplexity's bid for Chrome was for $34.5 billion, while SpaceX's price for Cursor was $60 billion. Therefore, SpaceX's acquisition of Cursor was the bigger figure."
+  },
+  {
+    "id": 62,
+    "question": "How many parameters does GPT-5 have?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context does not mention the number of parameters in GPT-5."
+  },
+  {
+    "id": 63,
+    "question": "How much did OpenAI spend to train GPT-5?",
+    "answer": "I couldn't find an answer in the given context\n\nThe context mentions GPT-5 development and some financial figures for OpenAI, but it does not specify the exact amount spent to train GPT-5."
+  },
+  {
+    "id": 64,
+    "question": "How many employees does Perplexity have?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context discusses Perplexity AI's founding, funding, valuation, legal issues, and leadership but does not mention the number of employees the company has."
+  },
+  {
+    "id": 65,
+    "question": "How much does a Manus subscription cost per month?",
+    "answer": "I couldn't find an answer in the given context\n\nThe context provided discusses the launch, acquisition, and funding of Manus, but it does not mention the cost of a Manus subscription per month."
+  },
+  {
+    "id": 66,
+    "question": "What was the budget for organizing the AI Action Summit in Paris?",
+    "answer": "I couldn't find an answer in the given context\n\nThe context provided discusses various initiatives, investments, and announcements made during the AI Action Summit 2025 in Paris, such as the $400 million endowment for Current AI, the €200 billion InvestAI initiative, and other financial commitments. However, it does not mention the specific budget allocated for organizing the summit itself."
+  },
+  {
+    "id": 67,
+    "question": "How many parameters does Sora 2 have?",
+    "answer": "I couldn't find an answer in the given context\n\nThe provided context discusses Sora 2, its release, features, and comparisons with other models, but it does not mention the number of parameters in Sora 2."
+  }
+]

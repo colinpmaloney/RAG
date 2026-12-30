@@ -1,0 +1,67 @@
+{
+  "graded_by": "AI assistant (Claude), not checked by hand; correctness only, faithfulness not graded",
+  "granite-4.2-3b": {
+    "incorrect_ids": [
+      1,
+      9,
+      16,
+      18,
+      20,
+      29,
+      35,
+      36,
+      40,
+      42,
+      46,
+      52,
+      54,
+      56,
+      57,
+      58,
+      60,
+      61
+    ],
+    "single_fact": "23/29",
+    "reworded": "14/22",
+    "multi_chunk": "1/5",
+    "answerable_total": "38/56"
+  },
+  "nova-micro": {
+    "incorrect_ids": [
+      16,
+      18,
+      21,
+      29,
+      59,
+      61
+    ],
+    "single_fact": "28/29",
+    "reworded": "19/22",
+    "multi_chunk": "3/5",
+    "answerable_total": "50/56"
+  },
+  "nova-2-lite": {
+    "incorrect_ids": [
+      16,
+      18,
+      21,
+      59,
+      60
+    ],
+    "single_fact": "29/29",
+    "reworded": "19/22",
+    "multi_chunk": "3/5",
+    "answerable_total": "51/56"
+  },
+  "haiku-4.5": {
+    "incorrect_ids": [
+      16,
+      18,
+      20
+    ],
+    "single_fact": "29/29",
+    "reworded": "19/22",
+    "multi_chunk": "5/5",
+    "answerable_total": "53/56"
+  }
+}

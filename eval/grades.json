@@ -4,14 +4,14 @@
     "question": "How much did Anthropic donate to Public First Action?",
     "correct": false,
     "faithful": null,
-    "note": "Refused: evidence was not retrieved."
+    "note": "Refused although the evidence was retrieved."
   },
   {
     "id": 2,
     "question": "When did OpenAI's AI video generator stop working on phones?",
-    "correct": false,
-    "faithful": false,
-    "note": "Gave March 24, 2026, the announcement date, not the shutdown date."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 3,
@@ -23,9 +23,9 @@
   {
     "id": 4,
     "question": "How many MCP servers were reportedly running in production by mid-2026?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 5,
@@ -86,9 +86,9 @@
   {
     "id": 13,
     "question": "In how many countries did Claude Duet launch?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 14,
@@ -101,8 +101,8 @@
     "id": 15,
     "question": "How quickly did Larry Ellison suggest a custom cancer shot could be designed?",
     "correct": true,
-    "faithful": false,
-    "note": "Right number, but says the vaccines would be produced in 48 hours; the source says designed."
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 16,
@@ -142,9 +142,9 @@
   {
     "id": 21,
     "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 22,
@@ -205,9 +205,9 @@
   {
     "id": 30,
     "question": "How well did o3 do on the test of fixing real GitHub issues?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 31,
@@ -219,9 +219,9 @@
   {
     "id": 32,
     "question": "Which Spanish lender put GPT-5 to work on financial analysis?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 33,
@@ -277,7 +277,7 @@
     "question": "How deep in the red were OpenAI's operations for 2025?",
     "correct": false,
     "faithful": null,
-    "note": "Refused: evidence was not retrieved."
+    "note": "Refused although the evidence was retrieved."
   },
   {
     "id": 41,
@@ -310,9 +310,9 @@
   {
     "id": 45,
     "question": "What were people paying on the resale market to get into Manus?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": false,
+    "note": "Gives China Daily's figure, a second one in the corpus, and wrongly credits it to the Wall Street Journal too."
   },
   {
     "id": 46,
@@ -380,9 +380,9 @@
   {
     "id": 55,
     "question": "Which actors' union president called AI an existential threat to creative professions?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused although the evidence was retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 56,
@@ -408,9 +408,9 @@
   {
     "id": 59,
     "question": "Which happened first: the EU AI Act entering into force, or Meta releasing Llama 3?",
-    "correct": false,
-    "faithful": null,
-    "note": "Refused: evidence was not retrieved."
+    "correct": true,
+    "faithful": true,
+    "note": ""
   },
   {
     "id": 60,

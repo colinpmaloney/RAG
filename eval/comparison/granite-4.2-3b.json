@@ -1,0 +1,337 @@
+[
+  {
+    "id": 1,
+    "question": "How much did Anthropic donate to Public First Action?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 2,
+    "question": "When did OpenAI's AI video generator stop working on phones?",
+    "answer": "The Sora video generator stopped working on phones on April 26, 2026."
+  },
+  {
+    "id": 3,
+    "question": "How much did it cost Anthropic to train Claude 4?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 4,
+    "question": "How many MCP servers were reportedly running in production by mid-2026?",
+    "answer": "By mid-2026, more than 10,000 MCP servers were reportedly running in production."
+  },
+  {
+    "id": 5,
+    "question": "How many CNN stories, videos and other works did CNN accuse Perplexity of copying?",
+    "answer": "CNN accused Perplexity of copying more than 17,000 CNN stories, videos, images, and other works."
+  },
+  {
+    "id": 6,
+    "question": "Who coined the term 'vibe coding', and when?",
+    "answer": "The term 'vibe coding' was coined by Andrej Karpathy in February 2025."
+  },
+  {
+    "id": 7,
+    "question": "What is the estimated output of the solar farm xAI planned near Colossus?",
+    "answer": "The estimated output of the solar farm xAI planned near Colossus is 30 megawatts of electricity."
+  },
+  {
+    "id": 8,
+    "question": "How much does the General Catalyst-led coalition plan to invest in AI in Europe?",
+    "answer": "The General Catalyst-led coalition plans to invest €150 billion in AI-related businesses and infrastructure in Europe over five years."
+  },
+  {
+    "id": 9,
+    "question": "By what year did Huang project Nvidia's data center revenue would reach $1 trillion?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 10,
+    "question": "What share of Humanity's Last Exam questions are mathematics?",
+    "answer": "The share of Humanity's Last Exam questions that are mathematics is 41%."
+  },
+  {
+    "id": 11,
+    "question": "When was the Aurora image model released on the API?",
+    "answer": "The Aurora image model was released on the API on March 21, 2025."
+  },
+  {
+    "id": 12,
+    "question": "When was Grok Bot released in beta?",
+    "answer": "Grok Bot was released in beta on August 11, 2026."
+  },
+  {
+    "id": 13,
+    "question": "In how many countries did Claude Duet launch?",
+    "answer": "Claude Duet launched in 153 countries."
+  },
+  {
+    "id": 14,
+    "question": "How many jobs does the Stargate venture claim it will create in the United States?",
+    "answer": "The Stargate venture claims it will create more than 100,000 jobs in the United States."
+  },
+  {
+    "id": 15,
+    "question": "How quickly did Larry Ellison suggest a custom cancer shot could be designed?",
+    "answer": "Larry Ellison suggested that a custom cancer shot could be designed in about 48 hours."
+  },
+  {
+    "id": 16,
+    "question": "Which tech company's legal fine print helped shape the guiding principles of Claude 2?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 17,
+    "question": "When was Musk's chatbot changed to stop spreading false election claims?",
+    "answer": "The chatbot was changed to stop spreading false election claims in August 2024."
+  },
+  {
+    "id": 18,
+    "question": "How big is the trimmed-down version of the Humanity's Last Exam benchmark?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 19,
+    "question": "When did Nvidia's big developer conference go back to being held face to face?",
+    "answer": "Nvidia's GPU Technology Conference (GTC) returned to an in-person format in San Jose, California, in March 2024."
+  },
+  {
+    "id": 20,
+    "question": "Roughly how much of Llama 3's training text was not in English?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 21,
+    "question": "What happened to o1's performance when irrelevant details were slipped into problems?",
+    "answer": "When irrelevant details were added to problems, o1's performance dropped significantly—by −17.5% for o1-preview and −29.1% for o1-mini."
+  },
+  {
+    "id": 22,
+    "question": "How many employees does DeepSeek have?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 23,
+    "question": "What is the monthly price of Perplexity Pro?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 24,
+    "question": "Who is Mistral AI's chief financial officer?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 25,
+    "question": "How many times has the Manus mobile app been downloaded?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 26,
+    "question": "Under what license did DeepSeek release DeepSeek V3.1?",
+    "answer": "DeepSeek released DeepSeek V3.1 under the MIT License."
+  },
+  {
+    "id": 27,
+    "question": "What punishing work schedule does DeepSeek's workplace culture steer clear of?",
+    "answer": "DeepSeek steers clear of the \"996\" work schedule, which involves working from 9:00 AM to 9:00 PM, six days a week."
+  },
+  {
+    "id": 28,
+    "question": "Before it was nicknamed Strawberry, what was o1 called inside OpenAI?",
+    "answer": "Before it was nicknamed Strawberry, o1 was called \"Q*\" inside OpenAI."
+  },
+  {
+    "id": 29,
+    "question": "When was o3 scheduled to be retired from ChatGPT?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 30,
+    "question": "How well did o3 do on the test of fixing real GitHub issues?",
+    "answer": "On the SWE-bench Verified benchmark, o3 achieved a score of 71.7%, compared to 48.9% for o1. This indicates that o3 performed significantly better at fixing real GitHub issues than o1."
+  },
+  {
+    "id": 31,
+    "question": "When did OpenAI file for a GPT-5 trademark in the United States?",
+    "answer": "OpenAI filed for a GPT-5 trademark in the United States on July 18, 2023."
+  },
+  {
+    "id": 32,
+    "question": "Which Spanish lender put GPT-5 to work on financial analysis?",
+    "answer": "The Spanish lender that put GPT-5 to work on financial analysis is BBVA."
+  },
+  {
+    "id": 33,
+    "question": "What CVSS score did the critical flaw in mcp-remote receive?",
+    "answer": "The critical flaw in mcp-remote received a CVSS score of 9.6."
+  },
+  {
+    "id": 34,
+    "question": "How many words long is the 2026 version of Claude's constitution?",
+    "answer": "The 2026 version of Claude's constitution is 23,000 words long."
+  },
+  {
+    "id": 35,
+    "question": "How many new users did Nano Banana help attract to the Gemini app?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 36,
+    "question": "At what rate does Gemini sample sound before turning it into tokens?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 37,
+    "question": "How many tokens were the Llama 1 foundational models trained on?",
+    "answer": "The Llama 1 foundational models were trained on a dataset with 1.4 trillion tokens."
+  },
+  {
+    "id": 38,
+    "question": "Where does the name of OpenAI's video model come from?",
+    "answer": "The name of OpenAI's video model, Sora, comes from the Japanese word for \"sky,\" symbolizing its limitless creative potential."
+  },
+  {
+    "id": 39,
+    "question": "How much did OpenAI agree to pay to acquire Statsig?",
+    "answer": "OpenAI agreed to pay $1.1 billion to acquire Statsig."
+  },
+  {
+    "id": 40,
+    "question": "How deep in the red were OpenAI's operations for 2025?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 41,
+    "question": "How large was the Department of Defense contract xAI received for military AI?",
+    "answer": "The Department of Defense awarded xAI a $200 million contract for AI in the military."
+  },
+  {
+    "id": 42,
+    "question": "How many of Mistral Large 4's parameters are active?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 43,
+    "question": "Which shipping firm signed a partnership worth 100 million euros with Mistral?",
+    "answer": "In April 2025, Mistral AI announced a €100 million partnership with the shipping company CMA CGM."
+  },
+  {
+    "id": 44,
+    "question": "How much did Perplexity bid to buy Chrome from Google?",
+    "answer": "Perplexity bid $34.5 billion to purchase Chrome from Google."
+  },
+  {
+    "id": 45,
+    "question": "What were people paying on the resale market to get into Manus?",
+    "answer": "People were reportedly paying between US$7,000 and US$13,800 to get Manus invitation codes, as reported by state-owned China Daily and the Wall Street Journal."
+  },
+  {
+    "id": 46,
+    "question": "How much did ByteDance offer to acquire Butterfly Effect in 2024?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 47,
+    "question": "According to Y Combinator, what portion of its Winter 2025 startups had code that was almost entirely written by AI?",
+    "answer": "According to Y Combinator, 25% of startups in its Winter 2025 batch had codebases that were 95% AI-generated."
+  },
+  {
+    "id": 48,
+    "question": "How much did the French government endow Current AI with?",
+    "answer": "The French government endowed Current AI with $400 million."
+  },
+  {
+    "id": 49,
+    "question": "What was the European Parliament's final vote on the AI Act?",
+    "answer": "The European Parliament adopted the final text of the AI Act in plenary session on 13 March 2024 by a vote of 523 for, 46 against, and 49 abstaining."
+  },
+  {
+    "id": 50,
+    "question": "What is the maximum penalty for general-purpose model providers under Europe's AI law?",
+    "answer": "The maximum penalty for general-purpose model providers under Europe's AI law is up to EUR 15,000,000 or 3% of their total worldwide annual turnover, whichever is higher."
+  },
+  {
+    "id": 51,
+    "question": "When did Alibaba release reasoning versions of its Qwen models?",
+    "answer": "In November 2024, Alibaba released reasoning versions of its Qwen models."
+  },
+  {
+    "id": 52,
+    "question": "How do models without reasoning usually fare on the AIME math contest?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 53,
+    "question": "Which US city's Department of Neighborhoods deployed a customer service AI agent in two districts?",
+    "answer": "The city of Kyle, Texas deployed an AI agent from Salesforce in March 2025 for 311 customer service. In December 2025, the Department of Neighborhoods in Detroit, Michigan, partnered with a local business to deploy a customer service AI agent in two city districts."
+  },
+  {
+    "id": 54,
+    "question": "What fraction of surveyed experts saw agentic AI as the likeliest present danger to the financial system?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 55,
+    "question": "Which actors' union president called AI an existential threat to creative professions?",
+    "answer": "Fran Drescher, president of the Screen Actors Guild, called AI an existential threat to creative professions."
+  },
+  {
+    "id": 56,
+    "question": "Why won't the US protect art made entirely by a machine?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 57,
+    "question": "Which was valued higher: Mistral in 2026 or Perplexity after its June 2025 funding round?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 58,
+    "question": "Which did OpenAI retire first: the Sora app, or o3 in ChatGPT?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 59,
+    "question": "Which happened first: the EU AI Act entering into force, or Meta releasing Llama 3?",
+    "answer": "The EU AI Act entered into force on 1 August 2024, while Meta released Llama 3 on April 18, 2024. Therefore, the EU AI Act entering into force happened after Meta releasing Llama 3."
+  },
+  {
+    "id": 60,
+    "question": "Which was larger: the military AI contract xAI received, or ByteDance's offer for Butterfly Effect?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 61,
+    "question": "Which was the bigger figure: SpaceX's price for Cursor or Perplexity's bid for Chrome?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 62,
+    "question": "How many parameters does GPT-5 have?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 63,
+    "question": "How much did OpenAI spend to train GPT-5?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 64,
+    "question": "How many employees does Perplexity have?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 65,
+    "question": "How much does a Manus subscription cost per month?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 66,
+    "question": "What was the budget for organizing the AI Action Summit in Paris?",
+    "answer": "I couldn't find an answer in the given context."
+  },
+  {
+    "id": 67,
+    "question": "How many parameters does Sora 2 have?",
+    "answer": "I couldn't find an answer in the given context."
+  }
+]

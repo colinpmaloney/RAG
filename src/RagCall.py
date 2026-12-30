@@ -1,11 +1,12 @@
 from playsound3 import playsound
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 import numpy as np
 from mlx_lm import load, stream_generate
 import logging
 
 from chunker import Chunker
-from constants import CHUNK_TOKENS, LLM_MODEL, MAX_TOKENS, SENTENCE_TRANSFORMER_MODEL, K
+from constants import (CHUNK_TOKENS, LLM_MODEL, MAX_TOKENS, RERANK_CANDIDATES,
+                       RERANKER_MODEL, SENTENCE_TRANSFORMER_MODEL, K)
 from prompt import SYSTEM_PROMPT
 
 logging.getLogger("huggingface_hub").setLevel(
@@ -15,6 +16,7 @@ logging.getLogger("huggingface_hub").setLevel(
 class RagCall:
     def __init__(self, corpus_path: str = "corpus/corpus_beyond_july_2024.txt"):
         self._load_sentence_model()
+        self._load_reranker()
         self.chunks = Chunker.chunk(
             corpus_path,
             count_tokens=lambda text: len(
@@ -68,6 +70,13 @@ class RagCall:
             self.sentence_model = SentenceTransformer(
                 "models/sentence_transformer")
 
+    def _load_reranker(self):
+        try:
+            self.reranker = CrossEncoder("models/reranker")
+        except Exception:
+            CrossEncoder(RERANKER_MODEL).save_pretrained("models/reranker")
+            self.reranker = CrossEncoder("models/reranker")
+
     def _run(self, query: str, k=K):
         rag_results = self._rag_results(query, k=k)
         rag_results_str = self._rag_results_formatted(rag_results)
@@ -82,12 +91,19 @@ class RagCall:
         )
 
         scores = self.embeddings @ query_embedding
-        results = [
-            (int(index), scores[index], self.chunks[index])
-            for index in np.argsort(-scores)[:k]
-        ]
+        # First pass: the embeddings cheaply narrow the corpus to a shortlist.
+        candidates = np.argsort(-scores)[:max(k, RERANK_CANDIDATES)]
 
-        return results
+        # Second pass: the reranker reads the query and each chunk together.
+        rerank_scores = self.reranker.predict(
+            [(query, self.chunks[index]) for index in candidates],
+            show_progress_bar=False
+        )
+
+        return [
+            (int(candidates[i]), float(rerank_scores[i]), self.chunks[candidates[i]])
+            for i in np.argsort(-rerank_scores)[:k]
+        ]
 
     def _rag_results_formatted(self, results: list[tuple]):
         return "\n\n---\n\n".join(chunk.strip() for _, _, chunk in results)

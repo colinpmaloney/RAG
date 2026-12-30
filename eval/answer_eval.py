@@ -1,6 +1,6 @@
 """Generate the app's answer to every case in eval/test_set.json.
 
-Writes eval/answers.json for grading.
+Writes eval/answers.json for grading and prints how often the app refused.
 Run from the project root: .venv/bin/python eval/answer_eval.py
 """
 import contextlib
@@ -12,6 +12,17 @@ sys.path.insert(0, "src")
 import RagCall as app
 
 app.playsound = lambda *args, **kwargs: None  # no ding for every question
+
+# The reply SYSTEM_PROMPT asks for when the context has no answer.
+FALLBACK = "i couldn't find an answer in the given context"
+
+
+def refused(answer):
+    """True only if the whole reply is the fallback, ignoring case, spacing,
+    surrounding quotes and the final period."""
+    text = " ".join(answer.split()).lower()
+    return text.strip("\"' .") == FALLBACK
+
 
 rag = app.RagCall()
 
@@ -31,9 +42,20 @@ for number, case in enumerate(cases, start=1):
         "question": question,
         "reference_answer": case["reference_answer"],
         "answer": answer,
+        "refused": refused(answer),
         "retrieved": [index for index, _, _ in rag._rag_results(question)],
     })
     print(f"{number}/{len(cases)} {question}", flush=True)
 
 with open("eval/answers.json", "w") as f:
     json.dump(records, f, indent=2, ensure_ascii=False)
+
+
+def report(name, group, want):
+    count = sum(record["refused"] for record in group)
+    print(f"{name:32} {count}/{len(group)}  (want {want})")
+
+
+print()
+report("Unanswerable questions refused", [r for r in records if r["type"] == "unanswerable"], "high")
+report("Answerable questions refused", [r for r in records if r["type"] != "unanswerable"], "low")

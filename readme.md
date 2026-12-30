@@ -7,7 +7,7 @@ This repository documents my journey learning Retrieval-Augmented Generation (RA
 The app is a text-based RAG pipeline that runs entirely on a local machine.
 
 - **Embeddings:** the `BAAI/bge-small-en-v1.5` model, loaded through `sentence-transformers`, converts text into normalized 384-dimensional vectors.
-- **Retrieval:** cosine similarity selects the K=10 nearest chunks for each query.
+- **Retrieval:** cosine similarity shortlists 20 chunks, then the `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker picks the best K=5.
 - **Generation:** the matched chunks, along with the query, are passed to the LLM as context to produce a natural language response.
 - **LLM:** the open-source `granite4.2:3b` model, run locally through MLX-LM.
 
@@ -24,21 +24,23 @@ The retriever is scored against 67 hand-checked cases in `eval/test_set.json`: 5
 | 512, with missing headings added | 350 | 5 | 49/56 (88%) | 0.72 | about 1,700 |
 | 512, with missing headings added | 350 | 10 | 53/56 (95%) | 0.73 | about 3,500 |
 | 256, with missing headings added | 650 | 5 | 48/56 (86%) | 0.75 | about 1,000 |
-| **256, with missing headings added (current)** | **650** | **10** | **51/56 (91%)** | **0.76** | **about 2,000** |
+| 256, with missing headings added | 650 | 10 | 51/56 (91%) | 0.76 | about 2,000 |
+| **256, reranked from 20 candidates (current)** | **650** | **5** | **54/56 (96%)** | **0.88** | **about 1,000** |
 
 Current setup by question type:
 
-| Question type | Hit rate@10 | MRR |
+| Question type | Hit rate@5 | MRR |
 |---|---|---|
-| Single fact | 28/29 (97%) | 0.85 |
-| Reworded | 19/22 (86%) | 0.76 |
-| Multi-chunk | 4/5 (80%) | 0.20 |
+| Single fact | 29/29 (100%) | 0.98 |
+| Reworded | 20/22 (91%) | 0.86 |
+| Multi-chunk | 5/5 (100%) | 0.37 |
 
 ### Findings
 
 - **Dilution:** a large chunk covers many topics in one embedding, so a single relevant sentence barely registers. One 473-token chunk ranked 11th for a question that its key sentence alone would have ranked 1st.
 - **Concentrated chunks bring their own problem:** smaller chunks carry less surrounding context. At K=5, moving from 512 to 256 tokens ranked found evidence slightly higher (MRR 0.72 to 0.75) but lost a net one hit, and multi-chunk questions fell from 3/5 to 2/5. That chunk also ranked lower (14th), as more chunks competed with it.
 - **Raising K gives some context back:** 256 tokens at K=10 found two more than 512 at K=5, while sending about 15% more text. The difference is too small to be conclusive.
+- **Reranking helped most:** reading the query and chunk together found three more answers than K=10 without it, while sending half as much text.
 - **A higher K is not a better retriever:** 512 tokens at K=10 scored highest, but sends about twice as much text. Whether that helps the answers still needs to be measured.
 
 Run it from the project root:
@@ -55,25 +57,40 @@ To see which chunks a single question retrieves, open `eval/eval.ipynb`.
 
 A reply is **correct** if it agrees with the reference answer, and **faithful** if the retrieved chunks support what it says.
 
-| Context sent to the model | Correct | Faithful (of those answered) | Refused with the evidence retrieved | Unanswerable refused |
+| Setup | Correct | Faithful (of those answered) | Refused with the evidence retrieved | Unanswerable refused |
 |---|---|---|---|---|
-| Python tuples of score and chunk | 32/56 (57%) | 31/32 | 19 | 11/11 |
-| **Plain text chunks (current)** | **29/56 (52%)** | **28/30** | **21** | **11/11** |
+| K=10, Python tuples of score and chunk | 32/56 (57%) | 31/32 | 19 | 11/11 |
+| K=10, plain text chunks | 29/56 (52%) | 28/30 | 21 | 11/11 |
+| **Reranked K=5, plain text (current)** | **38/56 (68%)** | **37/38** | **16** | **11/11** |
 
 Current setup by question type:
 
 | Question type | Correct |
 |---|---|
-| Single fact | 20/29 |
-| Reworded | 9/22 |
-| Multi-chunk | 0/5 |
+| Single fact | 23/29 |
+| Reworded | 14/22 |
+| Multi-chunk | 1/5 |
 
 ### Findings
 
-- **The model is now the weaker part:** retrieval finds the evidence for 51 of 56 questions, but the model often replies that it could not find an answer.
-- **Plain text did not fix the refusals:** it is easier to read and debug, but 4 answers were gained and 7 lost.
+- **The model is the weaker part:** retrieval finds the evidence for 54 of 56 questions, but the model often replies that it could not find an answer.
+- **Fewer, better chunks helped:** reranking to 5 chunks raised correct answers from 29 to 38.
 - **A perfect refusal score can mislead:** a model that refuses often will do well on unanswerable questions.
-- **Next to test:** give the model only the chunk with the evidence. If it then answers, the other chunks are likely getting in the way. If it still refuses, look at the system prompt or the model.
+
+## Model Comparison
+
+The same retrieved chunks and system prompt were sent to Granite and to three models on Amazon Bedrock (temperature 0, one run each). Correctness was judged by an AI assistant (Claude) and not checked by hand; faithfulness was not graded. Costs are `us-east-1` list prices applied to the measured token counts.
+
+| | Granite 4.2 3B (local) | Nova Micro | Nova 2 Lite | Claude Haiku 4.5 |
+|---|---|---|---|---|
+| Single fact | 23/29 | 28/29 | 29/29 | 29/29 |
+| Reworded | 14/22 | 19/22 | 19/22 | 19/22 |
+| Multi-chunk | 1/5 | 3/5 | 3/5 | 5/5 |
+| **Correct** | **38/56** | **50/56** | **51/56** | **53/56** |
+| Unanswerable refused | 11/11 | 11/11 | 11/11 | 11/11 |
+| Cost per 1,000 questions | free | $0.04 | $0.45 | $1.65 |
+
+Nova Micro gives nearly the accuracy of Nova 2 Lite at about a tenth of the cost. Differences of one to three answers are too small to rank models. The replies and grades are in `eval/comparison/`.
 
 Run it from the project root:
 
