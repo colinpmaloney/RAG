@@ -24,7 +24,13 @@ function body(text: string, quotes: string[]): ReactNode {
     });
 }
 
-export default function Passage({ candidate: c }: { candidate: Candidate }) {
+export default function Passage({
+  candidate: c,
+  answerable,
+}: {
+  candidate: Candidate;
+  answerable: boolean;
+}) {
   const sent = c.rerank[0] <= K;
   return (
     <aside className="passage" aria-label="Selected chunk">
@@ -41,6 +47,7 @@ export default function Passage({ candidate: c }: { candidate: Candidate }) {
       <p className="verdict">
         {sent ? "Sent to the model" : "Not sent to the model"}
         {c.quotes.length > 0 && ", contains evidence"}
+        {!answerable && sent && ", but doesn't answer the question"}
       </p>
       <div className="text" tabIndex={0} role="region" aria-label="Chunk text">
         {body(c.text, c.quotes)}

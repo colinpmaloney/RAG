@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Candidate } from "@/lib/types";
-import { K } from "@/lib/types";
+import { K, shortTitle } from "@/lib/types";
 
 const SHORTLIST = 20;
 const CHUNKS = 650;
@@ -44,7 +44,9 @@ export default function PipelineChart({ candidates, stage, active, onHover, onPi
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
 
-  useEffect(() => {
+  // Measured before the first paint, so the chart never shows at the wrong size.
+  useLayoutEffect(() => {
+    setWidth(box.current!.clientWidth);
     const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     observer.observe(box.current!);
     return () => observer.disconnect();
@@ -145,7 +147,7 @@ export default function PipelineChart({ candidates, stage, active, onHover, onPi
                 <text x={x2} y={reranked + 3.5}>{c.rerank[0]}</text>
                 {wide && c.rerank[0] <= K && (
                   <text className="name" x={x2 + 18} y={reranked + 4}>
-                    {shorten(c.article, 23)}
+                    {shorten(`${shortTitle(c.article)}: ${c.section.split(" > ").at(-1)}`, 25)}
                   </text>
                 )}
               </g>

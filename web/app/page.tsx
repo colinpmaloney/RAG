@@ -1,13 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import BuildWithIt from "@/components/BuildWithIt";
 import Explorer from "@/components/Explorer";
 import History from "@/components/History";
 import { corpus, models, questions } from "@/lib/data";
 import type { Trace } from "@/lib/types";
 
-// "Whose legal fine print shaped Claude 2's principles?": the one question
-// where retrieval misses, so every stage has something to show.
-const FIRST_QUESTION = 16;
+// Where Sora's name comes from. Keyword search ranks the evidence 177th and
+// fusion 18th, then the reranker lifts it to 1st, so every stage matters.
+const FIRST_QUESTION = 38;
 
 export default function Page() {
   const first = JSON.parse(
@@ -17,20 +18,29 @@ export default function Page() {
   const hits = answerable.filter((q) => q.hit).length;
   const correct = answerable.filter((q) => q.correct["nova-micro"]).length;
 
+  const unanswerable = questions.filter((q) => q.hit === null);
+  const refused = unanswerable.filter((q) => q.correct["nova-micro"]).length;
+
   return (
     <>
       <header className="masthead">
         <h1>RAG from Scratch, Measured</h1>
         <p>
-          A question-answering app over {corpus.articles.length} Wikipedia articles about AI,
-          built without a RAG framework. It retrieves the evidence for {hits} of{" "}
-          {answerable.length} answerable test questions and gets {correct} right. Pick any
-          question to see how.
+          I built a question-answering app over {corpus.articles.length} Wikipedia articles
+          without a RAG framework, then tested every stage. Follow a question from search to
+          answer.
         </p>
+        <dl>
+          <div><dd>{hits} of {answerable.length}</dd><dt>times the evidence was found</dt></div>
+          <div><dd>{correct} of {answerable.length}</dd><dt>questions answered correctly</dt></div>
+          <div><dd>{refused} of {unanswerable.length}</dd><dt>unanswerable questions refused</dt></div>
+          <div><dd>$0.04</dd><dt>model cost per 1,000 questions</dt></div>
+        </dl>
       </header>
       <main>
         <Explorer questions={questions} models={models} corpus={corpus} first={first} />
         <History />
+        <BuildWithIt articles={corpus.articles} />
       </main>
       <footer>
         <p>
