@@ -21,11 +21,14 @@ export default function Page() {
   return (
     <>
       <header className="masthead">
-        <h1>RAG from Scratch, Measured</h1>
+        <div>
+          <Link className="back" href="/">← Simple version</Link>
+          <h1>RAG from Scratch, Measured</h1>
+        </div>
         <p>
           I built a question-answering app over {corpus.articles.length} Wikipedia articles
           without a RAG framework, then tested every stage. Follow a question from search to
-          answer, or start with the <Link href="/">simple version</Link>.
+          answer.
         </p>
         <dl>
           <div><dd>{hits} of {answerable.length}</dd><dt>times the evidence was found</dt></div>
