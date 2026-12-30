@@ -2,6 +2,11 @@
 
 A Next.js site that shows how the RAG app in this repository handles each of its 67 test questions: where every shortlisted chunk ranked at each stage, what four models replied, and which replies were wrong.
 
+There are two views:
+
+- `/` is a five-step tour for people new to RAG. It follows one question at a time, in plain language.
+- `/explorer` is the detailed version, with every question, rank, model and score.
+
 It replays recorded runs. The build is static files, so hosting it needs no server, API keys or model calls.
 
 ## Run it

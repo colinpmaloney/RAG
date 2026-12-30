@@ -128,7 +128,7 @@ export default function Explorer({ questions, models, corpus, first }: Props) {
     const cached = cache.current.get(id);
     if (cached) show(cached);
     else {
-      fetch(`traces/${id}.json`)
+      fetch(`/traces/${id}.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
         .then(show)
         .catch(() => current && setFailed(true));
