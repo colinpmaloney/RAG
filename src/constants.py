@@ -8,5 +8,6 @@ LLM_MODEL = "lmstudio-community/granite-4.2-3b-MLX-4bit"  # used when local
 MAX_TOKENS= 512
 K=5  # chunks sent to the model
 RERANK_CANDIDATES=20  # chunks the reranker chooses from
+RRF_K=60  # evens out the gap between ranks when merging the two searches
 RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 CHUNK_TOKENS=256  # the embedding model reads at most 512

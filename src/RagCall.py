@@ -10,7 +10,8 @@ import logging
 from chunker import Chunker
 from constants import (BEDROCK_MODEL, BEDROCK_REGION, CHUNK_TOKENS, LLM_MODEL,
                        LLM_PROVIDER, MAX_TOKENS, RERANK_CANDIDATES,
-                       RERANKER_MODEL, SENTENCE_TRANSFORMER_MODEL, K)
+                       RERANKER_MODEL, RRF_K, SENTENCE_TRANSFORMER_MODEL, K)
+from keyword_search import BM25
 from prompt import SYSTEM_PROMPT
 
 logging.getLogger("huggingface_hub").setLevel(
@@ -35,6 +36,7 @@ class RagCall:
             self.chunks, batch_size=32,
             normalize_embeddings=True
         )
+        self.keyword_index = BM25(self.chunks)
         self._load_llm()
         self._clear_context()
 
@@ -119,9 +121,13 @@ class RagCall:
             query, normalize_embeddings=True
         )
 
-        scores = self.embeddings @ query_embedding
-        # First pass: the embeddings cheaply narrow the corpus to a shortlist.
-        candidates = np.argsort(-scores)[:max(k, RERANK_CANDIDATES)]
+        semantic_scores = self.embeddings @ query_embedding
+        keyword_scores = self.keyword_index.scores(query)
+        # First pass: meaning and keyword search together narrow the corpus to
+        # a shortlist.
+        candidates = self._merge_rankings(
+            [semantic_scores, keyword_scores]
+        )[:max(k, RERANK_CANDIDATES)]
 
         # Second pass: the reranker reads the query and each chunk together.
         rerank_scores = self.reranker.predict(
@@ -133,6 +139,15 @@ class RagCall:
             (int(candidates[i]), float(rerank_scores[i]), self.chunks[candidates[i]])
             for i in np.argsort(-rerank_scores)[:k]
         ]
+
+    def _merge_rankings(self, score_lists):
+        """Reciprocal rank fusion. Cosine and BM25 scores are on different
+        scales, so only each chunk's position in each ranking is used."""
+        fused = np.zeros(len(self.chunks))
+        for scores in score_lists:
+            ranks = np.argsort(np.argsort(-scores))  # 0 is the best
+            fused += 1 / (RRF_K + ranks + 1)
+        return np.argsort(-fused)
 
     def _rag_results_formatted(self, results: list[tuple]):
         return "\n\n---\n\n".join(chunk.strip() for _, _, chunk in results)

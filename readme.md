@@ -11,6 +11,21 @@ The app is a text-based RAG pipeline. Retrieval runs on the local machine, and a
 - **Generation:** the matched chunks, along with the query, are passed to the LLM as context to produce a natural language response.
 - **LLM:** Amazon Nova Micro on Bedrock, streamed through the Converse API. The open-source `granite4.2:3b` model can be run locally through MLX-LM instead.
 
+## Progress So Far
+
+Retrieval and answers are scored separately, so each gain can be traced to one stage.
+
+| Setup | Hit rate | MRR | Correct answers |
+|---|---|---|---|
+| Embeddings only, K=10, Granite | 51/56 (91%) | 0.76 | 29/56 (52%) |
+| Added the reranker, K=5, Granite | 54/56 (96%) | 0.88 | 38/56 (68%) |
+| Same retrieval, Nova Micro | 54/56 (96%) | 0.88 | 50/56 (89%) |
+
+- **The reranker** raised hit rate and MRR, which also helped the answers.
+- **Nova Micro** raised correct answers only. The answer model cannot change hit rate or MRR, because both are measured before it is called.
+
+Correctness was judged by an AI assistant (Claude) and has not been checked by hand.
+
 ## Setup
 
 ```bash
@@ -75,7 +90,9 @@ To see which chunks a single question retrieves, open `eval/eval.ipynb`.
 
 ## Answer Eval
 
-The results in this section are from the local Granite model. See Model Comparison for Nova Micro.
+The results in this section, and the replies and grades saved in `eval/`, are from the local Granite model. See Model Comparison for Nova Micro. With AWS credentials set, running the script replaces `eval/answers.json` with Nova Micro replies, and `eval/grades.json` no longer matches.
+
+The script also marks each reply that is only the "couldn't find an answer" sentence, and prints how many unanswerable and answerable questions were refused.
 
 `eval/answer_eval.py` asks the app all 67 questions, each with a cleared context, and saves the replies to `eval/answers.json`. The grades in `eval/grades.json` were judged by an AI assistant (Claude) and have not yet been checked by hand. They need to be redone after each new run.
 
@@ -126,6 +143,7 @@ python eval/answer_eval.py
 
 ## Future Improvements
 
+- Check the answer grades by hand, then test an LLM judge against them
 - Better chunking algorithm
 - Updating the document corpus at run time
 - Multi-threaded Wikipedia requests for multiple sources
