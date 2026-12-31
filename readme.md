@@ -2,6 +2,8 @@
 
 A question-answering app over 25 Wikipedia articles about AI, built without a RAG framework to learn how each stage works. Every change to it is measured with an evaluation set.
 
+Built by [Colin Maloney](https://resume-site-peach-eight.vercel.app).
+
 **Current results** on 56 answerable and 11 unanswerable questions:
 
 | Measure | Result |

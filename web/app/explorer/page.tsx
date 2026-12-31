@@ -48,6 +48,7 @@ export default function Page() {
           assistant (Claude) and have not been checked by hand.
         </p>
         <p>
+          Built by <a href="https://resume-site-peach-eight.vercel.app">Colin Maloney</a>.{" "}
           <a href="https://github.com/colinpmaloney/RAG">Source code and full write-up</a>.
           Passages are from English Wikipedia, licensed{" "}
           <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
