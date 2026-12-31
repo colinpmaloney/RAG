@@ -50,7 +50,7 @@ class Retriever(RagCall):
         query = self.sentence_model.encode(question, normalize_embeddings=True)
         semantic = self.embeddings @ query
         keyword = self.keyword_index.scores(question)
-        fused = self._merge_rankings([semantic, keyword])[:RERANK_CANDIDATES]
+        fused = self._merge_rankings([semantic, keyword])
 
         def ranks(scores):
             return np.argsort(np.argsort(-scores)) + 1
@@ -59,7 +59,7 @@ class Retriever(RagCall):
         fused_rank = {int(index): n for n, index in enumerate(fused, start=1)}
 
         searches = {
-            name: [[int(index), round(float(scores[index]), 3)]
+            name: [[int(index), round(float(scores[index]), 3), fused_rank[int(index)]]
                    for index in np.argsort(-scores)[:SEARCH_RESULTS]]
             for name, scores in (("semantic", semantic), ("keyword", keyword))
         }
@@ -162,7 +162,8 @@ def main() -> None:
         for results in searches.values():
             for result in results:
                 title = titles[article_of[result[0]]]
-                result += [title, section_of(rag.chunks[result[0]], title)]
+                fused = result.pop()
+                result += [title, section_of(rag.chunks[result[0]], title), fused]
 
         top = [c["chunk"] for c in candidates[:K]]
         if top != answer["retrieved"]:

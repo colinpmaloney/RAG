@@ -60,7 +60,7 @@ export default function SearchLists({ trace, active, leaving, onHover, onPin }: 
           {buried && (
             <>
               <li className="gap" aria-hidden="true">⋮</li>
-              {row(buried[key][0], [buried.chunk, buried[key][1], buried.article, buried.section])}
+              {row(buried[key][0], [buried.chunk, buried[key][1], buried.article, buried.section, buried.fused])}
             </>
           )}
         </ol>

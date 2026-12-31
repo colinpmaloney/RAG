@@ -10,14 +10,16 @@ const EXAMPLES: [number, string][] = [
   [16, "One it gets wrong"],
 ];
 
-const best = (results: SearchResult[]) =>
-  results.slice(0, K).map(([chunk, , article, section]) => passage(chunk, article, section));
-
-const passage = (chunk: number, article: string, section: string) => ({
-  chunk,
+const passage = (article: string, section: string) => ({
   article: shortTitle(article),
   section: section.split(" > ").at(-1)!,
 });
+
+const best = (results: SearchResult[]) =>
+  results.slice(0, K).map(([, , article, section, fused]) => ({
+    ...passage(article, section),
+    fused,
+  }));
 
 function example([id, label]: [number, string]): Example {
   const { question, hit, correct } = questions.find((q) => q.id === id)!;
@@ -33,8 +35,8 @@ function example([id, label]: [number, string]): Example {
     reply: trace.replies["nova-micro"],
     reference: trace.reference,
     searches: { meaning: best(trace.searches.semantic), words: best(trace.searches.keyword) },
-    shortlist: ranked.map((c) => c.chunk),
-    top: ranked.slice(0, K).map((c) => passage(c.chunk, c.article, c.section)),
+    reranked: [...ranked].sort((a, b) => a.fused - b.fused).map((c) => c.rerank[0]),
+    top: ranked.slice(0, K).map((c) => ({ ...passage(c.article, c.section), fused: c.fused })),
     evidence: evidence
       ? {
           meaning: evidence.semantic[0],

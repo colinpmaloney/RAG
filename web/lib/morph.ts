@@ -66,33 +66,19 @@ export function morphToDots(plot: HTMLElement, tableTop: number): () => void {
 export const FUSE_MS = 1500;
 
 /**
- * The simple view's version: fly every badge in `field` to the dot for the same
- * passage. One found by both searches gets two badges, which land on one dot.
- * Returns a function that undoes everything.
+ * The simple view's version: fly every badge in `field` to its passage's dot.
+ * One found by both searches gets two badges, which land on one dot. Returns a
+ * function that undoes everything.
  */
 export function fuseIntoDots(field: HTMLElement): () => void {
   const animations: Animation[] = [];
-  const badges = [...field.querySelectorAll<HTMLElement>("b[data-dot]")];
-  const landing = new Set(badges.map((b) => b.dataset.dot));
-  const dots = new Map(
-    [...field.querySelectorAll<SVGElement>("circle[data-dot]")].map((d) => [d.dataset.dot, d]),
-  );
-  for (const badge of badges) {
-    const dot = dots.get(badge.dataset.dot);
-    if (!dot) continue; // didn't make the shortlist, so it fades with its row
+  for (const badge of field.querySelectorAll<HTMLElement>("b[data-dot]")) {
+    const dot = field.querySelector(`svg [data-dot="${badge.dataset.dot}"]`)!;
     const size = dot.getBoundingClientRect().width;
-    animations.push(fly(badge, dot, size, 150 + Number(badge.textContent) * 70));
-  }
-  for (const [chunk, dot] of dots) {
-    // Dots with a badge wait for it to land. The others light up just after.
     animations.push(
-      landing.has(chunk)
-        ? dot.animate([{ opacity: 0 }, { opacity: 0 }], { duration: FUSE_MS })
-        : dot.animate([{ opacity: 0 }, { opacity: 1 }], {
-            duration: 400,
-            delay: FUSE_MS - 300,
-            fill: "backwards",
-          }),
+      fly(badge, dot, size, 150 + Number(badge.textContent) * 70),
+      // The badge stands in for the dot until it has landed.
+      dot.animate([{ opacity: 0 }, { opacity: 0 }], { duration: FUSE_MS }),
     );
   }
   return () => animations.forEach((a) => a.cancel());

@@ -6,7 +6,8 @@ import { FUSE_MS, fuseIntoDots } from "@/lib/morph";
 import { K } from "@/lib/types";
 import css from "./Tour.module.css";
 
-type Passage = { chunk: number; article: string; section: string };
+/** `fused` is its rank once the two searches are combined, from 1 to 650. */
+type Passage = { article: string; section: string; fused: number };
 
 export type Example = {
   id: number;
@@ -18,8 +19,9 @@ export type Example = {
   reference: string;
   /** The first few results of each search. */
   searches: { meaning: Passage[]; words: Passage[] };
-  /** Chunk numbers of the 20 shortlisted passages, best first. */
-  shortlist: number[];
+  /** The rank the reranker gave each of the top 20, in the order they went in. */
+  reranked: number[];
+  /** The passages sent to the model, best first. */
   top: Passage[];
   /** The best passage that holds the answer, if shortlisted, and its rank at each stage. */
   evidence: {
@@ -40,19 +42,23 @@ const [SEARCH, FUSE, NARROW, ANSWER] = [1, 2, 3, 4];
 const NEXT = [
   "Search the passages",
   "Combine the two lists",
-  "Narrow them down",
-  "Get the answer",
+  "Rerank the top 20",
+  `Answer from the top ${K}`,
   "See the test results",
 ];
 
-// The dot field, in SVG units. In the Narrow step the best five line up beside their names.
-const COLUMNS = 26;
-const GAP = 20;
-const ROW = 100;
-const place = (i: number) => [
-  (i % COLUMNS) * GAP + GAP / 2,
-  Math.floor(i / COLUMNS) * GAP + GAP / 2,
+// The dot field, in SVG units. Dots are in the order of the combined ranking.
+const WIDTH = 520;
+const HEIGHT = 500;
+const spot = (i: number, columns: number, rows: number) => [
+  ((i % columns) + 0.5) * (WIDTH / columns),
+  (Math.floor(i / columns) + 0.5) * (HEIGHT / rows),
 ];
+const inField = (i: number) => spot(i, 26, 25);
+const inShortlist = (i: number) => spot(i, K, 4);
+
+/** How long the top 20 stay in their old order before they are reranked. */
+const RERANK_AFTER_MS = 1500;
 
 export default function Tour({ examples, passages, articles, score }: Props) {
   const [step, setStep] = useState(0);
@@ -191,16 +197,18 @@ function explain(step: number, ex: Example, articles: number, passages: number, 
       term: "Hybrid search: vector embeddings and BM25",
     },
     {
-      heading: `Combine them into ${ex.shortlist.length}`,
+      heading: "Combine them into one list",
       text: (
         <>
           <p>
-            Every passage is scored by its place in both lists, so being high in only one
-            isn&apos;t always enough. The best {ex.shortlist.length} are lit up here.
+            The two rankings become one. Every passage is scored by its place in both, so doing
+            well in both can beat coming first in only one. All {passages} are still in.
           </p>
           {evidence && (
             <p>
-              <strong>The passage with the answer is now number {evidence.fused}.</strong>
+              <strong>
+                The passage with the answer is now number {evidence.fused} of {passages}.
+              </strong>
             </p>
           )}
         </>
@@ -208,12 +216,12 @@ function explain(step: number, ex: Example, articles: number, passages: number, 
       term: "Reciprocal rank fusion",
     },
     {
-      heading: `Keep the best ${K}`,
+      heading: `Rerank the top ${ex.reranked.length}`,
       text: (
         <>
           <p>
-            A slower, more careful model reads the question beside each passage and ranks them
-            again. Only the top {K} go on.
+            Only the top {ex.reranked.length} of the combined list go on. A slower, more careful
+            model reads the question beside each one and puts them in a new order.
           </p>
           <p>
             <strong>{outcome(ex)}</strong>
@@ -223,11 +231,11 @@ function explain(step: number, ex: Example, articles: number, passages: number, 
       term: "Reranking with a cross-encoder",
     },
     {
-      heading: "Answer from those passages",
+      heading: `Answer from the top ${K}`,
       text: (
         <p>
-          The AI model gets the question and the {K} passages. It is told to use only what they
-          say, and to admit it when the answer isn&apos;t there.
+          The AI model gets the question and the top {K} passages. It is told to use only what
+          they say, and to admit it when the answer isn&apos;t there.
         </p>
       ),
       term: "Grounded generation with Amazon Nova Micro on AWS Bedrock",
@@ -251,9 +259,7 @@ function explain(step: number, ex: Example, articles: number, passages: number, 
 function outcome({ answerable, evidence }: Example) {
   if (!answerable) return "None of these holds the answer, because the articles never say.";
   if (!evidence) return "The passage with the answer was not found.";
-  return evidence.rank <= K
-    ? `The passage with the answer came out number ${evidence.rank}.`
-    : `The passage with the answer came out number ${evidence.rank}, so it missed the cut.`;
+  return `The passage with the answer goes from number ${evidence.fused} to number ${evidence.rank}.`;
 }
 
 type PassagesProps = {
@@ -264,11 +270,13 @@ type PassagesProps = {
   onFused: () => void;
 };
 
-/** Every passage is a dot. The search results fly onto their dots, and the best five move out. */
+/** Every passage is a dot. The search results fly onto their dots, then the top 20 step out. */
 function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
   const field = useRef<HTMLDivElement>(null);
   const done = useRef(onFused);
   done.current = onFused;
+  // The top 20 arrive in their old order, then move to their new one.
+  const [reordered, setReordered] = useState(false);
 
   useLayoutEffect(() => {
     if (!fusing) return;
@@ -280,56 +288,60 @@ function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
     };
   }, [fusing]);
 
-  const lit = new Set(ex.shortlist);
-  const rank = new Map(ex.top.map((t, i) => [t.chunk, i]));
-  const isAnswer = (i: number) => ex.evidence?.rank === i + 1;
+  useEffect(() => {
+    if (step !== NARROW) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => setReordered(true), calm ? 0 : RERANK_AFTER_MS);
+    return () => {
+      clearTimeout(timer);
+      setReordered(false);
+    };
+  }, [step]);
+
+  const { meaning, words } = ex.searches;
+  const found = new Set([...meaning, ...words].map((p) => p.fused));
+  const answer = ex.evidence?.fused;
+  const orange = answer ? " Orange has the answer." : "";
   const captions = [
     `Each dot is one short passage from the articles. There are ${total}.`,
-    `The top ${K} from each search. Outlined ones won't make the combined ${lit.size}.`,
-    `${total} passages, ${lit.size} picked`,
-    `${lit.size} passages, ${K} kept`,
+    `The top ${K} from each search.${answer && found.has(answer) ? orange : ""}`,
+    `All ${total} in one list, best at the top left. The big dots are the search results you just saw${
+      !answer ? "." : found.has(answer) ? ". Orange has the answer." : ", plus the answer in orange."
+    }`,
+    `${reordered ? "The new order, best at the top left" : "The order they came in"}. Numbers are places in the combined list.${orange}`,
   ];
 
   return (
     <figure className={css.figure}>
       <div className={css.field} ref={field}>
-        <svg viewBox={`0 0 ${COLUMNS * GAP} ${K * ROW}`} aria-hidden="true">
+        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
           {Array.from({ length: total }, (_, i) => {
-            const r = rank.get(i);
-            const kept = step === NARROW && r !== undefined;
-            const [x, y] = kept ? [16, r * ROW + ROW / 2] : place(i);
-            const picked = step > 0 && lit.has(i);
-            const size = kept ? 2.6 : picked ? 1.7 : 1;
+            const fused = i + 1;
+            const kept = step === NARROW && i < ex.reranked.length;
+            const big = step > 0 && (found.has(fused) || fused === answer);
+            const [x, y] = kept ? inShortlist(reordered ? ex.reranked[i] - 1 : i) : inField(i);
+            const size = kept ? 5.6 : big ? 1.7 : 1;
             return (
-              <circle
+              <g
                 key={i}
-                r={5}
                 className={css.dot}
-                data-dot={picked ? i : undefined}
-                data-lit={picked}
-                data-answer={kept && isAnswer(r)}
+                data-dot={fused}
+                data-lit={big || kept}
+                data-answer={step > 0 && fused === answer}
                 data-gone={step === SEARCH || (step === NARROW && !kept)}
                 style={{ transform: `translate(${x}px, ${y}px) scale(${size})` }}
-              />
+              >
+                <circle r={5} />
+                {kept && <text dy="0.35em">{fused}</text>}
+              </g>
             );
           })}
         </svg>
         {(step === SEARCH || fusing) && (
           <div className={css.searches} data-leaving={fusing} aria-hidden={fusing}>
-            <SearchList title="Similar meaning" results={ex.searches.meaning} lit={lit} />
-            <SearchList title="Matching words" results={ex.searches.words} lit={lit} />
+            <SearchList title="Similar meaning" results={meaning} answer={answer} />
+            <SearchList title="Matching words" results={words} answer={answer} />
           </div>
-        )}
-        {step === NARROW && (
-          <ol className={css.kept}>
-            {ex.top.map((t, i) => (
-              <li key={t.chunk}>
-                <strong>{t.article}</strong>
-                <span>{t.section}</span>
-                {isAnswer(i) && <em>Has the answer</em>}
-              </li>
-            ))}
-          </ol>
         )}
       </div>
       <figcaption>{captions[step]}</figcaption>
@@ -337,16 +349,16 @@ function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
   );
 }
 
-type SearchListProps = { title: string; results: Passage[]; lit: Set<number> };
+type SearchListProps = { title: string; results: Passage[]; answer?: number };
 
-function SearchList({ title, results, lit }: SearchListProps) {
+function SearchList({ title, results, answer }: SearchListProps) {
   return (
     <div>
       <h3>{title}</h3>
       <ol>
         {results.map((r, i) => (
-          <li key={r.chunk}>
-            <b data-dot={r.chunk} data-out={!lit.has(r.chunk)}>{i + 1}</b>
+          <li key={r.fused}>
+            <b data-dot={r.fused} data-answer={r.fused === answer}>{i + 1}</b>
             <span>
               <strong>{r.article}</strong>
               <small>{r.section}</small>
@@ -362,6 +374,15 @@ function Answer({ ex }: { ex: Example }) {
   const used = ex.evidence && ex.evidence.rank <= K ? ex.evidence : null;
   return (
     <div className={css.answer}>
+      <h3>The {K} passages it gets</h3>
+      <ol className={css.sent}>
+        {ex.top.map((t) => (
+          <li key={t.fused} data-answer={t.fused === ex.evidence?.fused}>
+            {t.article} <small>{t.section}</small>
+          </li>
+        ))}
+      </ol>
+      <h3>Its answer</h3>
       <p className={css.reply}>{ex.reply}</p>
       <h3 className={ex.correct ? "right" : "wrong"}>
         {!ex.correct ? "✕ Wrong" : ex.answerable ? "✓ Correct" : "✓ Right to decline"}
@@ -374,8 +395,8 @@ function Answer({ ex }: { ex: Example }) {
         </p>
       ) : (
         <p>
-          The right answer: {ex.reference} The AI never saw that passage, so the mistake began
-          in the search, not in the writing.
+          The right answer: {ex.reference} That passage was number {ex.evidence?.rank} after the
+          rerank, so the AI never saw it. The mistake began in the search, not in the writing.
         </p>
       )}
     </div>
