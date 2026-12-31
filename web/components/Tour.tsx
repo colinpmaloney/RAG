@@ -163,6 +163,10 @@ export default function Tour({ examples, passages, articles, score }: Props) {
           {last && <Results score={score} />}
         </section>
       </main>
+
+      <footer className={css.credit}>
+        Built by <a href="https://resume-site-peach-eight.vercel.app">Colin Maloney</a>
+      </footer>
     </div>
   );
 }
