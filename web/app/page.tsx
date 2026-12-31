@@ -10,22 +10,21 @@ const EXAMPLES: [number, string][] = [
   [16, "One it gets wrong"],
 ];
 
-const passage = (article: string, section: string) => ({
+const passage = (chunk: number, article: string, section: string) => ({
+  chunk,
   article: shortTitle(article),
   section: section.split(" > ").at(-1)!,
 });
 
 const best = (results: SearchResult[]) =>
-  results.slice(0, K).map(([, , article, section, fused]) => ({
-    ...passage(article, section),
-    fused,
-  }));
+  results.slice(0, K).map(([chunk, , article, section]) => passage(chunk, article, section));
 
 function example([id, label]: [number, string]): Example {
   const { question, hit, correct } = questions.find((q) => q.id === id)!;
   const trace = readTrace(id);
   const ranked = [...trace.candidates].sort((a, b) => a.rerank[0] - b.rerank[0]);
   const evidence = ranked.find((c) => c.quotes.length);
+  const combined = [...ranked].sort((a, b) => a.fused - b.fused);
   return {
     id,
     label,
@@ -35,10 +34,19 @@ function example([id, label]: [number, string]): Example {
     reply: trace.replies["nova-micro"],
     reference: trace.reference,
     searches: { meaning: best(trace.searches.semantic), words: best(trace.searches.keyword) },
-    reranked: [...ranked].sort((a, b) => a.fused - b.fused).map((c) => c.rerank[0]),
-    top: ranked.slice(0, K).map((c) => ({ ...passage(c.article, c.section), fused: c.fused })),
+    combined: combined
+      .filter((c) => c.fused <= K || c === evidence)
+      .map((c) => ({
+        ...passage(c.chunk, c.article, c.section),
+        meaning: c.semantic[0],
+        words: c.keyword[0],
+        place: c.fused,
+      })),
+    reranked: combined.map((c) => c.rerank[0]),
+    top: ranked.slice(0, K).map((c) => passage(c.chunk, c.article, c.section)),
     evidence: evidence
       ? {
+          chunk: evidence.chunk,
           meaning: evidence.semantic[0],
           words: evidence.keyword[0],
           fused: evidence.fused,

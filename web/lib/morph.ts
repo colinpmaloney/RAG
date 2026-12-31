@@ -6,7 +6,13 @@ const STAGGER_MS = 28;
 const DOT_SIZE = 6;
 
 /** Move a rank badge onto a dot, shrinking it to `size` on the way. */
-function fly(badge: HTMLElement, dot: Element, size: number, delay: number): Animation {
+function fly(
+  badge: HTMLElement,
+  dot: Element,
+  size: number,
+  delay: number,
+  keepNumber = false,
+): Animation {
   const from = badge.getBoundingClientRect();
   const to = dot.getBoundingClientRect();
   const x = to.x + to.width / 2 - from.x - from.width / 2;
@@ -17,7 +23,7 @@ function fly(badge: HTMLElement, dot: Element, size: number, delay: number): Ani
       {
         translate: `${x}px ${y}px`,
         scale: `${size / from.width} ${size / from.height}`,
-        color: "transparent",
+        ...(!keepNumber && { color: "transparent" }),
       },
     ],
     { duration: FLIGHT_MS, delay, easing: "cubic-bezier(0.6, 0, 0.2, 1)", fill: "both" },
@@ -62,23 +68,27 @@ export function morphToDots(plot: HTMLElement, tableTop: number): () => void {
   };
 }
 
-/** How long the simple view's badges take to land on the dot field. */
+/** How long the simple view's badges take to reach the combined list. */
 export const FUSE_MS = 1500;
 
 /**
- * The simple view's version: fly every badge in `field` to its passage's dot.
- * One found by both searches gets two badges, which land on one dot. Returns a
- * function that undoes everything.
+ * The simple view's version: fly each search result's badge in `field` to its
+ * cell in the combined list. Results that aren't shown there fade with their
+ * rows. Returns a function that undoes everything.
  */
-export function fuseIntoDots(field: HTMLElement): () => void {
+export function fuseIntoList(field: HTMLElement): () => void {
   const animations: Animation[] = [];
-  for (const badge of field.querySelectorAll<HTMLElement>("b[data-dot]")) {
-    const dot = field.querySelector(`svg [data-dot="${badge.dataset.dot}"]`)!;
-    const size = dot.getBoundingClientRect().width;
+  for (const badge of field.querySelectorAll<HTMLElement>("[data-badge]")) {
+    const cell = field.querySelector(`[data-cell="${badge.dataset.badge}"]`);
+    if (!cell) {
+      animations.push(badge.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: "both" }));
+      continue;
+    }
+    const size = cell.getBoundingClientRect().height;
     animations.push(
-      fly(badge, dot, size, 150 + Number(badge.textContent) * 70),
-      // The badge stands in for the dot until it has landed.
-      dot.animate([{ opacity: 0 }, { opacity: 0 }], { duration: FUSE_MS }),
+      fly(badge, cell, size, 150 + Number(badge.textContent) * 70, true),
+      // The badge stands in for the cell until it has landed.
+      cell.animate([{ opacity: 0 }, { opacity: 0 }], { duration: FUSE_MS }),
     );
   }
   return () => animations.forEach((a) => a.cancel());

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { FUSE_MS, fuseIntoDots } from "@/lib/morph";
+import { FUSE_MS, fuseIntoList } from "@/lib/morph";
 import { K } from "@/lib/types";
 import css from "./Tour.module.css";
 
-/** `fused` is its rank once the two searches are combined, from 1 to 650. */
-type Passage = { article: string; section: string; fused: number };
+type Passage = { chunk: number; article: string; section: string };
+/** A passage's rank in each search, and its place once they are combined. */
+type Combined = Passage & { meaning: number; words: number; place: number };
 
 export type Example = {
   id: number;
@@ -19,12 +20,15 @@ export type Example = {
   reference: string;
   /** The first few results of each search. */
   searches: { meaning: Passage[]; words: Passage[] };
+  /** The start of the combined list, and the passage with the answer. */
+  combined: Combined[];
   /** The rank the reranker gave each of the top 20, in the order they went in. */
   reranked: number[];
   /** The passages sent to the model, best first. */
   top: Passage[];
   /** The best passage that holds the answer, if shortlisted, and its rank at each stage. */
   evidence: {
+    chunk: number;
     meaning: number;
     words: number;
     fused: number;
@@ -47,7 +51,7 @@ const NEXT = [
   "See the test results",
 ];
 
-// The dot field, in SVG units. Dots are in the order of the combined ranking.
+// The dot field, in SVG units.
 const WIDTH = 520;
 const HEIGHT = 500;
 const spot = (i: number, columns: number, rows: number) => [
@@ -65,7 +69,7 @@ export default function Tour({ examples, passages, articles, score }: Props) {
   const [chosen, setChosen] = useState(0);
   const ex = examples[chosen];
   const last = step === STEPS.length - 1;
-  // True while the search results turn into dots.
+  // True while the search results move into the combined list.
   const [fusing, setFusing] = useState(false);
 
   const goTo = (next: number) => {
@@ -270,7 +274,7 @@ type PassagesProps = {
   onFused: () => void;
 };
 
-/** Every passage is a dot. The search results fly onto their dots, then the top 20 step out. */
+/** The picture for the first four steps: dots, two result lists, one combined list, 20 dots. */
 function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
   const field = useRef<HTMLDivElement>(null);
   const done = useRef(onFused);
@@ -280,7 +284,7 @@ function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
 
   useLayoutEffect(() => {
     if (!fusing) return;
-    const undo = fuseIntoDots(field.current!);
+    const undo = fuseIntoList(field.current!);
     const timer = setTimeout(() => done.current(), FUSE_MS);
     return () => {
       clearTimeout(timer);
@@ -298,17 +302,15 @@ function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
     };
   }, [step]);
 
+  const answer = ex.evidence?.chunk;
   const { meaning, words } = ex.searches;
-  const found = new Set([...meaning, ...words].map((p) => p.fused));
-  const answer = ex.evidence?.fused;
-  const orange = answer ? " Orange has the answer." : "";
+  const listed = [...meaning, ...words].some((p) => p.chunk === answer);
+  const orange = " Orange has the answer.";
   const captions = [
     `Each dot is one short passage from the articles. There are ${total}.`,
-    `The top ${K} from each search.${answer && found.has(answer) ? orange : ""}`,
-    `All ${total} in one list, best at the top left. The big dots are the search results you just saw${
-      !answer ? "." : found.has(answer) ? ". Orange has the answer." : ", plus the answer in orange."
-    }`,
-    `${reordered ? "The new order, best at the top left" : "The order they came in"}. Numbers are places in the combined list.${orange}`,
+    `The top ${K} from each search.${listed ? orange : ""}`,
+    `The start of the combined list. It goes on to number ${total}.${answer ? orange : ""}`,
+    `${reordered ? "The new order, best at the top left" : "The order they came in"}. Numbers are places in the combined list.${answer ? orange : ""}`,
   ];
 
   return (
@@ -316,57 +318,103 @@ function Passages({ step, ex, total, fusing, onFused }: PassagesProps) {
       <div className={css.field} ref={field}>
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
           {Array.from({ length: total }, (_, i) => {
-            const fused = i + 1;
-            const kept = step === NARROW && i < ex.reranked.length;
-            const big = step > 0 && (found.has(fused) || fused === answer);
-            const [x, y] = kept ? inShortlist(reordered ? ex.reranked[i] - 1 : i) : inField(i);
-            const size = kept ? 5.6 : big ? 1.7 : 1;
+            const big = step > 0 && i < ex.reranked.length;
+            const kept = big && step === NARROW;
+            const [x, y] = big ? inShortlist(reordered ? ex.reranked[i] - 1 : i) : inField(i);
             return (
               <g
                 key={i}
                 className={css.dot}
-                data-dot={fused}
-                data-lit={big || kept}
-                data-answer={step > 0 && fused === answer}
-                data-gone={step === SEARCH || (step === NARROW && !kept)}
-                style={{ transform: `translate(${x}px, ${y}px) scale(${size})` }}
+                data-lit={big}
+                data-answer={big && ex.evidence?.fused === i + 1}
+                data-gone={step > 0 && !kept}
+                style={{ transform: `translate(${x}px, ${y}px) scale(${big ? 5.6 : 1})` }}
               >
                 <circle r={5} />
-                {kept && <text dy="0.35em">{fused}</text>}
+                {kept && <text dy="0.35em">{i + 1}</text>}
               </g>
             );
           })}
         </svg>
         {(step === SEARCH || fusing) && (
           <div className={css.searches} data-leaving={fusing} aria-hidden={fusing}>
-            <SearchList title="Similar meaning" results={meaning} answer={answer} />
-            <SearchList title="Matching words" results={words} answer={answer} />
+            <SearchList title="Similar meaning" name="meaning" results={meaning} answer={answer} />
+            <SearchList title="Matching words" name="words" results={words} answer={answer} />
           </div>
         )}
+        {step === FUSE && <CombinedList rows={ex.combined} answer={answer} />}
       </div>
       <figcaption>{captions[step]}</figcaption>
     </figure>
   );
 }
 
-type SearchListProps = { title: string; results: Passage[]; answer?: number };
+type SearchListProps = {
+  title: string;
+  name: "meaning" | "words";
+  results: Passage[];
+  answer?: number;
+};
 
-function SearchList({ title, results, answer }: SearchListProps) {
+function SearchList({ title, name, results, answer }: SearchListProps) {
   return (
     <div>
       <h3>{title}</h3>
       <ol>
         {results.map((r, i) => (
-          <li key={r.fused}>
-            <b data-dot={r.fused} data-answer={r.fused === answer}>{i + 1}</b>
-            <span>
-              <strong>{r.article}</strong>
-              <small>{r.section}</small>
-            </span>
+          <li key={r.chunk}>
+            <b
+              className={css.badge}
+              data-badge={`${name}-${r.chunk}`}
+              data-answer={r.chunk === answer}
+            >
+              {i + 1}
+            </b>
+            <Name passage={r} />
           </li>
         ))}
       </ol>
     </div>
+  );
+}
+
+/** Each row shows a passage's two ranks becoming one place. */
+function CombinedList({ rows, answer }: { rows: Combined[]; answer?: number }) {
+  return (
+    <table className={css.combined}>
+      <thead>
+        <tr>
+          <th scope="col">Meaning</th>
+          <th scope="col">Words</th>
+          <th scope="col">Combined</th>
+          <th scope="col">Passage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.chunk} data-answer={r.chunk === answer} data-gap={r.place > K}>
+            {(["meaning", "words"] as const).map((name) => (
+              <td key={name}>
+                <b className={css.badge} data-cell={`${name}-${r.chunk}`} data-answer={r.chunk === answer}>
+                  {r[name]}
+                </b>
+              </td>
+            ))}
+            <td className={css.place}>{r.place}</td>
+            <td><Name passage={r} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Name({ passage }: { passage: Passage }) {
+  return (
+    <span className={css.name}>
+      <strong>{passage.article}</strong>
+      <small>{passage.section}</small>
+    </span>
   );
 }
 
@@ -377,7 +425,7 @@ function Answer({ ex }: { ex: Example }) {
       <h3>The {K} passages it gets</h3>
       <ol className={css.sent}>
         {ex.top.map((t) => (
-          <li key={t.fused} data-answer={t.fused === ex.evidence?.fused}>
+          <li key={t.chunk} data-answer={t.chunk === ex.evidence?.chunk}>
             {t.article} <small>{t.section}</small>
           </li>
         ))}

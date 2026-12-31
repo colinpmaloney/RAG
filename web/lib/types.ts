@@ -26,8 +26,8 @@ export type Candidate = {
   quotes: string[];
 };
 
-/** One search's own result: chunk, score, article, section, rank once fused. */
-export type SearchResult = [number, number, string, string, number];
+/** One search's own result: chunk, score, article, section. */
+export type SearchResult = [number, number, string, string];
 
 export type Trace = {
   id: number;
